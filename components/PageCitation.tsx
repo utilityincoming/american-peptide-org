@@ -8,9 +8,11 @@ export default function PageCitation() {
   const path = usePathname();
   const record = citation(path);
   if (!record) return null;
-  return <p>
-    <a href={citationFile(record.key, "bib")} download>Cite this page (BibTeX)</a>{" · "}
-    <a href={citationFile(record.key, "json")}>DataCite metadata</a>{" · "}
-    Schema {record.version} · Snapshot {DATASET_SNAPSHOT}
-  </p>;
+  return (
+    <p className="footer-citation">
+      <a href={citationFile(record.key, "bib")} download>Cite this page (BibTeX)</a>
+      <a href={citationFile(record.key, "json")}>DataCite metadata</a>
+      <span>Schema {record.version} · Snapshot {DATASET_SNAPSHOT}</span>
+    </p>
+  );
 }

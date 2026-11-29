@@ -3,20 +3,25 @@
   <desc id="desc">A claim records source and retrieval time. A commercial estimate kind uses a 30-day window in preference to a tier default. Otherwise the tier default applies. New versions document fixes and earlier releases stay pinned.</desc>
   <metadata>American Peptide Project. Licensed under CC BY 4.0, https://creativecommons.org/licenses/by/4.0/.</metadata>
   <style>
-text { font-family: system-ui, sans-serif; font-size: 15px; fill: #172833; }
+svg { --text: #202b34; --surface: #f8f5ee; --input-fill: #e6eff0; --input-stroke: #517279; --output-fill: #e5edf5; --output-stroke: #4d6485; --warning-fill: #faf0db; --warning-stroke: #785019; --raised: #fffdf8; --frame: #6e7885; --axis: #435468; --provenance: #176258; --accent: #234f79; }
+@media (prefers-color-scheme: dark) {
+  svg { color-scheme: dark; --text: #e9edf2; --surface: #151b22; --input-fill: #203831; --input-stroke: #83bdaf; --output-fill: #293e56; --output-stroke: #9fb5d4; --warning-fill: #382e23; --warning-stroke: #f1c987; --raised: #202832; --frame: #8c9bac; --axis: #aab8c8; --provenance: #8cdbcb; --accent: #a9d1fa; }
+}
+.surface { fill: var(--surface); }
+text { font-family: system-ui, sans-serif; font-size: 15px; fill: var(--text); }
 .heading { font-size: 19px; font-weight: 700; }
 .label { font-weight: 650; }
 .small { font-size: 14px; }
-.input { fill: #e6eff0; stroke: #517279; }
-.output { fill: #e7edf6; stroke: #4d6485; }
-.warning { fill: #faf0db; stroke: #8a6329; }
-.neutral { fill: #fffdf8; stroke: #788491; }
-path, line { fill: none; stroke: #435468; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.guide { stroke: #8a6329; stroke-dasharray: 4 4; }
-.teal { stroke: #08675e; stroke-width: 2.5; }
-.blue { stroke: #31598a; stroke-width: 2.5; }
+.input { fill: var(--input-fill); stroke: var(--input-stroke); }
+.output { fill: var(--output-fill); stroke: var(--output-stroke); }
+.warning { fill: var(--warning-fill); stroke: var(--warning-stroke); }
+.neutral { fill: var(--raised); stroke: var(--frame); }
+path, line { fill: none; stroke: var(--axis); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.guide { stroke: var(--warning-stroke); stroke-dasharray: 4 4; }
+.teal { stroke: var(--provenance); stroke-width: 2.5; }
+.blue { stroke: var(--accent); stroke-width: 2.5; }
   </style>
-  <rect width="360" height="427" rx="8" fill="#f4efe4"/>
+  <rect width="360" height="427" rx="8" class="surface"/>
   <text x="16" y="30" text-anchor="start" class="heading">Claim provenance and revalidation</text>
   <rect x="16" y="46" width="328" height="53" rx="6" class="input"/><text x="28" y="68" text-anchor="start" class="label">Claim record</text><text x="28" y="88" text-anchor="start" class="small">Source + retrieved_at + scope note</text>
   <path d="M180 99v16m-4-5 4 5 4-5" class=""/>

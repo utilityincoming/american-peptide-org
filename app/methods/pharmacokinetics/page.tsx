@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <article className="prose">
-      <p className="kicker">Method</p>
+      <p className="breadcrumb kicker"><Link href="/methods">Methods</Link></p>
       <h1>Pharmacokinetics</h1>
       <MethodIllustration id="pharmacokinetics" />
       <p className="meta">
