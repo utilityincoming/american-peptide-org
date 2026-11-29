@@ -39,7 +39,9 @@ source revision are recorded in the manifest.
 ## Technical plates
 
 The standalone SVGs in `public/assets/diagrams/` use a 360-unit viewBox.
-Reserve charcoal (#172833) for text and slate (#435468) for axes and connectors.
+Each SVG declares its own light and dark tokens so it also works as a download.
+Keep its text, surface, accent, caution, and provenance colors aligned with
+the publication tokens in `app/globals.css`. Use slate for axes and connectors.
 Use pale teal for inputs, slate blue for computed outputs, and pale amber for
 interpretive limits or override rules. The separate Evidence Tier diagram uses
 teal for reference and clinical, slate for preclinical and third-party, and

@@ -1,3 +1,4 @@
+import { PrimaryNav } from "@/components/PrimaryNav";
 import PageCitation from "@/components/PageCitation";
 import type { Metadata } from "next";
 import { Source_Sans_3, Source_Serif_4 } from "next/font/google";
@@ -37,13 +38,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <strong>American Peptide</strong>
               <span>standards &amp; methods</span>
             </Link>
-            <nav className="nav" aria-label="Primary">
-              {NAV.map((item) => (
-                <Link key={item.href} href={item.href}>
-                  {item.label}
-                </Link>
-              ))}
-            </nav>
+            <PrimaryNav />
           </header>
           <main>
             <div className="wrap">{children}</div>

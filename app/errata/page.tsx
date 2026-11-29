@@ -18,7 +18,7 @@ export default function ErrataPage() {
         from here and from the <Link href="/changelog">changelog</Link>.
       </p>
 
-      <div className="erratum-heading">
+      <div className="erratum-heading note">
         <AssetPicture name="erratum-marker" width={220} height={148} alt="" />
         <h2 id="e-001">E-001 — Price freshness matched two windows</h2>
       </div>

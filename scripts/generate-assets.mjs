@@ -3,7 +3,8 @@ import sharp from "sharp";
 
 const output = new URL("../public/assets/", import.meta.url);
 const css = await readFile(new URL("../app/globals.css", import.meta.url), "utf8");
-const palette = Object.fromEntries([...css.matchAll(/--([a-z-]+):\s*(#[0-9a-f]{6})\b/gi)].map(([, key, value]) => [key, value]));
+const archive = css.match(/:root\s*\{([^}]+)\}/)?.[1] ?? "";
+const palette = Object.fromEntries([...archive.matchAll(/--([a-z-]+):\s*(#[0-9a-f]{6})\b/gi)].map(([, key, value]) => [key, value]));
 const { paper, ink, navy, crimson, brass, line, muted } = palette;
 const deep = palette["navy-deep"];
 const secondary = palette["paper-2"];
