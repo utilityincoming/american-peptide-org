@@ -1,3 +1,4 @@
+import { PublicationDiagram } from "@/components/PublicationDiagram";
 import MethodIllustration from "@/components/MethodIllustration";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -39,6 +40,7 @@ export default function Page() {
         micrograms of each peptide that draw actually contains.
       </p>
       <h2 id="formulas">Formulas</h2>
+      <PublicationDiagram name="blend-draws" />
       <p>For each component, mass <code>M</code> is in mg and intended dose <code>D</code> is in mcg. The only unit conversion in this method is 1 mg = 1000 mcg.</p>
       <pre className="formula">{`standalone doses of i     S_i = (M_i × 1000) / D_i
 draws in the blend         N = floor(min S_i)     over valid rows

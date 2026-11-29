@@ -1,3 +1,4 @@
+import { PublicationDiagram } from "@/components/PublicationDiagram";
 import { compoundHistoryPath } from "@/lib/compound-history";
 import { ReleasePanel } from "@/components/ReleasePanel";
 import visualStyles from "@/components/PublicationVisuals.module.css";
@@ -73,6 +74,7 @@ export default function DataPage() {
         })}
       </dl>
     </ReleasePanel>
+    <PublicationDiagram name="dataset-architecture" />
     <section className={visualStyles.panel} aria-label="Snapshot comparison">
       <table className={visualStyles.snapshotTable}>
         <caption>Compare dataset snapshots</caption>

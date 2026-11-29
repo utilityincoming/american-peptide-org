@@ -1,3 +1,4 @@
+import { PublicationDiagram } from "@/components/PublicationDiagram";
 import MethodIllustration from "@/components/MethodIllustration";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -46,6 +47,7 @@ export default function Page() {
         Charge, pI, and GRAVY are skipped for that row.
       </p>
       <h2 id="rules">Rules</h2>
+      <PublicationDiagram name="blend-screen" />
       <p>
         Buffer pH defaults to 5.7 and is clamped to [0, 14]. Charge is Henderson–Hasselbalch with the Lehninger pKa
         set (N-terminus 9.69, C-terminus 2.34, C 8.33, D 3.65, E 4.25, H 6.00, K 10.53, R 12.48, Y 10.07). The

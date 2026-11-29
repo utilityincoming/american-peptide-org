@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="260" viewBox="0 0 360 260" role="img" aria-labelledby="title desc">
+  <title id="title">Blend draws and solution screening</title>
+  <desc id="desc">Draw arithmetic uses masses and intended amounts to calculate draw volume and over fraction. Beta blend screening uses dissolved components and identity information to return heuristic flags. Neither changes the other.</desc>
+  <metadata>American Peptide Project. Licensed under CC BY 4.0, https://creativecommons.org/licenses/by/4.0/.</metadata>
+  <style>
+text { font-family: system-ui, sans-serif; font-size: 15px; fill: #172833; }
+.heading { font-size: 19px; font-weight: 700; }
+.label { font-weight: 650; }
+.small { font-size: 14px; }
+.input { fill: #e6eff0; stroke: #517279; }
+.output { fill: #e7edf6; stroke: #4d6485; }
+.warning { fill: #faf0db; stroke: #8a6329; }
+.neutral { fill: #fffdf8; stroke: #788491; }
+path, line { fill: none; stroke: #435468; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.guide { stroke: #8a6329; stroke-dasharray: 4 4; }
+.teal { stroke: #08675e; stroke-width: 2.5; }
+.blue { stroke: #31598a; stroke-width: 2.5; }
+  </style>
+  <rect width="360" height="260" rx="8" fill="#f4efe4"/>
+  <text x="16" y="31" text-anchor="start" class="heading">Independent calculations</text>
+  <rect x="16" y="48" width="156" height="73" rx="6" class="input"/><text x="28" y="70" text-anchor="start" class="label">Blend draws</text><text x="28" y="90" text-anchor="start" class="small">Masses, targets,</text><text x="28" y="110" text-anchor="start" class="small">and final volume</text>
+  <rect x="188" y="48" width="156" height="73" rx="6" class="input"/><text x="200" y="70" text-anchor="start" class="label">Beta blend screen</text><text x="200" y="90" text-anchor="start" class="small">Dissolved components</text><text x="200" y="110" text-anchor="start" class="small">and catalog inputs</text>
+  <path d="M94 121v20m-4-5 4 5 4-5" class=""/>
+  <path d="M266 121v20m-4-5 4 5 4-5" class=""/>
+  <rect x="16" y="142" width="156" height="73" rx="6" class="output"/><text x="28" y="164" text-anchor="start" class="label">Arithmetic output</text><text x="28" y="184" text-anchor="start" class="small">Shared draw and</text><text x="28" y="204" text-anchor="start" class="small">over fraction</text>
+  <rect x="188" y="142" width="156" height="73" rx="6" class="warning"/><text x="200" y="164" text-anchor="start" class="label">Screening output</text><text x="200" y="184" text-anchor="start" class="small">Rule-based flags</text><text x="200" y="204" text-anchor="start" class="small">for solution pairs</text>
+  <text x="180" y="240" text-anchor="middle" class="small">Flags do not change the draw count.</text>
+</svg>

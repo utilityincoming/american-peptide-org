@@ -1,3 +1,4 @@
+import { PublicationDiagram } from "@/components/PublicationDiagram";
 import MethodIllustration from "@/components/MethodIllustration";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -38,6 +39,7 @@ export default function Page() {
         accumulates. How long until a single dose has effectively cleared.
       </p>
       <h2 id="formulas">Formulas</h2>
+      <PublicationDiagram name="pharmacokinetics" />
       <p>Time <code>t</code>, interval <code>τ</code>, and half-life <code>t½</code> are hours. Decay uses base 2, which is the same as <code>e^(−ln 2 · t / t½)</code>.</p>
       <pre className="formula">{`fraction remaining          0.5 ^ (t / t½)
 time to fraction f          t½ × log2(1 / f)          for f in (0, 1)

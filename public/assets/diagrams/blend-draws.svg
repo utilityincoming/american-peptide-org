@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="324" viewBox="0 0 360 324" role="img" aria-labelledby="title desc">
+  <title id="title">Limiting component and over fraction</title>
+  <desc id="desc">Standalone counts S_i come from each component mass and intended dose. The floor of the smallest valid count gives N. Divide volume by N and compute over fraction independently of the blend screen.</desc>
+  <metadata>American Peptide Project. Licensed under CC BY 4.0, https://creativecommons.org/licenses/by/4.0/.</metadata>
+  <style>
+text { font-family: system-ui, sans-serif; font-size: 15px; fill: #172833; }
+.heading { font-size: 19px; font-weight: 700; }
+.label { font-weight: 650; }
+.small { font-size: 14px; }
+.input { fill: #e6eff0; stroke: #517279; }
+.output { fill: #e7edf6; stroke: #4d6485; }
+.warning { fill: #faf0db; stroke: #8a6329; }
+.neutral { fill: #fffdf8; stroke: #788491; }
+path, line { fill: none; stroke: #435468; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.guide { stroke: #8a6329; stroke-dasharray: 4 4; }
+.teal { stroke: #08675e; stroke-width: 2.5; }
+.blue { stroke: #31598a; stroke-width: 2.5; }
+  </style>
+  <rect width="360" height="324" rx="8" fill="#f4efe4"/>
+  <text x="16" y="31" text-anchor="start" class="heading">Blend draw arithmetic</text>
+  <rect x="16" y="46" width="328" height="53" rx="6" class="input"/><text x="28" y="68" text-anchor="start" class="label">For each component i</text><text x="28" y="88" text-anchor="start" class="small">Sᵢ = (Mᵢ × 1000) / Dᵢ</text>
+  <path d="M180 99v16m-4-5 4 5 4-5" class=""/>
+  <rect x="16" y="116" width="328" height="53" rx="6" class="output"/><text x="28" y="138" text-anchor="start" class="label">N = floor(min Sᵢ) over valid rows</text><text x="28" y="158" text-anchor="start" class="small">The smallest Sᵢ sets the limit.</text>
+  <path d="M180 169v16m-4-5 4 5 4-5" class=""/>
+  <rect x="16" y="186" width="328" height="53" rx="6" class="output"/><text x="28" y="208" text-anchor="start" class="label">Shared volume per draw = W / N</text><text x="28" y="228" text-anchor="start" class="small">Deliveredᵢ = (Mᵢ × 1000) / N</text>
+  <path d="M180 239v14m-4-5 4 5 4-5" class=""/>
+  <rect x="16" y="254" width="328" height="53" rx="6" class="warning"/><text x="28" y="276" text-anchor="start" class="label">Over fraction = (deliveredᵢ − Dᵢ) / Dᵢ</text><text x="28" y="296" text-anchor="start" class="small">Positive when deliveredᵢ exceeds Dᵢ.</text>
+</svg>

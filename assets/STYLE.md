@@ -35,3 +35,24 @@ space using the 1× intrinsic dimensions. High-density variants double both axes
 
 The generator and its editable SVGs are the production sources. The brief and
 source revision are recorded in the manifest.
+
+## Technical plates
+
+The standalone SVGs in `public/assets/diagrams/` use a 360-unit viewBox.
+Reserve charcoal (#172833) for text and slate (#435468) for axes and connectors.
+Use pale teal for inputs, slate blue for computed outputs, and pale amber for
+interpretive limits or override rules. The separate Evidence Tier diagram uses
+teal for reference and clinical, slate for preclinical and third-party, and
+amber for vendor-reported and community. Color supplements explicit labels.
+
+Use 1.7-unit connectors and 2.5-unit plotted curves. Use system sans-serif
+at 19 units for titles, 15 for labels, and at least 14 for supporting text.
+Keep adjacent stages connected and independent calculations in distinct
+columns. Use a dashed line for model reference markers. Every SVG includes a
+title, description, and CC BY 4.0 attribution metadata.
+
+Place the method plates immediately after the Formulas or Rules headings, the
+provenance plate after the tier list, and the dataset plate after the citation
+panel. Keep the surrounding formulas, scope notes, and machine-readable
+references in HTML. `components/PublicationDiagram.tsx` owns the page alt
+text, captions, and download links.

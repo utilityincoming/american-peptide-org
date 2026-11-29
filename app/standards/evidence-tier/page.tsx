@@ -1,3 +1,4 @@
+import { PublicationDiagram } from "@/components/PublicationDiagram";
 import { ReleasePanel } from "@/components/ReleasePanel";
 import styles from "@/components/PublicationVisuals.module.css";
 import { citation, citationFile, citationLicense } from "@/lib/citations";
@@ -45,6 +46,7 @@ export default function StandardsIndex() {
       <SectionHero name="evidence" />
       <SchemaFlow />
       <EvidenceTierDiagram />
+      <PublicationDiagram name="evidence-architecture" />
       <div className="grid">
         <Link href="/standards/evidence-tier/compare" className="card">
           <h2>Compare releases</h2><p>See what changed between two releases.</p>
