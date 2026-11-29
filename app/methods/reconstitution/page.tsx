@@ -1,3 +1,4 @@
+import { PublicationDiagram } from "@/components/PublicationDiagram";
 import MethodIllustration from "@/components/MethodIllustration";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -39,6 +40,7 @@ export default function Page() {
         contains.
       </p>
       <h2 id="formulas">Formulas</h2>
+      <PublicationDiagram name="reconstitution" />
       <p>Let <code>A</code> be vial amount and <code>D</code> the dose, in the same unit. Let <code>W</code> be diluent in milliliters.</p>
       <pre className="formula">{`concentration per mL     C = A / W
 concentration per 0.1 mL   C / 10

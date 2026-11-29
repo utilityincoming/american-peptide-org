@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="400" viewBox="0 0 360 400" role="img" aria-labelledby="title desc">
+  <title id="title">Single-compartment decay and approach to steady state</title>
+  <desc id="desc">Normalized fractions over time in half-lives. Single-input residual falls as two to the power minus time in half-lives while the steady-state approach rises as its complement. At 5.06 half-lives the references are 3 percent and 97 percent. Range input uses its midpoint. The separate interval tau enters the accumulation ratio.</desc>
+  <metadata>American Peptide Project. Licensed under CC BY 4.0, https://creativecommons.org/licenses/by/4.0/.</metadata>
+  <style>
+text { font-family: system-ui, sans-serif; font-size: 15px; fill: #172833; }
+.heading { font-size: 19px; font-weight: 700; }
+.label { font-weight: 650; }
+.small { font-size: 14px; }
+.input { fill: #e6eff0; stroke: #517279; }
+.output { fill: #e7edf6; stroke: #4d6485; }
+.warning { fill: #faf0db; stroke: #8a6329; }
+.neutral { fill: #fffdf8; stroke: #788491; }
+path, line { fill: none; stroke: #435468; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.guide { stroke: #8a6329; stroke-dasharray: 4 4; }
+.teal { stroke: #08675e; stroke-width: 2.5; }
+.blue { stroke: #31598a; stroke-width: 2.5; }
+  </style>
+  <rect width="360" height="400" rx="8" fill="#f4efe4"/>
+  <text x="16" y="30" text-anchor="start" class="heading">Single-compartment model</text>
+  <rect x="16" y="45" width="328" height="53" rx="6" class="input"/><text x="28" y="67" text-anchor="start" class="label">Range input [low, high]</text><text x="28" y="87" text-anchor="start" class="small">Use t½ = (low + high) / 2.</text>
+  <text x="53" y="124" text-anchor="start" class="label">Normalized fraction</text>
+  <path d="M53 137V269H335" class=""/>
+  <path d="M53 140.96H290.77 M53 265.04H290.77 M290.77 141V269" class="guide"/>
+  <path d="M100.0 203V269" class="guide"/>
+  <path d="M53.0 137.0 L56.9 144.4 L60.8 151.4 L64.8 158.0 L68.7 164.2 L72.6 170.1 L76.5 175.7 L80.4 180.9 L84.3 185.8 L88.2 190.5 L92.2 194.9 L96.1 199.1 L100.0 203.0 L103.9 206.7 L107.8 210.2 L111.8 213.5 L115.7 216.6 L119.6 219.6 L123.5 222.3 L127.4 225.0 L131.3 227.4 L135.2 229.8 L139.2 232.0 L143.1 234.0 L147.0 236.0 L150.9 237.9 L154.8 239.6 L158.8 241.3 L162.7 242.8 L166.6 244.3 L170.5 245.7 L174.4 247.0 L178.3 248.2 L182.2 249.4 L186.2 250.5 L190.1 251.5 L194.0 252.5 L197.9 253.4 L201.8 254.3 L205.8 255.1 L209.7 255.9 L213.6 256.6 L217.5 257.3 L221.4 258.0 L225.3 258.6 L229.2 259.2 L233.2 259.7 L237.1 260.3 L241.0 260.8 L244.9 261.2 L248.8 261.7 L252.8 262.1 L256.7 262.5 L260.6 262.8 L264.5 263.2 L268.4 263.5 L272.3 263.8 L276.2 264.1 L280.2 264.4 L284.1 264.6 L288.0 264.9 L291.9 265.1 L295.8 265.3 L299.8 265.5 L303.7 265.7 L307.6 265.9 L311.5 266.1 L315.4 266.2 L319.3 266.4 L323.2 266.5 L327.2 266.7 L331.1 266.8 L335.0 266.9" class="teal"/>
+  <path d="M53.0 269.0 L56.9 261.6 L60.8 254.6 L64.8 248.0 L68.7 241.8 L72.6 235.9 L76.5 230.3 L80.4 225.1 L84.3 220.2 L88.2 215.5 L92.2 211.1 L96.1 206.9 L100.0 203.0 L103.9 199.3 L107.8 195.8 L111.8 192.5 L115.7 189.4 L119.6 186.4 L123.5 183.7 L127.4 181.0 L131.3 178.6 L135.2 176.2 L139.2 174.0 L143.1 172.0 L147.0 170.0 L150.9 168.1 L154.8 166.4 L158.8 164.7 L162.7 163.2 L166.6 161.7 L170.5 160.3 L174.4 159.0 L178.3 157.8 L182.2 156.6 L186.2 155.5 L190.1 154.5 L194.0 153.5 L197.9 152.6 L201.8 151.7 L205.8 150.9 L209.7 150.1 L213.6 149.4 L217.5 148.7 L221.4 148.0 L225.3 147.4 L229.2 146.8 L233.2 146.3 L237.1 145.7 L241.0 145.2 L244.9 144.8 L248.8 144.3 L252.8 143.9 L256.7 143.5 L260.6 143.2 L264.5 142.8 L268.4 142.5 L272.3 142.2 L276.2 141.9 L280.2 141.6 L284.1 141.4 L288.0 141.1 L291.9 140.9 L295.8 140.7 L299.8 140.5 L303.7 140.3 L307.6 140.1 L311.5 139.9 L315.4 139.8 L319.3 139.6 L323.2 139.5 L327.2 139.3 L331.1 139.2 L335.0 139.1" class="blue"/>
+  <text x="48" y="146" text-anchor="end" class="small">97%</text>
+  <text x="48" y="207" text-anchor="end" class="small">50%</text>
+  <text x="48" y="267" text-anchor="end" class="small">3%</text>
+  <text x="53" y="289" text-anchor="middle" class="small">0</text>
+  <text x="100.0" y="289" text-anchor="middle" class="small">1</text>
+  <text x="290.76800338551766" y="289" text-anchor="middle" class="small">5.06</text>
+  <text x="195" y="312" text-anchor="middle" class="small">Elapsed time (t / t½)</text>
+  <path d="M24 332h18" class="teal"/>
+  <text x="48" y="337" text-anchor="start" class="small">Residual</text>
+  <path d="M148 332h18" class="blue"/>
+  <text x="172" y="337" text-anchor="start" class="small">Steady-state approach</text>
+  <rect x="16" y="349" width="328" height="40" rx="6" class="output"/><text x="28" y="371" text-anchor="start" class="label">Interval τ → ratio 1 / (1 − 0.5^(τ / t½))</text>
+</svg>

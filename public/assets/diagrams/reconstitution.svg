@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="343" viewBox="0 0 360 343" role="img" aria-labelledby="title desc">
+  <title id="title">Reconstitution and U-100 scale</title>
+  <desc id="desc">Vial mass A divided by diluent volume W gives concentration C. Target dose D divided by C gives draw volume V. A U-100 scale has 100 units per mL.</desc>
+  <metadata>American Peptide Project. Licensed under CC BY 4.0, https://creativecommons.org/licenses/by/4.0/.</metadata>
+  <style>
+text { font-family: system-ui, sans-serif; font-size: 15px; fill: #172833; }
+.heading { font-size: 19px; font-weight: 700; }
+.label { font-weight: 650; }
+.small { font-size: 14px; }
+.input { fill: #e6eff0; stroke: #517279; }
+.output { fill: #e7edf6; stroke: #4d6485; }
+.warning { fill: #faf0db; stroke: #8a6329; }
+.neutral { fill: #fffdf8; stroke: #788491; }
+path, line { fill: none; stroke: #435468; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.guide { stroke: #8a6329; stroke-dasharray: 4 4; }
+.teal { stroke: #08675e; stroke-width: 2.5; }
+.blue { stroke: #31598a; stroke-width: 2.5; }
+  </style>
+  <rect width="360" height="343" rx="8" fill="#f4efe4"/>
+  <text x="16" y="31" text-anchor="start" class="heading">Reconstitution arithmetic</text>
+  <rect x="16" y="47" width="158" height="53" rx="6" class="input"/><text x="28" y="69" text-anchor="start" class="label">A · Vial mass</text><text x="28" y="89" text-anchor="start" class="small">Same mass unit as D</text>
+  <rect x="190" y="47" width="154" height="53" rx="6" class="input"/><text x="202" y="69" text-anchor="start" class="label">W · Diluent volume</text><text x="202" y="89" text-anchor="start" class="small">Volume in mL</text>
+  <path d="M95 100v8h172v-8" class=""/>
+  <path d="M180 108v14m-4-5 4 5 4-5" class=""/>
+  <rect x="16" y="123" width="328" height="32" rx="6" class="output"/><text x="28" y="145" text-anchor="start" class="label">C = A / W · Concentration</text>
+  <path d="M180 155v15m-4-5 4 5 4-5" class=""/>
+  <rect x="16" y="171" width="328" height="53" rx="6" class="output"/><text x="28" y="193" text-anchor="start" class="label">V = D / C · Draw volume (mL)</text><text x="28" y="213" text-anchor="start" class="small">D is the stated target dose.</text>
+  <text x="16" y="253" text-anchor="start" class="label">U-100 scale · 100 units per mL</text>
+  <path d="M44 279H316" class=""/>
+  <path d="M44 279v10" class=""/>
+  <path d="M71.2 279v5" class=""/>
+  <path d="M98.4 279v5" class=""/>
+  <path d="M125.6 279v5" class=""/>
+  <path d="M152.8 279v5" class=""/>
+  <path d="M180 279v10" class=""/>
+  <path d="M207.2 279v5" class=""/>
+  <path d="M234.4 279v5" class=""/>
+  <path d="M261.6 279v5" class=""/>
+  <path d="M288.8 279v5" class=""/>
+  <path d="M316 279v10" class=""/>
+  <text x="44" y="307" text-anchor="middle" class="small">0 mL</text>
+  <text x="180" y="307" text-anchor="middle" class="small">0.5 mL</text>
+  <text x="316" y="307" text-anchor="middle" class="small">1 mL</text>
+  <text x="44" y="327" text-anchor="middle" class="small">0 units</text>
+  <text x="180" y="327" text-anchor="middle" class="small">50 units</text>
+  <text x="316" y="327" text-anchor="middle" class="small">100 units</text>
+</svg>

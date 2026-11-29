@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="249" viewBox="0 0 360 249" role="img" aria-labelledby="title desc">
+  <title id="title">Dated dataset publication</title>
+  <desc id="desc">A dated snapshot contains JSON, CSV, and Parquet. The manifest records field definitions and SHA-256 checksums. Cite the dated snapshot you used.</desc>
+  <metadata>American Peptide Project. Licensed under CC BY 4.0, https://creativecommons.org/licenses/by/4.0/.</metadata>
+  <style>
+text { font-family: system-ui, sans-serif; font-size: 15px; fill: #172833; }
+.heading { font-size: 19px; font-weight: 700; }
+.label { font-weight: 650; }
+.small { font-size: 14px; }
+.input { fill: #e6eff0; stroke: #517279; }
+.output { fill: #e7edf6; stroke: #4d6485; }
+.warning { fill: #faf0db; stroke: #8a6329; }
+.neutral { fill: #fffdf8; stroke: #788491; }
+path, line { fill: none; stroke: #435468; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.guide { stroke: #8a6329; stroke-dasharray: 4 4; }
+.teal { stroke: #08675e; stroke-width: 2.5; }
+.blue { stroke: #31598a; stroke-width: 2.5; }
+  </style>
+  <rect width="360" height="249" rx="8" fill="#f4efe4"/>
+  <text x="16" y="31" text-anchor="start" class="heading">Dataset publication</text>
+  <rect x="16" y="46" width="328" height="53" rx="6" class="input"/><text x="28" y="68" text-anchor="start" class="label">Dated snapshot</text><text x="28" y="88" text-anchor="start" class="small">JSON, CSV, and Parquet exports</text>
+  <path d="M180 99v15m-4-5 4 5 4-5" class=""/>
+  <rect x="16" y="115" width="328" height="53" rx="6" class="output"/><text x="28" y="137" text-anchor="start" class="label">Release manifest</text><text x="28" y="157" text-anchor="start" class="small">Field definitions and SHA-256 checksums</text>
+  <path d="M180 168v14m-4-5 4 5 4-5" class=""/>
+  <rect x="16" y="183" width="328" height="53" rx="6" class="neutral"/><text x="28" y="205" text-anchor="start" class="label">Versioned citation</text><text x="28" y="225" text-anchor="start" class="small">Cite the dated snapshot used in the analysis.</text>
+</svg>
