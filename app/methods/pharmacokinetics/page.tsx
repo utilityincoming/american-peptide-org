@@ -20,7 +20,7 @@ export default function Page() {
       <p className="meta">
         Module: <code>packages/calculators/pharmacokinetics.ts</code>
         {" · "}
-        Half-life inputs: <Link href="/data/pk-half-lives.json">pk-half-lives.json</Link>
+        Half-life inputs: <a href="/data/pk-half-lives.json">pk-half-lives.json</a>
       </p>
       <SectionNav
         items={[
