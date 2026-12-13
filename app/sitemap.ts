@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...publications,
     { url: `${SITE}/about` },
     { url: `${SITE}${compoundHistoryPath}` },
+    { url: `${SITE}/data/claims/pk-half-lives`, lastModified: "2026-12-13" },
     ...compoundReleases.map(({ date }) => ({ url: `${SITE}${compoundHistoryPath}/${date}` })),
   ];
 }

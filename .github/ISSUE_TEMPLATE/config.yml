@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Open questions for the next Evidence Tier release
+    url: https://americanpeptide.org/standards/evidence-tier/feedback
+    about: Read the open questions before filing spec feedback.

@@ -10,6 +10,7 @@ const titles = {
   "/standards/evidence-tier/examples": "Evidence Tier Schema example claims",
   "/standards/evidence-tier/compare": "Evidence Tier Schema release comparison",
   "/standards/evidence-tier/validate": "Evidence Tier Schema validator",
+  "/standards/evidence-tier/feedback": "Evidence Tier Schema feedback and open questions",
   "/methods": "Calculator methods",
   "/methods/reconstitution": "Reconstitution",
   "/methods/blend": "Blend draws",

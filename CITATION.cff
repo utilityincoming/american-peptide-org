@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: >-
+  Cite the exact specification release or dated dataset snapshot you used.
+  Versioned links and citation records for each are at https://americanpeptide.org/cite
+title: "American Peptide Project: open standards, methods, and research data"
+type: dataset
+authors:
+  - name: American Peptide Project
+url: "https://americanpeptide.org"
+repository-code: "https://github.com/utilityincoming/american-peptide-org"
+license: CC-BY-4.0
+keywords:
+  - peptide
+  - provenance
+  - evidence tiers
+  - pharmacokinetics
+  - open data
+preferred-citation:
+  type: standard
+  title: Evidence Tier Schema
+  version: 0.1.1
+  date-released: 2026-11-18
+  authors:
+    - name: American Peptide Project
+  url: "https://americanpeptide.org/standards/evidence-tier/v0.1"
+  license: CC-BY-4.0

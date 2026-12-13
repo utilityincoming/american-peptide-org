@@ -64,6 +64,11 @@ export default function StandardsIndex() {
           <h2>Example claims</h2>
           <p>A vendor price, where the 30-day kind override wins, and a rodent half-life that a human figure cannot supersede.</p>
         </Link>
+        <Link href="/standards/evidence-tier/feedback" className="card">
+          <p className="kicker">Public draft</p>
+          <h2>Comment on the draft</h2>
+          <p>How review works, and six open questions found by applying 0.1.1 to the half-life table.</p>
+        </Link>
         <Link href="/standards/evidence-tier/0.1.0" className="card">
           <p className="kicker">Superseded</p>
           <h2>0.1.0</h2>

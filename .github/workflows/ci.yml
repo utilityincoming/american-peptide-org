@@ -26,5 +26,9 @@ jobs:
         run: npm test
       - name: Typecheck
         run: npm run typecheck
+      - name: Build and pack the reusable packages
+        run: |
+          (cd packages/calculators && npm run build)
+          npm pack --dry-run ./packages/calculators ./packages/evidence-tier
       - name: Build static export
         run: npm run build

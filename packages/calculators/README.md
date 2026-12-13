@@ -13,4 +13,11 @@ Methodology, assumptions, and edge cases: [americanpeptide.org/methods](https://
 
 These files are TypeScript with no dependencies. Node 22.18+ can run the tests with `node --test packages/calculators/calculators.test.ts`.
 
+## Package
+
+`package.json` exposes each module as a subpath, for example
+`@americanpeptide/calculators/pharmacokinetics`. `npm run build` compiles to
+`dist/` with type declarations, and `npm pack` runs it first. The package has
+not been published to npm yet.
+
 MIT License.

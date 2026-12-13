@@ -60,6 +60,32 @@ export default function ChangelogPage() {
         <Link href="/standards/evidence-tier/0.1.0">0.1.0</Link> for an archived example. To depend on a specific
         shape, cite a pinned patch URL rather than <code>v0.1</code>.
       </p>
+      <h2 id="feedback-2026-12-13">2026-12-13 — draft review</h2>
+      <ul>
+        <li>
+          Opened public review of the Evidence Tier Schema draft:{" "}
+          <Link href="/standards/evidence-tier/feedback">/standards/evidence-tier/feedback</Link>. It describes how
+          feedback becomes errata or a release and lists six open questions found while writing the half-life
+          claims.
+        </li>
+        <li>Added issue forms for spec feedback and data corrections, and citation metadata for archiving releases.</li>
+      </ul>
+      <h2 id="claims-2026-12-13">2026-12-13 — half-life claims</h2>
+      <ul>
+        <li>
+          Published the half-life table as Evidence Tier 0.1.1 claims:{" "}
+          <Link href="/data/claims/pk-half-lives">/data/claims/pk-half-lives</Link>. Ten values are{" "}
+          <code>clinical</code>, each with the quoted FDA label sentence it came from. Thirty-two have no structured
+          source and are <code>community</code>. Three rows store no value and are listed, not claimed.
+        </li>
+        <li>
+          The current EGRIFTA SV and EGRIFTA WR labels state a tesamorelin half-life of 8 and 11 minutes. The
+          calculator table stores 0.4–0.6 h. The table is unchanged; the claims file reports the difference.
+        </li>
+        <li>
+          The 2026-11-18 table snapshot is unchanged. The claims are a new file and do not replace it.
+        </li>
+      </ul>
       <h2>2026-11-19 — blend screen</h2>
       <ul>
         <li>
