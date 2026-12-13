@@ -19,14 +19,11 @@ const validate = ajv.compile(schema);
 const weight: Record<string, number> = { reference: 60, clinical: 50, preclinical: 40, third_party: 30, vendor_reported: 20, community: 10 };
 
 // Tesamorelin disagreed with the 2026-11-18 table. Erratum E-002 corrected the table in 2026-12-13.
+// Any other release, including one the scheduled refresh adds, must have no disagreements. A new one
+// fails this test, and so the refresh, until it is read and either corrected or listed here.
 const expectedDisagreements: Record<string, string[]> = {
   "2026-12-13": ["pk-half-life-tesamorelin-egrifta-sv-2026-12-13", "pk-half-life-tesamorelin-egrifta-wr-2026-12-13"],
-  "2026-12-13-r2": [],
 };
-
-test("every claims release has an expected disagreement list", () => {
-  assert.deepEqual(Object.keys(expectedDisagreements), RELEASES.map((release: any) => release.version));
-});
 
 for (const release of RELEASES) {
   const sources = publicFile(sourcesPath(release.sources));
@@ -90,6 +87,6 @@ for (const release of RELEASES) {
       assert.equal(check.agrees, check.label_hours >= low && check.label_hours <= high, check.claim);
     }
     // A new disagreement should be read and either corrected in the table or explained before this list changes.
-    assert.deepEqual(published.summary.table_disagreements, expectedDisagreements[release.version]);
+    assert.deepEqual(published.summary.table_disagreements, expectedDisagreements[release.version] ?? []);
   });
 }

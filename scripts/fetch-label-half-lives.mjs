@@ -63,9 +63,9 @@ async function fetchLabel({ set_id }) {
   return { url, label };
 }
 
-async function main() {
-  const retrievedAt = new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
-  const date = retrievedAt.slice(0, 10);
+/** Fetch every label and return the excerpt document. Throws if a label or phrase is missing. */
+export async function fetchExcerpts(now = new Date()) {
+  const retrievedAt = now.toISOString().replace(/\.\d{3}Z$/, "Z");
   const excerpts = [];
   for (const entry of LABELS) {
     const { url, label } = await fetchLabel(entry);
@@ -99,10 +99,38 @@ async function main() {
     note: "Each sentence is quoted from the label's pharmacokinetics or clinical pharmacology text as openFDA returned it at retrieved_at, with whitespace collapsed. A repackager listing reproduces the application holder's label text; the labeler field names who listed it.",
     excerpts,
   };
+  return document;
+}
+
+/** Changes in label content between two excerpt documents, ignoring when they were retrieved. */
+export function excerptChanges(before, after) {
+  const fields = ["set_id", "spl_version", "effective_time", "labeler", "sentence", "hours"];
+  const old = new Map(before.excerpts.map((excerpt) => [excerpt.id, excerpt]));
+  const changes = [];
+  for (const excerpt of after.excerpts) {
+    const previous = old.get(excerpt.id);
+    if (!previous) { changes.push(`${excerpt.id}: new excerpt`); continue; }
+    for (const field of fields) {
+      if (JSON.stringify(previous[field]) !== JSON.stringify(excerpt[field])) {
+        changes.push(`${excerpt.id}: ${field} ${JSON.stringify(previous[field])} → ${JSON.stringify(excerpt[field])}`);
+      }
+    }
+  }
+  for (const id of old.keys()) if (!after.excerpts.some((excerpt) => excerpt.id === id)) changes.push(`${id}: removed`);
+  return changes;
+}
+
+/** Write an excerpt document under its retrieval date and return the served path. */
+export function writeExcerpts(document) {
   mkdirSync("public/data/sources", { recursive: true });
-  const out = `public/data/sources/fda-label-half-lives-${date}.json`;
-  writeFileSync(out, `${JSON.stringify(document, null, 2)}\n`);
-  console.log(`wrote ${out} (${excerpts.length} excerpts)`);
+  const path = `/data/sources/fda-label-half-lives-${document.retrieved_at.slice(0, 10)}.json`;
+  writeFileSync(`public${path}`, `${JSON.stringify(document, null, 2)}\n`);
+  return path;
+}
+
+async function main() {
+  const document = await fetchExcerpts();
+  console.log(`wrote public${writeExcerpts(document)} (${document.excerpts.length} excerpts)`);
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) await main();

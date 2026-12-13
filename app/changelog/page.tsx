@@ -1,5 +1,5 @@
 import { AssetPicture } from "@/components/AssetPicture";
-import { releases, releasePath } from "@/lib/releases";
+import { datasetSnapshots, releases, releasePath } from "@/lib/releases";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -60,6 +60,28 @@ export default function ChangelogPage() {
         <Link href="/standards/evidence-tier/0.1.0">0.1.0</Link> for an archived example. To depend on a specific
         shape, cite a pinned patch URL rather than <code>v0.1</code>.
       </p>
+      {[...datasetSnapshots].reverse().filter((snapshot) => snapshot.changes).map(({ date, changes }) => <section key={date}>
+        <h2>{date} — dataset snapshot</h2>
+        <ul>
+          <li id={`dataset-${date}`}>
+            Released dataset snapshot {date} from the <Link href="/data">scheduled refresh</Link>.
+            Earlier snapshots stay at their URLs.
+          </li>
+          {changes!.map((change) => <li key={change}>{change}</li>)}
+        </ul>
+      </section>)}
+      <h2 id="refresh-2026-12-13">2026-12-13 — scheduled dataset refresh</h2>
+      <ul>
+        <li>
+          A monthly job re-queries the trials index studies by NCT ID and re-checks the FDA label excerpts. When
+          anything changed upstream it prepares a dated snapshot for review. Unchanged months publish nothing.
+        </li>
+        <li>
+          The trials index is now a fixed set of studies: the 25 rows chosen on 2026-11-19, five per query term.
+          Re-running the searches returned mostly different studies as ClinicalTrials.gov ranking drifted, so
+          snapshot diffs would not have shown real changes.
+        </li>
+      </ul>
       <h2>2026-12-13 — dataset snapshot and erratum E-002</h2>
       <ul>
         <li id="dataset-2026-12-13">

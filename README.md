@@ -37,16 +37,42 @@ citations use public Git commit permalinks, and the DataCite metadata also
 includes the live rendered URL. Vercel supplies the build commit. Local builds
 use their checked-out commit when the working tree is clean.
 
+## Scheduled dataset refresh
+
+`.github/workflows/refresh-data.yml` runs `node scripts/refresh-datasets.mjs`
+on the 3rd of each month and on demand from the Actions tab. It re-queries the
+trials index studies by NCT ID and re-fetches the FDA label excerpts. If
+nothing changed upstream, it stops. Otherwise it releases a snapshot dated that
+day, runs the tests, typecheck, and build, and opens a pull request. Nothing is
+published until the pull request is merged.
+
+- The trials index is a fixed set of studies. Search ranking on
+  ClinicalTrials.gov drifts, so the refresh does not re-run the searches.
+  Changing which studies are indexed is a manual method change.
+- The compound identity and half-life tables are carried forward unchanged.
+- A label that no longer contains its quoted phrase, a study that disappears
+  upstream, or a new label/table disagreement fails the run without opening a
+  pull request. GitHub reports failed scheduled runs to maintainers.
+- `public/data/snapshots.json` lists every snapshot; the last entry is current,
+  and the site reads its dates from it. `public/data/claims/releases.json`
+  lists the half-life claim releases.
+- The workflow needs the repository setting "Allow GitHub Actions to create and
+  approve pull requests". Pull requests it opens do not trigger CI, so it runs
+  the same checks first.
+
+To run a refresh locally, install `scripts/requirements.txt` for the export,
+then run `node scripts/refresh-datasets.mjs`.
+
 ## Half-life claims
 
 `/data/claims/pk-half-lives` re-expresses the half-life table as Evidence Tier
 claims. To refresh it, run `node scripts/fetch-label-half-lives.mjs`, which
 needs network access to openFDA and fails if a label no longer contains its
-quoted phrase. Then add a release to `RELEASES` in
-`scripts/build-half-life-claims.mjs`, naming its table snapshot and excerpt
-date, and run the script, which works offline. Published releases rebuild
-byte-identical; tests fail if one changes. Commit the new files together, and
-update the import in `app/data/claims/pk-half-lives/page.tsx`. `npm test` fails if a label
+quoted phrase. Then add a release to
+`public/data/claims/releases.json`, naming its table snapshot and excerpt date,
+and run `node scripts/build-half-life-claims.mjs`, which works offline. It
+writes new releases and refuses to change a published one. The page shows the
+newest release. The scheduled refresh does all of this when a label changes. `npm test` fails if a label
 value newly disagrees with the table. Read the disagreement, then correct the
 table or explain it before updating the expected list.
 

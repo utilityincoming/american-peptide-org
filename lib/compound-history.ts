@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { indexRows, type Row } from "@/packages/compound-history/diff";
+import { datasetSnapshots } from "@/lib/releases";
 
 export const compoundHistoryPath = "/data/compound-history";
 
@@ -11,10 +12,14 @@ type Release = {
   notes?: Record<string, { reason: string; source: string }>;
 };
 
-export const compoundReleases: readonly Release[] = [
-  { date: "2026-11-18" },
-  { date: "2026-12-13", previous: "2026-11-18" },
-];
+// Release notes keyed by snapshot date, then by change id. Every dataset snapshot is a compound release.
+const releaseNotes: Record<string, Release["notes"]> = {};
+
+export const compoundReleases: readonly Release[] = datasetSnapshots.map(({ date }, i) => ({
+  date,
+  ...(i ? { previous: datasetSnapshots[i - 1].date } : {}),
+  ...(releaseNotes[date] ? { notes: releaseNotes[date] } : {}),
+}));
 
 export function readCompoundSnapshot(date: string) {
   if (!compoundReleases.some((release) => release.date === date)) {

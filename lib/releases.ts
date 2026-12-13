@@ -1,5 +1,13 @@
 export const EVIDENCE_ROOT = "/standards/evidence-tier";
-export const DATASET_SNAPSHOT = "2026-12-13";
+import snapshotIndex from "@/public/data/snapshots.json";
+
+/** Every published dataset snapshot, oldest first. scripts/refresh-datasets.mjs appends to the JSON file. */
+export const datasetSnapshots: readonly { date: string; changes?: string[] }[] = snapshotIndex.snapshots;
+export const DATASET_SNAPSHOT = datasetSnapshots[datasetSnapshots.length - 1].date;
+
+/** "2026-12-13" → "13 December 2026". */
+export const longDate = (date: string) =>
+  new Date(`${date}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
 export const releases = [
   { version: "0.1.0", date: "2026-11-18", notes: "evidence-tier-0.1.0", terms: {} },

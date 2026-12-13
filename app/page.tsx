@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { HOME_DESCRIPTION, publisher, website } from "@/lib/site";
+import { DATASET_SNAPSHOT, longDate } from "@/lib/releases";
 
 const CARDS = [
   {
@@ -74,7 +75,7 @@ export default function HomePage() {
             correction. <Link href="/errata#e-002">E-002</Link> corrects the tesamorelin half-life.
           </li>
           <li>
-            Dataset snapshot <time dateTime="2026-12-13">13 December 2026</time>. See the{" "}
+            Dataset snapshot <time dateTime={DATASET_SNAPSHOT}>{longDate(DATASET_SNAPSHOT)}</time>. See the{" "}
             <Link href="/changelog">changelog</Link> and the <Link href="/cite">citation forms</Link>.
           </li>
         </ul>

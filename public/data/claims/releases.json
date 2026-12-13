@@ -1,0 +1,8 @@
+{
+  "title": "Half-life claim releases",
+  "note": "Each release names the half-life table snapshot and the FDA label excerpt file it was built from. scripts/build-half-life-claims.mjs rebuilds every release; published releases must not change.",
+  "releases": [
+    { "version": "2026-12-13", "table": "2026-11-18", "sources": "2026-12-13" },
+    { "version": "2026-12-13-r2", "table": "2026-12-13", "sources": "2026-12-13", "errata": ["https://americanpeptide.org/errata#e-002"] }
+  ]
+}

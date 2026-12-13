@@ -1,11 +1,12 @@
 import { citation, citations, citationFile } from "@/lib/citations";
+import { DATASET_SNAPSHOT, longDate } from "@/lib/releases";
 import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "How to cite",
   description:
-    "Suggested citations and BibTeX for the Evidence Tier Schema, calculator methods, and the 13 December 2026 dataset snapshot.",
+    `Suggested citations and BibTeX for the Evidence Tier Schema, calculator methods, and the ${longDate(DATASET_SNAPSHOT)} dataset snapshot.`,
   alternates: { canonical: "/cite" },
 };
 
@@ -13,7 +14,7 @@ const SPEC = `American Peptide Project. Evidence Tier Schema, version 0.1.1. 18 
 
 const METHODS = `American Peptide Project. Calculator methods: reconstitution, blend draws, and single-compartment pharmacokinetics. 18 November 2026. https://americanpeptide.org/methods`;
 
-const DATA = `American Peptide Project. Compound identity table. Version 2026-12-13. https://americanpeptide.org/data/2026-12-13/compounds.json`;
+const DATA = `American Peptide Project. Compound identity table. Version ${DATASET_SNAPSHOT}. https://americanpeptide.org/data/${DATASET_SNAPSHOT}/compounds.json`;
 
 export default function CitePage() {
   return (
@@ -63,7 +64,7 @@ export default function CitePage() {
         <Link href="/methods/reconstitution#formulas">/methods/reconstitution#formulas</Link>.
       </p>
 
-      <h2>Dataset snapshot, 13 December 2026</h2>
+      <h2>Dataset snapshot, {longDate(DATASET_SNAPSHOT)}</h2>
       <div className="cite">
         <p>{DATA}</p>
         <p className="meta">
@@ -74,9 +75,9 @@ export default function CitePage() {
       </div>
       <p>
         Name the file you used. Half-life inputs are{" "}
-        <a href="/data/2026-12-13/pk-half-lives.json">pk-half-lives.json</a>. The trials index is{" "}
-        <a href="/data/2026-12-13/trials-index.json">trials-index.json</a>, a reduced ClinicalTrials.gov extract that goes stale.
-        Work that used the 2026-11-18 snapshot should keep citing it; its files stay at their URLs.
+        <a href={`/data/${DATASET_SNAPSHOT}/pk-half-lives.json`}>pk-half-lives.json</a>. The trials index is{" "}
+        <a href={`/data/${DATASET_SNAPSHOT}/trials-index.json`}>trials-index.json</a>, a reduced ClinicalTrials.gov extract that goes stale.
+        Work that used an earlier snapshot should keep citing it; its files stay at their URLs.
         PubChem and ClinicalTrials.gov remain the upstream records.
       </p>
       <h2>Page citations</h2>
