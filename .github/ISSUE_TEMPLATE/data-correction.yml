@@ -1,0 +1,32 @@
+name: Data correction
+description: Report a value in a published dataset or claims file that disagrees with its source.
+title: "[data] "
+labels: ["data-correction"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Corrections are recorded in public. A confirmed error in a frozen snapshot gets an erratum and a new
+        snapshot; the old file stays at its URL. This form is for the published data, not for dosing or
+        medical questions.
+  - type: input
+    id: file
+    attributes:
+      label: File and record
+      description: The dataset URL and the row slug or claim id.
+      placeholder: "https://americanpeptide.org/data/claims/pk-half-lives-2026-12-13.json, pk-half-life-tesamorelin-table-2026-11-18"
+    validations:
+      required: true
+  - type: textarea
+    id: published
+    attributes:
+      label: What the file says
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: What the source says
+      description: Quote the source and give a stable link or identifier (DOI, PMID, SPL set id, NCT number, PubChem CID).
+    validations:
+      required: true

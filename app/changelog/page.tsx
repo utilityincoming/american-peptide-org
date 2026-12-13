@@ -60,6 +60,16 @@ export default function ChangelogPage() {
         <Link href="/standards/evidence-tier/0.1.0">0.1.0</Link> for an archived example. To depend on a specific
         shape, cite a pinned patch URL rather than <code>v0.1</code>.
       </p>
+      <h2 id="feedback-2026-12-13">2026-12-13 — draft review</h2>
+      <ul>
+        <li>
+          Opened public review of the Evidence Tier Schema draft:{" "}
+          <Link href="/standards/evidence-tier/feedback">/standards/evidence-tier/feedback</Link>. It describes how
+          feedback becomes errata or a release and lists six open questions found while writing the half-life
+          claims.
+        </li>
+        <li>Added issue forms for spec feedback and data corrections, and citation metadata for archiving releases.</li>
+      </ul>
       <h2 id="claims-2026-12-13">2026-12-13 — half-life claims</h2>
       <ul>
         <li>

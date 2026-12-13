@@ -37,6 +37,27 @@ citations use public Git commit permalinks, and the DataCite metadata also
 includes the live rendered URL. Vercel supplies the build commit. Local builds
 use their checked-out commit when the working tree is clean.
 
+## Half-life claims
+
+`/data/claims/pk-half-lives` re-expresses the half-life table as Evidence Tier
+claims. To refresh it, run `node scripts/fetch-label-half-lives.mjs`, which
+needs network access to openFDA and fails if a label no longer contains its
+quoted phrase. Then run `node scripts/build-half-life-claims.mjs`, which works
+offline. Commit the new dated source and claims files together, and update the
+import in `app/data/claims/pk-half-lives/page.tsx`. `npm test` fails if a label
+value newly disagrees with the table. Read the disagreement, then correct the
+table or explain it before updating the expected list.
+
+## Packages and DOIs
+
+`packages/calculators` and `packages/evidence-tier` have npm manifests.
+`npm pack ./packages/calculators` compiles the TypeScript to `dist/` first. CI
+checks that both packages build and pack. They have not been published.
+
+`.zenodo.json` and `CITATION.cff` describe the repository for archiving. Once
+the Zenodo GitHub integration is enabled for this repository, each GitHub
+release is archived and receives a DOI.
+
 ## Artwork
 
 Run `npm run assets` to regenerate the illustrations from the current palette

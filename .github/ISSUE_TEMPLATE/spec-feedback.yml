@@ -1,0 +1,50 @@
+name: Evidence Tier Schema feedback
+description: Comment on the public draft, answer an open question, or propose a change for the next release.
+title: "[spec] "
+labels: ["spec-feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reviewing the draft. Open questions for the next release are listed at
+        https://americanpeptide.org/standards/evidence-tier/feedback. Published versions are frozen, so an
+        accepted change lands in a new release, never as an edit to 0.1.1.
+  - type: dropdown
+    id: version
+    attributes:
+      label: Version you read
+      options: ["0.1.1", "0.1.0 (archived)"]
+    validations:
+      required: true
+  - type: input
+    id: section
+    attributes:
+      label: Section or open question
+      description: A section anchor from the spec, such as 8-supersession, or an open question id, such as OQ-2.
+      placeholder: "4-freshness-and-revalidation"
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of feedback
+      options:
+        - Something is ambiguous
+        - Something is wrong
+        - A record I need cannot be expressed
+        - Answer to an open question
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: feedback
+    attributes:
+      label: Feedback
+      description: What you read, what you expected, and why. A short example record helps.
+      render: markdown
+    validations:
+      required: true
+  - type: textarea
+    id: record
+    attributes:
+      label: Example claim (optional)
+      description: A JSON claim that shows the problem. Remove anything you cannot publish.
+      render: json

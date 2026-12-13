@@ -1,0 +1,13 @@
+{
+  "title": "American Peptide Project: open standards, methods, and research data",
+  "upload_type": "dataset",
+  "description": "<p>Release archive of the American Peptide Project publication: the Evidence Tier Schema text and JSON Schema, calculator methods and reference modules, and dated CC BY 4.0 dataset snapshots. Each archive is a copy of the source repository at a tagged release. Cite the specification version or dataset snapshot you used; see https://americanpeptide.org/cite.</p>",
+  "creators": [{ "name": "American Peptide Project" }],
+  "license": "cc-by-4.0",
+  "keywords": ["peptide", "provenance", "evidence tiers", "pharmacokinetics", "open data"],
+  "related_identifiers": [
+    { "identifier": "https://americanpeptide.org", "relation": "isDocumentedBy", "scheme": "url" },
+    { "identifier": "https://americanpeptide.org/standards/evidence-tier/v0.1", "relation": "isSupplementTo", "scheme": "url" }
+  ],
+  "notes": "Code under packages/calculators is MIT licensed. Specifications, schemas, and datasets are CC BY 4.0. See LICENSE in the archive."
+}

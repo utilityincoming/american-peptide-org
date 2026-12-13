@@ -1,0 +1,23 @@
+{
+  "name": "@americanpeptide/calculators",
+  "version": "0.1.0",
+  "description": "Reference implementations of the American Peptide bench calculators: reconstitution, blend draws, blend screen, and single-compartment pharmacokinetics.",
+  "license": "MIT",
+  "type": "module",
+  "homepage": "https://americanpeptide.org/open-source",
+  "repository": { "type": "git", "url": "git+https://github.com/utilityincoming/american-peptide-org.git", "directory": "packages/calculators" },
+  "keywords": ["peptide", "reconstitution", "pharmacokinetics", "half-life"],
+  "sideEffects": false,
+  "exports": {
+    "./reconstitution": { "types": "./dist/reconstitution.d.ts", "default": "./dist/reconstitution.js" },
+    "./blend": { "types": "./dist/blend.d.ts", "default": "./dist/blend.js" },
+    "./blend-screen": { "types": "./dist/blend-screen.d.ts", "default": "./dist/blend-screen.js" },
+    "./pharmacokinetics": { "types": "./dist/pharmacokinetics.d.ts", "default": "./dist/pharmacokinetics.js" }
+  },
+  "files": ["dist", "*.ts", "!*.test.ts", "README.md", "LICENSE"],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepack": "npm run build"
+  },
+  "engines": { "node": ">=18" }
+}

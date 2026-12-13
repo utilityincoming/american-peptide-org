@@ -29,6 +29,11 @@ export default function OpenSourcePage() {
         <Link href="/methods">/methods</Link>.
       </p>
       <pre className="formula">{`node --test packages/calculators/calculators.test.ts`}</pre>
+      <p>
+        Both trees carry npm manifests. <code>npm pack ./packages/calculators</code> builds JavaScript with type
+        declarations, one subpath per module. The packages are not yet on the npm registry; download the files
+        below or build from the repository.
+      </p>
       {methods.map((method) => <section key={method.id} id={method.id}>
         <h3>{method.title}</h3>
         <p><a href={calculatorSource(method.id)} download>Download {method.id}.ts</a>{" · "}
