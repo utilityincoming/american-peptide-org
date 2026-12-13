@@ -42,9 +42,11 @@ use their checked-out commit when the working tree is clean.
 `/data/claims/pk-half-lives` re-expresses the half-life table as Evidence Tier
 claims. To refresh it, run `node scripts/fetch-label-half-lives.mjs`, which
 needs network access to openFDA and fails if a label no longer contains its
-quoted phrase. Then run `node scripts/build-half-life-claims.mjs`, which works
-offline. Commit the new dated source and claims files together, and update the
-import in `app/data/claims/pk-half-lives/page.tsx`. `npm test` fails if a label
+quoted phrase. Then add a release to `RELEASES` in
+`scripts/build-half-life-claims.mjs`, naming its table snapshot and excerpt
+date, and run the script, which works offline. Published releases rebuild
+byte-identical; tests fail if one changes. Commit the new files together, and
+update the import in `app/data/claims/pk-half-lives/page.tsx`. `npm test` fails if a label
 value newly disagrees with the table. Read the disagreement, then correct the
 table or explain it before updating the expected list.
 

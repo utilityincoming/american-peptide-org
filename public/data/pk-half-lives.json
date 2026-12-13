@@ -1,9 +1,12 @@
 {
   "title": "Half-life reference table used by the pharmacokinetic calculators",
-  "version": "2026-11-18",
+  "version": "2026-12-13",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "scope_note": "Published approximate elimination half-lives, in hours, for the parent compound. Null means no established human figure is stored. These rows are inputs to a single-compartment model, not dosing guidance.",
-  "citation": "American Peptide Project. Pharmacokinetic half-life table. Version 2026-11-18. https://americanpeptide.org/data/pk-half-lives.json",
+  "citation": "American Peptide Project. Pharmacokinetic half-life table. Version 2026-12-13. https://americanpeptide.org/data/pk-half-lives.json",
+  "errata": [
+    "https://americanpeptide.org/errata#e-002"
+  ],
   "records": [
     {
       "slug": "semaglutide",
@@ -198,9 +201,9 @@
     {
       "slug": "tesamorelin",
       "label": "Tesamorelin",
-      "half_life_hours_low": 0.4,
-      "half_life_hours_high": 0.6,
-      "source_note": "FDA label (Egrifta): ~26\u201338 min",
+      "half_life_hours_low": 0.1333,
+      "half_life_hours_high": 0.1833,
+      "source_note": "FDA labels (Egrifta SV, Egrifta WR): 8\u201311 min",
       "classes": [
         "ghrh"
       ]

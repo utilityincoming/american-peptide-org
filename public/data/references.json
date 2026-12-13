@@ -1,8 +1,8 @@
 {
   "title": "Structured references cited by the methods pages and the half-life table",
-  "version": "2026-11-18",
+  "version": "2026-12-13",
   "license": "https://creativecommons.org/licenses/by/4.0/",
-  "citation": "American Peptide Project. Structured references. Version 2026-11-18. https://americanpeptide.org/data/references.json",
+  "citation": "American Peptide Project. Structured references. Version 2026-12-13. https://americanpeptide.org/data/references.json",
   "note": "Identifiers point at the public record. The source_note strings are the wording stored beside each half-life in the calculator table, not a quotation from the label.",
   "references": [
     {
@@ -74,7 +74,7 @@
     {
       "id": "fda-egrifta",
       "type": "label",
-      "title": "Egrifta prescribing information (tesamorelin), half-life about 26–38 minutes",
+      "title": "EGRIFTA SV and EGRIFTA WR prescribing information (tesamorelin), mean elimination half-life 8 and 11 minutes. Corrected by erratum E-002; the earlier entry gave 26–38 minutes.",
       "source_name": "FDA label",
       "relates_to": ["tesamorelin"]
     },

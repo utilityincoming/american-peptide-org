@@ -1,11 +1,11 @@
 {
   "title": "Trials index snapshot",
-  "version": "2026-11-18",
+  "version": "2026-12-13",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "upstream": "https://clinicaltrials.gov/api/v2/studies",
   "retrieved_at": "2026-11-19T02:30:00Z",
   "note": "Five studies per query term, as returned by ClinicalTrials.gov on the retrieval date, fields reduced to the index columns. Not a complete trials database. Re-query the upstream API before citing a status.",
-  "citation": "American Peptide Project. Trials index snapshot, 18 November 2026. https://americanpeptide.org/data/trials-index.json",
+  "citation": "American Peptide Project. Trials index snapshot, 13 December 2026. https://americanpeptide.org/data/trials-index.json",
   "studies": [
     {
       "query": "semaglutide",

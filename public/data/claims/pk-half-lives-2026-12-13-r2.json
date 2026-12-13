@@ -1,0 +1,1308 @@
+{
+  "title": "Half-life table as Evidence Tier claims",
+  "version": "2026-12-13-r2",
+  "schema": "https://americanpeptide.org/standards/evidence-tier/0.1.1/schema.json",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "citation": "American Peptide Project. Half-life table as Evidence Tier claims. Version 2026-12-13-r2. https://americanpeptide.org/data/claims/pk-half-lives-2026-12-13-r2.json",
+  "derived_from": [
+    "https://americanpeptide.org/data/2026-12-13/pk-half-lives.json",
+    "https://americanpeptide.org/data/sources/fda-label-half-lives-2026-12-13.json"
+  ],
+  "errata": [
+    "https://americanpeptide.org/errata#e-002"
+  ],
+  "note": "One claim per sourced value. FDA label values are clinical. Table values with no structured source are community. Where a label value exists, the table value is kept as a superseded claim so the change is visible. table_checks records whether each label value falls inside the table's stored range.",
+  "summary": {
+    "claims": 51,
+    "current": 42,
+    "superseded": 9,
+    "not_claimed": 3,
+    "current_by_tier": {
+      "reference": 0,
+      "clinical": 10,
+      "preclinical": 0,
+      "third_party": 0,
+      "vendor_reported": 0,
+      "community": 32
+    },
+    "evidence_floor": "community",
+    "table_disagreements": []
+  },
+  "table_checks": [
+    {
+      "slug": "semaglutide",
+      "claim": "pk-half-life-semaglutide-2026-12-13",
+      "label_hours": 168,
+      "table_range_hours": [
+        150,
+        184
+      ],
+      "agrees": true
+    },
+    {
+      "slug": "liraglutide",
+      "claim": "pk-half-life-liraglutide-2026-12-13",
+      "label_hours": 13,
+      "table_range_hours": [
+        12,
+        14
+      ],
+      "agrees": true
+    },
+    {
+      "slug": "tirzepatide",
+      "claim": "pk-half-life-tirzepatide-2026-12-13",
+      "label_hours": 120,
+      "table_range_hours": [
+        115,
+        125
+      ],
+      "agrees": true
+    },
+    {
+      "slug": "dulaglutide",
+      "claim": "pk-half-life-dulaglutide-2026-12-13",
+      "label_hours": 120,
+      "table_range_hours": [
+        108,
+        132
+      ],
+      "agrees": true
+    },
+    {
+      "slug": "exenatide",
+      "claim": "pk-half-life-exenatide-2026-12-13",
+      "label_hours": 2.4,
+      "table_range_hours": [
+        2.4,
+        2.4
+      ],
+      "agrees": true
+    },
+    {
+      "slug": "pramlintide",
+      "claim": "pk-half-life-pramlintide-2026-12-13",
+      "label_hours": 0.8,
+      "table_range_hours": [
+        0.8,
+        0.8
+      ],
+      "agrees": true
+    },
+    {
+      "slug": "tesamorelin",
+      "claim": "pk-half-life-tesamorelin-egrifta-sv-2026-12-13",
+      "label_hours": 0.1333,
+      "table_range_hours": [
+        0.1333,
+        0.1833
+      ],
+      "agrees": true
+    },
+    {
+      "slug": "tesamorelin",
+      "claim": "pk-half-life-tesamorelin-egrifta-wr-2026-12-13",
+      "label_hours": 0.1833,
+      "table_range_hours": [
+        0.1333,
+        0.1833
+      ],
+      "agrees": true
+    },
+    {
+      "slug": "pt-141",
+      "claim": "pk-half-life-pt-141-2026-12-13",
+      "label_hours": 2.7,
+      "table_range_hours": [
+        2.7,
+        2.7
+      ],
+      "agrees": true
+    },
+    {
+      "slug": "teriparatide",
+      "claim": "pk-half-life-teriparatide-2026-12-13",
+      "label_hours": 1,
+      "table_range_hours": [
+        1,
+        1
+      ],
+      "agrees": true
+    }
+  ],
+  "claims": [
+    {
+      "id": "pk-half-life-semaglutide-2026-12-13",
+      "field": "half_life_elimination",
+      "value": 168,
+      "unit": "h",
+      "tier": "clinical",
+      "freshness": "current",
+      "estimate_kind": "pharmacokinetic",
+      "scope": "human.sc",
+      "scope_note": "Elimination half-life stated in the FDA prescribing information for Ozempic, converted to hours (1 week = 168 h). A label summary of human pharmacokinetic studies. An input to a single-compartment teaching model, not dosing guidance.",
+      "provenance": {
+        "source_type": "publication",
+        "source_name": "FDA prescribing information, via openFDA",
+        "source_id": "SPL set 42bdd912-2393-44c4-b7e0-47672ca28991, version 1",
+        "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=42bdd912-2393-44c4-b7e0-47672ca28991",
+        "method": "Matched the label sentence “With an elimination half-life of approximately 1 week, semaglutide will be present in the circulation for about 5 weeks after the last dose.” Label effective 2026-07-30, listed by A-S Medication Solutions.",
+        "retrieved_at": "2026-12-13T07:40:04Z",
+        "schema_version": "0.1.1"
+      }
+    },
+    {
+      "id": "pk-half-life-semaglutide-table-2026-12-13",
+      "field": "half_life_elimination",
+      "value": 167,
+      "unit": "h",
+      "range": [
+        150,
+        184
+      ],
+      "tier": "community",
+      "freshness": "superseded",
+      "estimate_kind": "pharmacokinetic",
+      "scope_note": "Value as stored in the American Peptide calculator half-life table, whose note reads “FDA label (Ozempic/Wegovy): ~1 week”. No structured source is attached, so it is held at community, the floor for a number not yet sourced. The value is the midpoint of the stored range. It is not a measured human half-life and not dosing guidance.",
+      "superseded_by": "pk-half-life-semaglutide-2026-12-13",
+      "provenance": {
+        "source_type": "aggregate",
+        "source_name": "American Peptide calculator half-life table",
+        "source_id": "pk-half-lives 2026-12-13, row semaglutide",
+        "source_url": "https://americanpeptide.org/data/2026-12-13/pk-half-lives.json",
+        "method": "Read from the dated snapshot. The snapshot records a date and no time, so retrieved_at is midnight UTC on 2026-12-13.",
+        "retrieved_at": "2026-12-13T00:00:00Z",
+        "schema_version": "0.1.1"
+      }
+    },
+    {
+      "id": "pk-half-life-liraglutide-2026-12-13",
+      "field": "half_life_elimination",
+      "value": 13,
+      "unit": "h",
+      "tier": "clinical",
+      "freshness": "current",
+      "estimate_kind": "pharmacokinetic",
+      "scope": "human.sc",
+      "scope_note": "Elimination half-life stated in the FDA prescribing information for Victoza, converted to hours (stated in hours). A label summary of human pharmacokinetic studies. An input to a single-compartment teaching model, not dosing guidance.",
+      "provenance": {
+        "source_type": "publication",
+        "source_name": "FDA prescribing information, via openFDA",
+        "source_id": "SPL set 5a9ef4ea-c76a-4d34-a604-27c5b505f5a4, version 31",
+        "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9ef4ea-c76a-4d34-a604-27c5b505f5a4",
+        "method": "Matched the label sentence “The mean apparent clearance following subcutaneous administration of a single dose of liraglutide is approximately 1.2 L/h with an elimination half-life of approximately 13 hours.” Label effective 2025-10-14, listed by Novo Nordisk.",
+        "retrieved_at": "2026-12-13T07:40:04Z",
+        "schema_version": "0.1.1"
+      }
+    },
+    {
+      "id": "pk-half-life-liraglutide-table-2026-12-13",
+      "field": "half_life_elimination",
+      "value": 13,
+      "unit": "h",
+      "range": [
+        12,
+        14
+      ],
+      "tier": "community",
+      "freshness": "superseded",
+      "estimate_kind": "pharmacokinetic",
+      "scope_note": "Value as stored in the American Peptide calculator half-life table, whose note reads “FDA label (Victoza/Saxenda): ~13 h”. No structured source is attached, so it is held at community, the floor for a number not yet sourced. The value is the midpoint of the stored range. It is not a measured human half-life and not dosing guidance.",
+      "superseded_by": "pk-half-life-liraglutide-2026-12-13",
+      "provenance": {
+        "source_type": "aggregate",
+        "source_name": "American Peptide calculator half-life table",
+        "source_id": "pk-half-lives 2026-12-13, row liraglutide",
+        "source_url": "https://americanpeptide.org/data/2026-12-13/pk-half-lives.json",
+        "method": "Read from the dated snapshot. The snapshot records a date and no time, so retrieved_at is midnight UTC on 2026-12-13.",
+        "retrieved_at": "2026-12-13T00:00:00Z",
+        "schema_version": "0.1.1"
+      }
+    },
+    {
+      "id": "pk-half-life-tirzepatide-2026-12-13",
+      "field": "half_life_elimination",
+      "value": 120,
+      "unit": "h",
+      "tier": "clinical",
+      "freshness": "current",
+      "estimate_kind": "pharmacokinetic",
+      "scope": "human.sc",
+      "scope_note": "Elimination half-life stated in the FDA prescribing information for MOUNJARO, converted to hours (5 days = 120 h). A label summary of human pharmacokinetic studies. An input to a single-compartment teaching model, not dosing guidance.",
+      "provenance": {
+        "source_type": "publication",
+        "source_name": "FDA prescribing information, via openFDA",
+        "source_id": "SPL set 0818426a-53eb-4db7-9609-bbae1e7a3964, version 1",
+        "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0818426a-53eb-4db7-9609-bbae1e7a3964",
+        "method": "Matched the label sentence “The apparent population mean clearance of tirzepatide is 0.061 L/h with an elimination half-life of approximately 5 days, enabling once-weekly dosing.” Label effective 2026-07-29, listed by A-S Medication Solutions.",
+        "retrieved_at": "2026-12-13T07:40:04Z",
+        "schema_version": "0.1.1"
+      }
+    },
+    {
+      "id": "pk-half-life-tirzepatide-table-2026-12-13",
+      "field": "half_life_elimination",
+      "value": 120,
+      "unit": "h",
+      "range": [
+        115,
+        125
+      ],
+      "tier": "community",
+      "freshness": "superseded",
+      "estimate_kind": "pharmacokinetic",
+      "scope_note": "Value as stored in the American Peptide calculator half-life table, whose note reads “FDA label (Mounjaro): ~5 days”. No structured source is attached, so it is held at community, the floor for a number not yet sourced. The value is the midpoint of the stored range. It is not a measured human half-life and not dosing guidance.",
+      "superseded_by": "pk-half-life-tirzepatide-2026-12-13",
+      "provenance": {
+        "source_type": "aggregate",
+        "source_name": "American Peptide calculator half-life table",
+        "source_id": "pk-half-lives 2026-12-13, row tirzepatide",
+        "source_url": "https://americanpeptide.org/data/2026-12-13/pk-half-lives.json",
+        "method": "Read from the dated snapshot. The snapshot records a date and no time, so retrieved_at is midnight UTC on 2026-12-13.",
+        "retrieved_at": "2026-12-13T00:00:00Z",
+        "schema_version": "0.1.1"
+      }
+    },
+    {
+      "id": "pk-half-life-retatrutide-table-2026-12-13",
+      "field": "half_life_elimination",
+      "value": 156,
+      "unit": "h",
+      "range": [
+        144,
+        168
+      ],
+      "tier": "community",
+      "freshness": "current",
+      "estimate_kind": "pharmacokinetic",
+      "scope_note": "Value as stored in the American Peptide calculator half-life table, whose note reads “Phase-II PK reports: ~6 days (once-weekly)”. No structured source is attached, so it is held at community, the floor for a number not yet sourced. The value is the midpoint of the stored range. It is not a measured human half-life and not dosing guidance.",
+      "provenance": {
+        "source_type": "aggregate",
+        "source_name": "American Peptide calculator half-life table",
+        "source_id": "pk-half-lives 2026-12-13, row retatrutide",
+        "source_url": "https://americanpeptide.org/data/2026-12-13/pk-half-lives.json",
+        "method": "Read from the dated snapshot. The snapshot records a date and no time, so retrieved_at is midnight UTC on 2026-12-13.",
+        "retrieved_at": "2026-12-13T00:00:00Z",
+        "schema_version": "0.1.1"
+      }
+    },
+    {
+      "id": "pk-half-life-cagrilintide-table-2026-12-13",
+      "field": "half_life_elimination",
+      "value": 177,
+      "unit": "h",
+      "range": [
+        159,
+        195
+      ],
+      "tier": "community",
+      "freshness": "current",
+      "estimate_kind": "pharmacokinetic",
+      "scope_note": "Value as stored in the American Peptide calculator half-life table, whose note reads “Phase-I PK: ~7–8 days (once-weekly)”. No structured source is attached, so it is held at community, the floor for a number not yet sourced. The value is the midpoint of the stored range. It is not a measured human half-life and not dosing guidance.",
+      "provenance": {
+        "source_type": "aggregate",
+        "source_name": "American Peptide calculator half-life table",
+        "source_id": "pk-half-lives 2026-12-13, row cagrilintide",
+        "source_url": "https://americanpeptide.org/data/2026-12-13/pk-half-lives.json",
+        "method": "Read from the dated snapshot. The snapshot records a date and no time, so retrieved_at is midnight UTC on 2026-12-13.",
+        "retrieved_at": "2026-12-13T00:00:00Z",
+        "schema_version": "0.1.1"
+      }
+    },
+    {
+      "id": "pk-half-life-cagrisema-table-2026-12-13",
+      "field": "half_life_elimination",
+      "value": 167,
+      "unit": "h",
+      "range": [
+        150,
+        184
+      ],
+      "tier": "community",
+      "freshness": "current",
+      "estimate_kind": "pharmacokinetic",
+      "scope_note": "Value as stored in the American Peptide calculator half-life table, whose note reads “Semaglutide + cagrilintide co-formulation, once-weekly”. No structured source is attached, so it is held at community, the floor for a number not yet sourced. The value is the midpoint of the stored range. It is not a measured human half-life and not dosing guidance.",
+      "provenance": {
+        "source_type": "aggregate",
+        "source_name": "American Peptide calculator half-life table",
+        "source_id": "pk-half-lives 2026-12-13, row cagrisema",
+        "source_url": "https://americanpeptide.org/data/2026-12-13/pk-half-lives.json",
+        "method": "Read from the dated snapshot. The snapshot records a date and no time, so retrieved_at is midnight UTC on 2026-12-13.",
+        "retrieved_at": "2026-12-13T00:00:00Z",
+        "schema_version": "0.1.1"
+      }
+    },
+    {
+      "id": "pk-half-life-mazdutide-table-2026-12-13",
+      "field": "half_life_elimination",
+      "value": 144,
+      "unit": "h",
+      "range": [
+        120,
+        168
+      ],
+      "tier": "community",
+      "freshness": "current",
+      "estimate_kind": "pharmacokinetic",
+      "scope_note": "Value as stored in the American Peptide calculator half-life table, whose note reads “GLP-1/glucagon dual agonist, once-weekly PK reports”. No structured source is attached, so it is held at community, the floor for a number not yet sourced. The value is the midpoint of the stored range. It is not a measured human half-life and not dosing guidance.",
+      "provenance": {
+        "source_type": "aggregate",
+        "source_name": "American Peptide calculator half-life table",
+        "source_id": "pk-half-lives 2026-12-13, row mazdutide",
+        "source_url": "https://americanpeptide.org/data/2026-12-13/pk-half-lives.json",
+        "method": "Read from the dated snapshot. The snapshot records a date and no time, so retrieved_at is midnight UTC on 2026-12-13.",
+        "retrieved_at": "2026-12-13T00:00:00Z",
+        "schema_version": "0.1.1"
+      }
+    },
+    {
+      "id": "pk-half-life-survodutide-table-2026-12-13",
+      "field": "half_life_elimination",
+      "value": 144,
+      "unit": "h",
+      "range": [
+        120,
+        168
+      ],
+      "tier": "community",
+      "freshness": "current",
+      "estimate_kind": "pharmacokinetic",
+      "scope_note": "Value as stored in the American Peptide calculator half-life table, whose note reads “GLP-1/glucagon dual agonist, once-weekly PK reports”. No structured source is attached, so it is held at community, the floor for a number not yet sourced. The value is the midpoint of the stored range. It is not a measured human half-life and not dosing guidance.",
+      "provenance": {
+        "source_type": "aggregate",
+        "source_name": "American Peptide calculator half-life table",
+        "source_id": "pk-half-lives 2026-12-13, row survodutide",
+        "source_url": "https://americanpeptide.org/data/2026-12-13/pk-half-lives.json",
+        "method": "Read from the dated snapshot. The snapshot records a date and no time, so retrieved_at is midnight UTC on 2026-12-13.",
+        "retrieved_at": "2026-12-13T00:00:00Z",
+        "schema_version": "0.1.1"
+      }
+    },
+    {
+      "id": "pk-half-life-orforglipron-table-2026-12-13",
+      "field": "half_life_elimination",
+      "value": 39,
+      "unit": "h",
+      "range": [
+        29,
+        49
+      ],
+      "tier": "community",
+      "freshness": "current",
+      "estimate_kind": "pharmacokinetic",
+      "scope_note": "Value as stored in the American Peptide calculator half-life table, whose note reads “Phase-I PK: 29–49 h (once-daily oral)”. No structured source is attached, so it is held at community, the floor for a number not yet sourced. The value is the midpoint of the stored range. It is not a measured human half-life and not dosing guidance.",
+      "provenance": {
+        "source_type": "aggregate",
+        "source_name": "American Peptide calculator half-life table",
+        "source_id": "pk-half-lives 2026-12-13, row orforglipron",
+        "source_url": "https://americanpeptide.org/data/2026-12-13/pk-half-lives.json",
+        "method": "Read from the dated snapshot. The snapshot records a date and no time, so retrieved_at is midnight UTC on 2026-12-13.",
+        "retrieved_at": "2026-12-13T00:00:00Z",
+        "schema_version": "0.1.1"
+      }
+    },
+    {
+      "id": "pk-half-life-dulaglutide-2026-12-13",
+      "field": "half_life_elimination",
+      "value": 120,
+      "unit": "h",
+      "tier": "clinical",
+      "freshness": "current",
+      "estimate_kind": "pharmacokinetic",
+      "scope": "human.sc",
+      "scope_note": "Elimination half-life stated in the FDA prescribing information for TRULICITY, converted to hours (5 days = 120 h). A label summary of human pharmacokinetic studies. An input to a single-compartment teaching model, not dosing guidance.",
+      "provenance": {
+        "source_type": "publication",
+        "source_name": "FDA prescribing information, via openFDA",
+        "source_id": "SPL set af4e38a6-ad3f-480c-ae82-5ac6c7735b99, version 1",
+        "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=af4e38a6-ad3f-480c-ae82-5ac6c7735b99",
+        "method": "Matched the label sentence “The elimination half-life of dulaglutide was approximately 5 days.” Label effective 2025-07-03, listed by A-S Medication Solutions.",
+        "retrieved_at": "2026-12-13T07:40:04Z",
+        "schema_version": "0.1.1"
+      }
+    },
+    {
+      "id": "pk-half-life-dulaglutide-table-2026-12-13",
+      "field": "half_life_elimination",
+      "value": 120,
+      "unit": "h",
+      "range": [
+        108,
+        132
+      ],
+      "tier": "community",
+      "freshness": "superseded",
+      "estimate_kind": "pharmacokinetic",
+      "scope_note": "Value as stored in the American Peptide calculator half-life table, whose note reads “FDA label (Trulicity): ~5 days”. No structured source is attached, so it is held at community, the floor for a number not yet sourced. The value is the midpoint of the stored range. It is not a measured human half-life and not dosing guidance.",
+      "superseded_by": "pk-half-life-dulaglutide-2026-12-13",
+      "provenance": {
+        "source_type": "aggregate",
+        "source_name": "American Peptide calculator half-life table",
+        "source_id": "pk-half-lives 2026-12-13, row dulaglutide",
+        "source_url": "https://americanpeptide.org/data/2026-12-13/pk-half-lives.json",
+        "method": "Read from the dated snapshot. The snapshot records a date and no time, so retrieved_at is midnight UTC on 2026-12-13.",
+        "retrieved_at": "2026-12-13T00:00:00Z",
+        "schema_version": "0.1.1"
+      }
+    },
+    {
+      "id": "pk-half-life-exenatide-2026-12-13",
+      "field": "half_life_elimination",
+      "value": 2.4,
+      "unit": "h",
+      "tier": "clinical",
+      "freshness": "current",
+      "estimate_kind": "pharmacokinetic",
+      "scope": "human.sc",
+      "scope_note": "Elimination half-life stated in the FDA prescribing information for Byetta, converted to hours (stated in hours). A label summary of human pharmacokinetic studies. An input to a single-compartment teaching model, not dosing guidance.",
+      "provenance": {
+        "source_type": "publication",
+        "source_name": "FDA prescribing information, via openFDA",
+        "source_id": "SPL set 53d03c03-ebf7-418d-88a8-533eabd2ee4f, version 26",
+        "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=53d03c03-ebf7-418d-88a8-533eabd2ee4f",
+        "method": "Matched the label sentence “The mean apparent clearance of exenatide in humans is 9.1 L/hour and the mean terminal half-life is 2.4 hours.” Label effective 2025-09-02, listed by AstraZeneca Pharmaceuticals LP.",
+        "retrieved_at": "2026-12-13T07:40:04Z",
+        "schema_version": "0.1.1"
+      }
+    },
+    {
+      "id": "pk-half-life-exenatide-table-2026-12-13",
+      "field": "half_life_elimination",
+      "value": 2.4,
+      "unit": "h",
+      "range": [
+        2.4,
+        2.4
+      ],
+      "tier": "community",
+      "freshness": "superseded",
+      "estimate_kind": "pharmacokinetic",
+      "scope_note": "Value as stored in the American Peptide calculator half-life table, whose note reads “FDA label (Byetta, immediate-release): ~2.4 h”. No structured source is attached, so it is held at community, the floor for a number not yet sourced. The value is the midpoint of the stored range. It is not a measured human half-life and not dosing guidance.",
+      "superseded_by": "pk-half-life-exenatide-2026-12-13",
+      "provenance": {
+        "source_type": "aggregate",
+        "source_name": "American Peptide calculator half-life table",
+        "source_id": "pk-half-lives 2026-12-13, row exenatide",
+        "source_url": "https://americanpeptide.org/data/2026-12-13/pk-half-lives.json",
+        "method": "Read from the dated snapshot. The snapshot records a date and no time, so retrieved_at is midnight UTC on 2026-12-13.",
+        "retrieved_at": "2026-12-13T00:00:00Z",
+        "schema_version": "0.1.1"
+      }
+    },
+    {
+      "id": "pk-half-life-petrelintide-table-2026-12-13",
+      "field": "half_life_elimination",
+      "value": 240,
+      "unit": "h",
+      "range": [
+        216,
+        264
+      ],
+      "tier": "community",
+      "freshness": "current",
+      "estimate_kind": "pharmacokinetic",
+      "scope_note": "Value as stored in the American Peptide calculator half-life table, whose note reads “Phase-I PK: ~10 days (once-weekly)”. No structured source is attached, so it is held at community, the floor for a number not yet sourced. The value is the midpoint of the stored range. It is not a measured human half-life and not dosing guidance.",
+      "provenance": {
+        "source_type": "aggregate",
+        "source_name": "American Peptide calculator half-life table",
+        "source_id": "pk-half-lives 2026-12-13, row petrelintide",
+        "source_url": "https://americanpeptide.org/data/2026-12-13/pk-half-lives.json",
+        "method": "Read from the dated snapshot. The snapshot records a date and no time, so retrieved_at is midnight UTC on 2026-12-13.",
+        "retrieved_at": "2026-12-13T00:00:00Z",
+        "schema_version": "0.1.1"
+      }
+    },
+    {
+      "id": "pk-half-life-pramlintide-2026-12-13",
+      "field": "half_life_elimination",
+      "value": 0.8,
+      "unit": "h",
+      "tier": "clinical",
+      "freshness": "current",
+      "estimate_kind": "pharmacokinetic",
+      "scope": "human.sc",
+      "scope_note": "Elimination half-life stated in the FDA prescribing information for SymlinPen, converted to hours (48 min = 0.8 h). A label summary of human pharmacokinetic studies. An input to a single-compartment teaching model, not dosing guidance.",
+      "provenance": {
+        "source_type": "publication",
+        "source_name": "FDA prescribing information, via openFDA",
+        "source_id": "SPL set 4aea30ff-eb0d-45c1-b114-3127966328ff, version 18",
+        "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4aea30ff-eb0d-45c1-b114-3127966328ff",
+        "method": "Matched the label sentence “In healthy individuals, the half-life of pramlintide is approximately 48 minutes.” Label effective 2019-12-18, listed by AstraZeneca Pharmaceuticals LP.",
+        "retrieved_at": "2026-12-13T07:40:04Z",
+        "schema_version": "0.1.1"
+      }
+    },
+    {
+      "id": "pk-half-life-pramlintide-table-2026-12-13",
+      "field": "half_life_elimination",
+      "value": 0.8,
+      "unit": "h",
+      "range": [
+        0.8,
+        0.8
+      ],
+      "tier": "community",
+      "freshness": "superseded",
+      "estimate_kind": "pharmacokinetic",
+      "scope_note": "Value as stored in the American Peptide calculator half-life table, whose note reads “FDA label (Symlin): ~48 min”. No structured source is attached, so it is held at community, the floor for a number not yet sourced. The value is the midpoint of the stored range. It is not a measured human half-life and not dosing guidance.",
+      "superseded_by": "pk-half-life-pramlintide-2026-12-13",
+      "provenance": {
+        "source_type": "aggregate",
+        "source_name": "American Peptide calculator half-life table",
+        "source_id": "pk-half-lives 2026-12-13, row pramlintide",
+        "source_url": "https://americanpeptide.org/data/2026-12-13/pk-half-lives.json",
+        "method": "Read from the dated snapshot. The snapshot records a date and no time, so retrieved_at is midnight UTC on 2026-12-13.",
+        "retrieved_at": "2026-12-13T00:00:00Z",
+        "schema_version": "0.1.1"
+      }
+    },
+    {
+      "id": "pk-half-life-amylin-table-2026-12-13",
+      "field": "half_life_elimination",
+      "value": 0.21,
+      "unit": "h",
+      "range": [
+        0.2,
+        0.22
+      ],
+      "tier": "community",
+      "freshness": "current",
+      "estimate_kind": "pharmacokinetic",
+      "scope_note": "Value as stored in the American Peptide calculator half-life table, whose note reads “Native amylin: ~13 min”. No structured source is attached, so it is held at community, the floor for a number not yet sourced. The value is the midpoint of the stored range. It is not a measured human half-life and not dosing guidance.",
+      "provenance": {
+        "source_type": "aggregate",
+        "source_name": "American Peptide calculator half-life table",
+        "source_id": "pk-half-lives 2026-12-13, row amylin",
+        "source_url": "https://americanpeptide.org/data/2026-12-13/pk-half-lives.json",
+        "method": "Read from the dated snapshot. The snapshot records a date and no time, so retrieved_at is midnight UTC on 2026-12-13.",
+        "retrieved_at": "2026-12-13T00:00:00Z",
+        "schema_version": "0.1.1"
+      }
+    },
+    {
+      "id": "pk-half-life-glucagon-table-2026-12-13",
+      "field": "half_life_elimination",
+      "value": 0.2,
+      "unit": "h",
+      "range": [
+        0.1,
+        0.3
+      ],
+      "tier": "community",
+      "freshness": "current",
+      "estimate_kind": "pharmacokinetic",
+      "scope_note": "Value as stored in the American Peptide calculator half-life table, whose note reads “Native glucagon: 8–18 min”. No structured source is attached, so it is held at community, the floor for a number not yet sourced. The value is the midpoint of the stored range. It is not a measured human half-life and not dosing guidance.",
+      "provenance": {
+        "source_type": "aggregate",
+        "source_name": "American Peptide calculator half-life table",
+        "source_id": "pk-half-lives 2026-12-13, row glucagon",
+        "source_url": "https://americanpeptide.org/data/2026-12-13/pk-half-lives.json",
+        "method": "Read from the dated snapshot. The snapshot records a date and no time, so retrieved_at is midnight UTC on 2026-12-13.",
+        "retrieved_at": "2026-12-13T00:00:00Z",
+        "schema_version": "0.1.1"
+      }
+    },
+    {
+      "id": "pk-half-life-aod-9604-table-2026-12-13",
+      "field": "half_life_elimination",
+      "value": 0.75,
+      "unit": "h",
+      "range": [
+        0.5,
+        1
+      ],
+      "tier": "community",
+      "freshness": "current",
+      "estimate_kind": "pharmacokinetic",
+      "scope_note": "Value as stored in the American Peptide calculator half-life table, whose note reads “hGH-fragment analog, short reference half-life”. No structured source is attached, so it is held at community, the floor for a number not yet sourced. The value is the midpoint of the stored range. It is not a measured human half-life and not dosing guidance.",
+      "provenance": {
+        "source_type": "aggregate",
+        "source_name": "American Peptide calculator half-life table",
+        "source_id": "pk-half-lives 2026-12-13, row aod-9604",
+        "source_url": "https://americanpeptide.org/data/2026-12-13/pk-half-lives.json",
+        "method": "Read from the dated snapshot. The snapshot records a date and no time, so retrieved_at is midnight UTC on 2026-12-13.",
+        "retrieved_at": "2026-12-13T00:00:00Z",
+        "schema_version": "0.1.1"
+      }
+    },
+    {
+      "id": "pk-half-life-hgh-fragment-176-191-table-2026-12-13",
+      "field": "half_life_elimination",
+      "value": 0.45,
+      "unit": "h",
+      "range": [
+        0.3,
+        0.6
+      ],
+      "tier": "community",
+      "freshness": "current",
+      "estimate_kind": "pharmacokinetic",
+      "scope_note": "Value as stored in the American Peptide calculator half-life table, whose note reads “Short fragment, reference estimate”. No structured source is attached, so it is held at community, the floor for a number not yet sourced. The value is the midpoint of the stored range. It is not a measured human half-life and not dosing guidance.",
+      "provenance": {
+        "source_type": "aggregate",
+        "source_name": "American Peptide calculator half-life table",
+        "source_id": "pk-half-lives 2026-12-13, row hgh-fragment-176-191",
+        "source_url": "https://americanpeptide.org/data/2026-12-13/pk-half-lives.json",
+        "method": "Read from the dated snapshot. The snapshot records a date and no time, so retrieved_at is midnight UTC on 2026-12-13.",
+        "retrieved_at": "2026-12-13T00:00:00Z",
+        "schema_version": "0.1.1"
+      }
+    },
+    {
+      "id": "pk-half-life-somatropin-table-2026-12-13",
+      "field": "half_life_elimination",
+      "value": 3,
+      "unit": "h",
+      "range": [
+        2.5,
+        3.5
+      ],
+      "tier": "community",
+      "freshness": "current",
+      "estimate_kind": "pharmacokinetic",
+      "scope_note": "Value as stored in the American Peptide calculator half-life table, whose note reads “Subcutaneous rhGH: ~2–4 h”. No structured source is attached, so it is held at community, the floor for a number not yet sourced. The value is the midpoint of the stored range. It is not a measured human half-life and not dosing guidance.",
+      "provenance": {
+        "source_type": "aggregate",
+        "source_name": "American Peptide calculator half-life table",
+        "source_id": "pk-half-lives 2026-12-13, row somatropin",
+        "source_url": "https://americanpeptide.org/data/2026-12-13/pk-half-lives.json",
+        "method": "Read from the dated snapshot. The snapshot records a date and no time, so retrieved_at is midnight UTC on 2026-12-13.",
+        "retrieved_at": "2026-12-13T00:00:00Z",
+        "schema_version": "0.1.1"
+      }
+    },
+    {
+      "id": "pk-half-life-sermorelin-table-2026-12-13",
+      "field": "half_life_elimination",
+      "value": 0.185,
+      "unit": "h",
+      "range": [
+        0.17,
+        0.2
+      ],
+      "tier": "community",
+      "freshness": "current",
+      "estimate_kind": "pharmacokinetic",
+      "scope_note": "Value as stored in the American Peptide calculator half-life table, whose note reads “GHRH(1-29): ~10–12 min”. No structured source is attached, so it is held at community, the floor for a number not yet sourced. The value is the midpoint of the stored range. It is not a measured human half-life and not dosing guidance.",
+      "provenance": {
+        "source_type": "aggregate",
+        "source_name": "American Peptide calculator half-life table",
+        "source_id": "pk-half-lives 2026-12-13, row sermorelin",
+        "source_url": "https://americanpeptide.org/data/2026-12-13/pk-half-lives.json",
+        "method": "Read from the dated snapshot. The snapshot records a date and no time, so retrieved_at is midnight UTC on 2026-12-13.",
+        "retrieved_at": "2026-12-13T00:00:00Z",
+        "schema_version": "0.1.1"
+      }
+    },
+    {
+      "id": "pk-half-life-tesamorelin-egrifta-sv-2026-12-13",
+      "field": "half_life_elimination",
+      "value": 0.1333,
+      "unit": "h",
+      "tier": "clinical",
+      "freshness": "current",
+      "estimate_kind": "pharmacokinetic",
+      "scope": "human.sc",
+      "scope_note": "Elimination half-life stated in the FDA prescribing information for EGRIFTA SV, converted to hours (8 min = 0.1333 h, rounded to 4 places). A label summary of human pharmacokinetic studies. An input to a single-compartment teaching model, not dosing guidance.",
+      "provenance": {
+        "source_type": "publication",
+        "source_name": "FDA prescribing information, via openFDA",
+        "source_id": "SPL set 3d783378-b02d-4f19-99dd-0fc91a042224, version 9",
+        "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3d783378-b02d-4f19-99dd-0fc91a042224",
+        "method": "Matched the label sentence “Mean elimination half-life (t 1/2 ) of tesamorelin was 8 minutes in healthy subjects after single dose subcutaneous administration of the 1.4 mg of EGRIFTA SV (2 mg/vial formulation).” Label effective 2026-07-29, listed by Theratechnologies Inc.",
+        "retrieved_at": "2026-12-13T07:40:04Z",
+        "schema_version": "0.1.1"
+      }
+    },
+    {
+      "id": "pk-half-life-tesamorelin-egrifta-wr-2026-12-13",
+      "field": "half_life_elimination",
+      "value": 0.1833,
+      "unit": "h",
+      "tier": "clinical",
+      "freshness": "current",
+      "estimate_kind": "pharmacokinetic",
+      "scope": "human.sc",
+      "scope_note": "Elimination half-life stated in the FDA prescribing information for EGRIFTA WR, converted to hours (11 min = 0.1833 h, rounded to 4 places). A label summary of human pharmacokinetic studies. An input to a single-compartment teaching model, not dosing guidance.",
+      "provenance": {
+        "source_type": "publication",
+        "source_name": "FDA prescribing information, via openFDA",
+        "source_id": "SPL set 839334d3-8c1d-4c26-9036-2ab524a6ea75, version 2",
+        "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=839334d3-8c1d-4c26-9036-2ab524a6ea75",
+        "method": "Matched the label sentence “Mean elimination half-life (t1/2) of tesamorelin was 11 minutes in healthy subjects after single dose subcutaneous administration of the 1.28 mg of EGRIFTA WR (11.6 mg/vial formulation).” Label effective 2026-07-29, listed by Theratechnologies Inc.",
+        "retrieved_at": "2026-12-13T07:40:04Z",
+        "schema_version": "0.1.1"
+      }
+    },
+    {
+      "id": "pk-half-life-tesamorelin-table-2026-12-13",
+      "field": "half_life_elimination",
+      "value": 0.1583,
+      "unit": "h",
+      "range": [
+        0.1333,
+        0.1833
+      ],
+      "tier": "community",
+      "freshness": "superseded",
+      "estimate_kind": "pharmacokinetic",
+      "scope_note": "Value as stored in the American Peptide calculator half-life table, whose note reads “FDA labels (Egrifta SV, Egrifta WR): 8–11 min”. No structured source is attached, so it is held at community, the floor for a number not yet sourced. The value is the midpoint of the stored range. It is not a measured human half-life and not dosing guidance.",
+      "superseded_by": "pk-half-life-tesamorelin-egrifta-sv-2026-12-13",
+      "provenance": {
+        "source_type": "aggregate",
+        "source_name": "American Peptide calculator half-life table",
+        "source_id": "pk-half-lives 2026-12-13, row tesamorelin",
+        "source_url": "https://americanpeptide.org/data/2026-12-13/pk-half-lives.json",
+        "method": "Read from the dated snapshot. The snapshot records a date and no time, so retrieved_at is midnight UTC on 2026-12-13.",
+        "retrieved_at": "2026-12-13T00:00:00Z",
+        "schema_version": "0.1.1"
+      }
+    },
+    {
+      "id": "pk-half-life-cjc-1295-no-dac-table-2026-12-13",
+      "field": "half_life_elimination",
+      "value": 0.5,
+      "unit": "h",
+      "range": [
+        0.4,
+        0.6
+      ],
+      "tier": "community",
+      "freshness": "current",
+      "estimate_kind": "pharmacokinetic",
+      "scope_note": "Value as stored in the American Peptide calculator half-life table, whose note reads “Mod-GRF(1-29): ~30 min”. No structured source is attached, so it is held at community, the floor for a number not yet sourced. The value is the midpoint of the stored range. It is not a measured human half-life and not dosing guidance.",
+      "provenance": {
+        "source_type": "aggregate",
+        "source_name": "American Peptide calculator half-life table",
+        "source_id": "pk-half-lives 2026-12-13, row cjc-1295-no-dac",
+        "source_url": "https://americanpeptide.org/data/2026-12-13/pk-half-lives.json",
+        "method": "Read from the dated snapshot. The snapshot records a date and no time, so retrieved_at is midnight UTC on 2026-12-13.",
+        "retrieved_at": "2026-12-13T00:00:00Z",
+        "schema_version": "0.1.1"
+      }
+    },
+    {
+      "id": "pk-half-life-cjc-1295-with-dac-table-2026-12-13",
+      "field": "half_life_elimination",
+      "value": 168,
+      "unit": "h",
+      "range": [
+        144,
+        192
+      ],
+      "tier": "community",
+      "freshness": "current",
+      "estimate_kind": "pharmacokinetic",
+      "scope_note": "Value as stored in the American Peptide calculator half-life table, whose note reads “Albumin-binding DAC: ~6–8 days”. No structured source is attached, so it is held at community, the floor for a number not yet sourced. The value is the midpoint of the stored range. It is not a measured human half-life and not dosing guidance.",
+      "provenance": {
+        "source_type": "aggregate",
+        "source_name": "American Peptide calculator half-life table",
+        "source_id": "pk-half-lives 2026-12-13, row cjc-1295-with-dac",
+        "source_url": "https://americanpeptide.org/data/2026-12-13/pk-half-lives.json",
+        "method": "Read from the dated snapshot. The snapshot records a date and no time, so retrieved_at is midnight UTC on 2026-12-13.",
+        "retrieved_at": "2026-12-13T00:00:00Z",
+        "schema_version": "0.1.1"
+      }
+    },
+    {
+      "id": "pk-half-life-ipamorelin-table-2026-12-13",
+      "field": "half_life_elimination",
+      "value": 2,
+      "unit": "h",
+      "range": [
+        2,
+        2
+      ],
+      "tier": "community",
+      "freshness": "current",
+      "estimate_kind": "pharmacokinetic",
+      "scope_note": "Value as stored in the American Peptide calculator half-life table, whose note reads “GHRP: ~2 h reference”. No structured source is attached, so it is held at community, the floor for a number not yet sourced. The value is the midpoint of the stored range. It is not a measured human half-life and not dosing guidance.",
+      "provenance": {
+        "source_type": "aggregate",
+        "source_name": "American Peptide calculator half-life table",
+        "source_id": "pk-half-lives 2026-12-13, row ipamorelin",
+        "source_url": "https://americanpeptide.org/data/2026-12-13/pk-half-lives.json",
+        "method": "Read from the dated snapshot. The snapshot records a date and no time, so retrieved_at is midnight UTC on 2026-12-13.",
+        "retrieved_at": "2026-12-13T00:00:00Z",
+        "schema_version": "0.1.1"
+      }
+    },
+    {
+      "id": "pk-half-life-ghrp-2-table-2026-12-13",
+      "field": "half_life_elimination",
+      "value": 0.375,
+      "unit": "h",
+      "range": [
+        0.25,
+        0.5
+      ],
+      "tier": "community",
+      "freshness": "current",
+      "estimate_kind": "pharmacokinetic",
+      "scope_note": "Value as stored in the American Peptide calculator half-life table, whose note reads “GHRP: ~15–30 min”. No structured source is attached, so it is held at community, the floor for a number not yet sourced. The value is the midpoint of the stored range. It is not a measured human half-life and not dosing guidance.",
+      "provenance": {
+        "source_type": "aggregate",
+        "source_name": "American Peptide calculator half-life table",
+        "source_id": "pk-half-lives 2026-12-13, row ghrp-2",
+        "source_url": "https://americanpeptide.org/data/2026-12-13/pk-half-lives.json",
+        "method": "Read from the dated snapshot. The snapshot records a date and no time, so retrieved_at is midnight UTC on 2026-12-13.",
+        "retrieved_at": "2026-12-13T00:00:00Z",
+        "schema_version": "0.1.1"
+      }
+    },
+    {
+      "id": "pk-half-life-ghrp-6-table-2026-12-13",
+      "field": "half_life_elimination",
+      "value": 0.375,
+      "unit": "h",
+      "range": [
+        0.25,
+        0.5
+      ],
+      "tier": "community",
+      "freshness": "current",
+      "estimate_kind": "pharmacokinetic",
+      "scope_note": "Value as stored in the American Peptide calculator half-life table, whose note reads “GHRP: ~15–30 min”. No structured source is attached, so it is held at community, the floor for a number not yet sourced. The value is the midpoint of the stored range. It is not a measured human half-life and not dosing guidance.",
+      "provenance": {
+        "source_type": "aggregate",
+        "source_name": "American Peptide calculator half-life table",
+        "source_id": "pk-half-lives 2026-12-13, row ghrp-6",
+        "source_url": "https://americanpeptide.org/data/2026-12-13/pk-half-lives.json",
+        "method": "Read from the dated snapshot. The snapshot records a date and no time, so retrieved_at is midnight UTC on 2026-12-13.",
+        "retrieved_at": "2026-12-13T00:00:00Z",
+        "schema_version": "0.1.1"
+      }
+    },
+    {
+      "id": "pk-half-life-hexarelin-table-2026-12-13",
+      "field": "half_life_elimination",
+      "value": 0.75,
+      "unit": "h",
+      "range": [
+        0.5,
+        1
+      ],
+      "tier": "community",
+      "freshness": "current",
+      "estimate_kind": "pharmacokinetic",
+      "scope_note": "Value as stored in the American Peptide calculator half-life table, whose note reads “GHRP: ~30–60 min”. No structured source is attached, so it is held at community, the floor for a number not yet sourced. The value is the midpoint of the stored range. It is not a measured human half-life and not dosing guidance.",
+      "provenance": {
+        "source_type": "aggregate",
+        "source_name": "American Peptide calculator half-life table",
+        "source_id": "pk-half-lives 2026-12-13, row hexarelin",
+        "source_url": "https://americanpeptide.org/data/2026-12-13/pk-half-lives.json",
+        "method": "Read from the dated snapshot. The snapshot records a date and no time, so retrieved_at is midnight UTC on 2026-12-13.",
+        "retrieved_at": "2026-12-13T00:00:00Z",
+        "schema_version": "0.1.1"
+      }
+    },
+    {
+      "id": "pk-half-life-mk-677-table-2026-12-13",
+      "field": "half_life_elimination",
+      "value": 22,
+      "unit": "h",
+      "range": [
+        20,
+        24
+      ],
+      "tier": "community",
+      "freshness": "current",
+      "estimate_kind": "pharmacokinetic",
+      "scope_note": "Value as stored in the American Peptide calculator half-life table, whose note reads “Oral secretagogue: ~24 h (once-daily)”. No structured source is attached, so it is held at community, the floor for a number not yet sourced. The value is the midpoint of the stored range. It is not a measured human half-life and not dosing guidance.",
+      "provenance": {
+        "source_type": "aggregate",
+        "source_name": "American Peptide calculator half-life table",
+        "source_id": "pk-half-lives 2026-12-13, row mk-677",
+        "source_url": "https://americanpeptide.org/data/2026-12-13/pk-half-lives.json",
+        "method": "Read from the dated snapshot. The snapshot records a date and no time, so retrieved_at is midnight UTC on 2026-12-13.",
+        "retrieved_at": "2026-12-13T00:00:00Z",
+        "schema_version": "0.1.1"
+      }
+    },
+    {
+      "id": "pk-half-life-ghrelin-table-2026-12-13",
+      "field": "half_life_elimination",
+      "value": 0.375,
+      "unit": "h",
+      "range": [
+        0.25,
+        0.5
+      ],
+      "tier": "community",
+      "freshness": "current",
+      "estimate_kind": "pharmacokinetic",
+      "scope_note": "Value as stored in the American Peptide calculator half-life table, whose note reads “Native ghrelin: ~15–30 min”. No structured source is attached, so it is held at community, the floor for a number not yet sourced. The value is the midpoint of the stored range. It is not a measured human half-life and not dosing guidance.",
+      "provenance": {
+        "source_type": "aggregate",
+        "source_name": "American Peptide calculator half-life table",
+        "source_id": "pk-half-lives 2026-12-13, row ghrelin",
+        "source_url": "https://americanpeptide.org/data/2026-12-13/pk-half-lives.json",
+        "method": "Read from the dated snapshot. The snapshot records a date and no time, so retrieved_at is midnight UTC on 2026-12-13.",
+        "retrieved_at": "2026-12-13T00:00:00Z",
+        "schema_version": "0.1.1"
+      }
+    },
+    {
+      "id": "pk-half-life-igf-1-table-2026-12-13",
+      "field": "half_life_elimination",
+      "value": 0.15,
+      "unit": "h",
+      "range": [
+        0.1,
+        0.2
+      ],
+      "tier": "community",
+      "freshness": "current",
+      "estimate_kind": "pharmacokinetic",
+      "scope_note": "Value as stored in the American Peptide calculator half-life table, whose note reads “Free IGF-1 ~10 min; bound fraction much longer”. No structured source is attached, so it is held at community, the floor for a number not yet sourced. The value is the midpoint of the stored range. It is not a measured human half-life and not dosing guidance.",
+      "provenance": {
+        "source_type": "aggregate",
+        "source_name": "American Peptide calculator half-life table",
+        "source_id": "pk-half-lives 2026-12-13, row igf-1",
+        "source_url": "https://americanpeptide.org/data/2026-12-13/pk-half-lives.json",
+        "method": "Read from the dated snapshot. The snapshot records a date and no time, so retrieved_at is midnight UTC on 2026-12-13.",
+        "retrieved_at": "2026-12-13T00:00:00Z",
+        "schema_version": "0.1.1"
+      }
+    },
+    {
+      "id": "pk-half-life-igf-1-lr3-table-2026-12-13",
+      "field": "half_life_elimination",
+      "value": 25,
+      "unit": "h",
+      "range": [
+        20,
+        30
+      ],
+      "tier": "community",
+      "freshness": "current",
+      "estimate_kind": "pharmacokinetic",
+      "scope_note": "Value as stored in the American Peptide calculator half-life table, whose note reads “Reduced IGFBP binding extends reference half-life”. No structured source is attached, so it is held at community, the floor for a number not yet sourced. The value is the midpoint of the stored range. It is not a measured human half-life and not dosing guidance.",
+      "provenance": {
+        "source_type": "aggregate",
+        "source_name": "American Peptide calculator half-life table",
+        "source_id": "pk-half-lives 2026-12-13, row igf-1-lr3",
+        "source_url": "https://americanpeptide.org/data/2026-12-13/pk-half-lives.json",
+        "method": "Read from the dated snapshot. The snapshot records a date and no time, so retrieved_at is midnight UTC on 2026-12-13.",
+        "retrieved_at": "2026-12-13T00:00:00Z",
+        "schema_version": "0.1.1"
+      }
+    },
+    {
+      "id": "pk-half-life-igf-1-des-table-2026-12-13",
+      "field": "half_life_elimination",
+      "value": 0.4,
+      "unit": "h",
+      "range": [
+        0.3,
+        0.5
+      ],
+      "tier": "community",
+      "freshness": "current",
+      "estimate_kind": "pharmacokinetic",
+      "scope_note": "Value as stored in the American Peptide calculator half-life table, whose note reads “Short-acting analog, reference estimate”. No structured source is attached, so it is held at community, the floor for a number not yet sourced. The value is the midpoint of the stored range. It is not a measured human half-life and not dosing guidance.",
+      "provenance": {
+        "source_type": "aggregate",
+        "source_name": "American Peptide calculator half-life table",
+        "source_id": "pk-half-lives 2026-12-13, row igf-1-des",
+        "source_url": "https://americanpeptide.org/data/2026-12-13/pk-half-lives.json",
+        "method": "Read from the dated snapshot. The snapshot records a date and no time, so retrieved_at is midnight UTC on 2026-12-13.",
+        "retrieved_at": "2026-12-13T00:00:00Z",
+        "schema_version": "0.1.1"
+      }
+    },
+    {
+      "id": "pk-half-life-mgf-table-2026-12-13",
+      "field": "half_life_elimination",
+      "value": 0.125,
+      "unit": "h",
+      "range": [
+        0.1,
+        0.15
+      ],
+      "tier": "community",
+      "freshness": "current",
+      "estimate_kind": "pharmacokinetic",
+      "scope_note": "Value as stored in the American Peptide calculator half-life table, whose note reads “Mechano-growth factor: very short reference”. No structured source is attached, so it is held at community, the floor for a number not yet sourced. The value is the midpoint of the stored range. It is not a measured human half-life and not dosing guidance.",
+      "provenance": {
+        "source_type": "aggregate",
+        "source_name": "American Peptide calculator half-life table",
+        "source_id": "pk-half-lives 2026-12-13, row mgf",
+        "source_url": "https://americanpeptide.org/data/2026-12-13/pk-half-lives.json",
+        "method": "Read from the dated snapshot. The snapshot records a date and no time, so retrieved_at is midnight UTC on 2026-12-13.",
+        "retrieved_at": "2026-12-13T00:00:00Z",
+        "schema_version": "0.1.1"
+      }
+    },
+    {
+      "id": "pk-half-life-melanotan-2-table-2026-12-13",
+      "field": "half_life_elimination",
+      "value": 1.8,
+      "unit": "h",
+      "range": [
+        1,
+        2.6
+      ],
+      "tier": "community",
+      "freshness": "current",
+      "estimate_kind": "pharmacokinetic",
+      "scope_note": "Value as stored in the American Peptide calculator half-life table, whose note reads “Reference PK: ~1–2.6 h”. No structured source is attached, so it is held at community, the floor for a number not yet sourced. The value is the midpoint of the stored range. It is not a measured human half-life and not dosing guidance.",
+      "provenance": {
+        "source_type": "aggregate",
+        "source_name": "American Peptide calculator half-life table",
+        "source_id": "pk-half-lives 2026-12-13, row melanotan-2",
+        "source_url": "https://americanpeptide.org/data/2026-12-13/pk-half-lives.json",
+        "method": "Read from the dated snapshot. The snapshot records a date and no time, so retrieved_at is midnight UTC on 2026-12-13.",
+        "retrieved_at": "2026-12-13T00:00:00Z",
+        "schema_version": "0.1.1"
+      }
+    },
+    {
+      "id": "pk-half-life-melanotan-1-table-2026-12-13",
+      "field": "half_life_elimination",
+      "value": 0.75,
+      "unit": "h",
+      "range": [
+        0.5,
+        1
+      ],
+      "tier": "community",
+      "freshness": "current",
+      "estimate_kind": "pharmacokinetic",
+      "scope_note": "Value as stored in the American Peptide calculator half-life table, whose note reads “Afamelanotide parent peptide reference”. No structured source is attached, so it is held at community, the floor for a number not yet sourced. The value is the midpoint of the stored range. It is not a measured human half-life and not dosing guidance.",
+      "provenance": {
+        "source_type": "aggregate",
+        "source_name": "American Peptide calculator half-life table",
+        "source_id": "pk-half-lives 2026-12-13, row melanotan-1",
+        "source_url": "https://americanpeptide.org/data/2026-12-13/pk-half-lives.json",
+        "method": "Read from the dated snapshot. The snapshot records a date and no time, so retrieved_at is midnight UTC on 2026-12-13.",
+        "retrieved_at": "2026-12-13T00:00:00Z",
+        "schema_version": "0.1.1"
+      }
+    },
+    {
+      "id": "pk-half-life-pt-141-2026-12-13",
+      "field": "half_life_elimination",
+      "value": 2.7,
+      "unit": "h",
+      "range": [
+        1.9,
+        4
+      ],
+      "tier": "clinical",
+      "freshness": "current",
+      "estimate_kind": "pharmacokinetic",
+      "scope": "human.sc",
+      "scope_note": "Elimination half-life stated in the FDA prescribing information for Vyleesi, converted to hours (stated in hours). The range is the label's reported spread across subjects, not a confidence interval. A label summary of human pharmacokinetic studies. An input to a single-compartment teaching model, not dosing guidance.",
+      "provenance": {
+        "source_type": "publication",
+        "source_name": "FDA prescribing information, via openFDA",
+        "source_id": "SPL set f1d0c1b5-2f39-4bad-a6a4-0066e3ad5dcf, version 2",
+        "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f1d0c1b5-2f39-4bad-a6a4-0066e3ad5dcf",
+        "method": "Matched the label sentence “Following a single subcutaneous administration of VYLEESI, mean terminal half-life of bremelanotide is approximately 2.7 hours (range: 1.9– 4.0 hours) and the mean (± SD) clearance (CL/F) is 6.5 ±1.0 L/hr.” Label effective 2026-11-05, listed by Cosette Pharmaceuticals, Inc.",
+        "retrieved_at": "2026-12-13T07:40:04Z",
+        "schema_version": "0.1.1"
+      }
+    },
+    {
+      "id": "pk-half-life-pt-141-table-2026-12-13",
+      "field": "half_life_elimination",
+      "value": 2.7,
+      "unit": "h",
+      "range": [
+        2.7,
+        2.7
+      ],
+      "tier": "community",
+      "freshness": "superseded",
+      "estimate_kind": "pharmacokinetic",
+      "scope_note": "Value as stored in the American Peptide calculator half-life table, whose note reads “FDA label (Vyleesi): ~2.7 h”. No structured source is attached, so it is held at community, the floor for a number not yet sourced. The value is the midpoint of the stored range. It is not a measured human half-life and not dosing guidance.",
+      "superseded_by": "pk-half-life-pt-141-2026-12-13",
+      "provenance": {
+        "source_type": "aggregate",
+        "source_name": "American Peptide calculator half-life table",
+        "source_id": "pk-half-lives 2026-12-13, row pt-141",
+        "source_url": "https://americanpeptide.org/data/2026-12-13/pk-half-lives.json",
+        "method": "Read from the dated snapshot. The snapshot records a date and no time, so retrieved_at is midnight UTC on 2026-12-13.",
+        "retrieved_at": "2026-12-13T00:00:00Z",
+        "schema_version": "0.1.1"
+      }
+    },
+    {
+      "id": "pk-half-life-gonadorelin-table-2026-12-13",
+      "field": "half_life_elimination",
+      "value": 0.05,
+      "unit": "h",
+      "range": [
+        0.03,
+        0.07
+      ],
+      "tier": "community",
+      "freshness": "current",
+      "estimate_kind": "pharmacokinetic",
+      "scope_note": "Value as stored in the American Peptide calculator half-life table, whose note reads “Native GnRH: ~2–4 min”. No structured source is attached, so it is held at community, the floor for a number not yet sourced. The value is the midpoint of the stored range. It is not a measured human half-life and not dosing guidance.",
+      "provenance": {
+        "source_type": "aggregate",
+        "source_name": "American Peptide calculator half-life table",
+        "source_id": "pk-half-lives 2026-12-13, row gonadorelin",
+        "source_url": "https://americanpeptide.org/data/2026-12-13/pk-half-lives.json",
+        "method": "Read from the dated snapshot. The snapshot records a date and no time, so retrieved_at is midnight UTC on 2026-12-13.",
+        "retrieved_at": "2026-12-13T00:00:00Z",
+        "schema_version": "0.1.1"
+      }
+    },
+    {
+      "id": "pk-half-life-kisspeptin-10-table-2026-12-13",
+      "field": "half_life_elimination",
+      "value": 0.05,
+      "unit": "h",
+      "range": [
+        0.03,
+        0.07
+      ],
+      "tier": "community",
+      "freshness": "current",
+      "estimate_kind": "pharmacokinetic",
+      "scope_note": "Value as stored in the American Peptide calculator half-life table, whose note reads “Reference: ~minutes”. No structured source is attached, so it is held at community, the floor for a number not yet sourced. The value is the midpoint of the stored range. It is not a measured human half-life and not dosing guidance.",
+      "provenance": {
+        "source_type": "aggregate",
+        "source_name": "American Peptide calculator half-life table",
+        "source_id": "pk-half-lives 2026-12-13, row kisspeptin-10",
+        "source_url": "https://americanpeptide.org/data/2026-12-13/pk-half-lives.json",
+        "method": "Read from the dated snapshot. The snapshot records a date and no time, so retrieved_at is midnight UTC on 2026-12-13.",
+        "retrieved_at": "2026-12-13T00:00:00Z",
+        "schema_version": "0.1.1"
+      }
+    },
+    {
+      "id": "pk-half-life-hcg-table-2026-12-13",
+      "field": "half_life_elimination",
+      "value": 30,
+      "unit": "h",
+      "range": [
+        24,
+        36
+      ],
+      "tier": "community",
+      "freshness": "current",
+      "estimate_kind": "pharmacokinetic",
+      "scope_note": "Value as stored in the American Peptide calculator half-life table, whose note reads “Biphasic; terminal ~33 h reference”. No structured source is attached, so it is held at community, the floor for a number not yet sourced. The value is the midpoint of the stored range. It is not a measured human half-life and not dosing guidance.",
+      "provenance": {
+        "source_type": "aggregate",
+        "source_name": "American Peptide calculator half-life table",
+        "source_id": "pk-half-lives 2026-12-13, row hcg",
+        "source_url": "https://americanpeptide.org/data/2026-12-13/pk-half-lives.json",
+        "method": "Read from the dated snapshot. The snapshot records a date and no time, so retrieved_at is midnight UTC on 2026-12-13.",
+        "retrieved_at": "2026-12-13T00:00:00Z",
+        "schema_version": "0.1.1"
+      }
+    },
+    {
+      "id": "pk-half-life-oxytocin-table-2026-12-13",
+      "field": "half_life_elimination",
+      "value": 0.065,
+      "unit": "h",
+      "range": [
+        0.03,
+        0.1
+      ],
+      "tier": "community",
+      "freshness": "current",
+      "estimate_kind": "pharmacokinetic",
+      "scope_note": "Value as stored in the American Peptide calculator half-life table, whose note reads “Native oxytocin: ~1–6 min”. No structured source is attached, so it is held at community, the floor for a number not yet sourced. The value is the midpoint of the stored range. It is not a measured human half-life and not dosing guidance.",
+      "provenance": {
+        "source_type": "aggregate",
+        "source_name": "American Peptide calculator half-life table",
+        "source_id": "pk-half-lives 2026-12-13, row oxytocin",
+        "source_url": "https://americanpeptide.org/data/2026-12-13/pk-half-lives.json",
+        "method": "Read from the dated snapshot. The snapshot records a date and no time, so retrieved_at is midnight UTC on 2026-12-13.",
+        "retrieved_at": "2026-12-13T00:00:00Z",
+        "schema_version": "0.1.1"
+      }
+    },
+    {
+      "id": "pk-half-life-teriparatide-2026-12-13",
+      "field": "half_life_elimination",
+      "value": 1,
+      "unit": "h",
+      "tier": "clinical",
+      "freshness": "current",
+      "estimate_kind": "pharmacokinetic",
+      "scope": "human.sc",
+      "scope_note": "Elimination half-life stated in the FDA prescribing information for Forteo, converted to hours (stated in hours). A label summary of human pharmacokinetic studies. An input to a single-compartment teaching model, not dosing guidance.",
+      "provenance": {
+        "source_type": "publication",
+        "source_name": "FDA prescribing information, via openFDA",
+        "source_id": "SPL set aae667c5-381f-4f92-93df-2ed6158d07b0, version 44",
+        "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=aae667c5-381f-4f92-93df-2ed6158d07b0",
+        "method": "Matched the label sentence “The half-life of teriparatide in serum was approximately 1 hour when administered by subcutaneous injection.” Label effective 2026-08-03, listed by Eli Lilly and Company.",
+        "retrieved_at": "2026-12-13T07:40:04Z",
+        "schema_version": "0.1.1"
+      }
+    },
+    {
+      "id": "pk-half-life-teriparatide-table-2026-12-13",
+      "field": "half_life_elimination",
+      "value": 1,
+      "unit": "h",
+      "range": [
+        1,
+        1
+      ],
+      "tier": "community",
+      "freshness": "superseded",
+      "estimate_kind": "pharmacokinetic",
+      "scope_note": "Value as stored in the American Peptide calculator half-life table, whose note reads “FDA label (Forteo): ~1 h subcutaneous”. No structured source is attached, so it is held at community, the floor for a number not yet sourced. The value is the midpoint of the stored range. It is not a measured human half-life and not dosing guidance.",
+      "superseded_by": "pk-half-life-teriparatide-2026-12-13",
+      "provenance": {
+        "source_type": "aggregate",
+        "source_name": "American Peptide calculator half-life table",
+        "source_id": "pk-half-lives 2026-12-13, row teriparatide",
+        "source_url": "https://americanpeptide.org/data/2026-12-13/pk-half-lives.json",
+        "method": "Read from the dated snapshot. The snapshot records a date and no time, so retrieved_at is midnight UTC on 2026-12-13.",
+        "retrieved_at": "2026-12-13T00:00:00Z",
+        "schema_version": "0.1.1"
+      }
+    },
+    {
+      "id": "pk-half-life-calcitonin-table-2026-12-13",
+      "field": "half_life_elimination",
+      "value": 1.125,
+      "unit": "h",
+      "range": [
+        0.75,
+        1.5
+      ],
+      "tier": "community",
+      "freshness": "current",
+      "estimate_kind": "pharmacokinetic",
+      "scope_note": "Value as stored in the American Peptide calculator half-life table, whose note reads “Salmon calcitonin reference”. No structured source is attached, so it is held at community, the floor for a number not yet sourced. The value is the midpoint of the stored range. It is not a measured human half-life and not dosing guidance.",
+      "provenance": {
+        "source_type": "aggregate",
+        "source_name": "American Peptide calculator half-life table",
+        "source_id": "pk-half-lives 2026-12-13, row calcitonin",
+        "source_url": "https://americanpeptide.org/data/2026-12-13/pk-half-lives.json",
+        "method": "Read from the dated snapshot. The snapshot records a date and no time, so retrieved_at is midnight UTC on 2026-12-13.",
+        "retrieved_at": "2026-12-13T00:00:00Z",
+        "schema_version": "0.1.1"
+      }
+    }
+  ],
+  "not_claimed": [
+    {
+      "slug": "bpc-157",
+      "label": "BPC-157",
+      "reason": "No half-life is stored in the table. Its note reads “No established human half-life — reference figures are preclinical only”."
+    },
+    {
+      "slug": "tb-500",
+      "label": "TB-500",
+      "reason": "No half-life is stored in the table. Its note reads “No established human half-life for the synthetic fragment”."
+    },
+    {
+      "slug": "ghk-cu",
+      "label": "GHK-Cu",
+      "reason": "No half-life is stored in the table. Its note reads “No established systemic human half-life”."
+    }
+  ]
+}

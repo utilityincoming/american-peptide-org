@@ -13,6 +13,7 @@ type Release = {
 
 export const compoundReleases: readonly Release[] = [
   { date: "2026-11-18" },
+  { date: "2026-12-13", previous: "2026-11-18" },
 ];
 
 export function readCompoundSnapshot(date: string) {

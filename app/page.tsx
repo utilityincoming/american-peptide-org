@@ -70,11 +70,11 @@ export default function HomePage() {
             (18 November 2026). <Link href="/standards/evidence-tier/0.1.0">0.1.0 is archived</Link>.
           </li>
           <li>
-            Open erratum <Link href="/errata#e-001">E-001</Link> records the 0.1.0 freshness ambiguity and the
-            correction.
+            Erratum <Link href="/errata#e-001">E-001</Link> records the 0.1.0 freshness ambiguity and the
+            correction. <Link href="/errata#e-002">E-002</Link> corrects the tesamorelin half-life.
           </li>
           <li>
-            Dataset snapshot <time dateTime="2026-11-18">18 November 2026</time>. See the{" "}
+            Dataset snapshot <time dateTime="2026-12-13">13 December 2026</time>. See the{" "}
             <Link href="/changelog">changelog</Link> and the <Link href="/cite">citation forms</Link>.
           </li>
         </ul>

@@ -2,10 +2,11 @@
 //
 //   node scripts/build-half-life-claims.mjs
 //
-// Reads the dated half-life snapshot and the newest FDA label excerpt file in
-// public/data/sources, and writes public/data/claims/pk-half-lives-<date>.json,
-// where <date> is the excerpt retrieval date. The output depends only on those
-// two files, so re-running it without a new fetch changes nothing.
+// Builds every release in RELEASES from its dated half-life snapshot and its
+// FDA label excerpt file, and writes public/data/claims/pk-half-lives-<version>.json.
+// Each output depends only on those two files, so re-running the script
+// changes nothing. A published release is never rebuilt with new inputs: to
+// change the claims, add a release.
 //
 // Tiering follows the spec text, not judgment:
 // - A row with a label excerpt becomes a `clinical` claim per label, scoped
@@ -16,13 +17,20 @@
 //   community claim (spec §8: same field, higher tier, compatible scope).
 // - A row with no number is listed under not_claimed. A claim needs a value.
 
-import { readdirSync, readFileSync, mkdirSync, writeFileSync } from "node:fs";
+import { readFileSync, mkdirSync, writeFileSync } from "node:fs";
 
 const SITE = "https://americanpeptide.org";
 const SCHEMA_VERSION = "0.1.1";
 const FIELD = "half_life_elimination";
-const TABLE_SNAPSHOT = "2026-11-18";
-const TABLE_PATH = `/data/${TABLE_SNAPSHOT}/pk-half-lives.json`;
+
+// version: the file's version and URL. table: half-life snapshot date. sources:
+// label excerpt retrieval date. A second release on one day takes a -r2 suffix.
+export const RELEASES = [
+  { version: "2026-12-13", table: "2026-11-18", sources: "2026-12-13" },
+  { version: "2026-12-13-r2", table: "2026-12-13", sources: "2026-12-13", errata: ["https://americanpeptide.org/errata#e-002"] },
+];
+export const tablePath = (snapshot) => `/data/${snapshot}/pk-half-lives.json`;
+export const sourcesPath = (date) => `/data/sources/fda-label-half-lives-${date}.json`;
 const ROUTES = { SUBCUTANEOUS: "sc", INTRAVENOUS: "iv", ORAL: "po", INTRAMUSCULAR: "im" };
 const TIER_WEIGHT = { reference: 60, clinical: 50, preclinical: 40, third_party: 30, vendor_reported: 20, community: 10 };
 
@@ -30,8 +38,13 @@ const read = (path) => JSON.parse(readFileSync(path, "utf8"));
 const isoDate = (yyyymmdd) => `${yyyymmdd.slice(0, 4)}-${yyyymmdd.slice(4, 6)}-${yyyymmdd.slice(6, 8)}`;
 const round = (n) => Math.round(n * 10000) / 10000;
 
-export function buildClaims(table, sources, sourcesPath) {
+export function buildClaims(release, table, sources) {
   const date = sources.retrieved_at.slice(0, 10);
+  const TABLE_SNAPSHOT = table.version;
+  const TABLE_PATH = tablePath(TABLE_SNAPSHOT);
+  if (TABLE_SNAPSHOT !== release.table || date !== release.sources) {
+    throw new Error(`${release.version}: inputs are ${TABLE_SNAPSHOT} and ${date}, expected ${release.table} and ${release.sources}`);
+  }
   const bySlug = Map.groupBy(sources.excerpts, (excerpt) => excerpt.slug);
   const claims = [];
   const notClaimed = [];
@@ -116,17 +129,18 @@ export function buildClaims(table, sources, sourcesPath) {
   const current = claims.filter((claim) => claim.freshness === "current");
   const tiers = Object.fromEntries(Object.keys(TIER_WEIGHT).map((tier) => [tier, current.filter((c) => c.tier === tier).length]));
   const floor = current.reduce((low, claim) => (TIER_WEIGHT[claim.tier] < TIER_WEIGHT[low] ? claim.tier : low), "reference");
-  const path = `/data/claims/pk-half-lives-${date}.json`;
+  const path = `/data/claims/pk-half-lives-${release.version}.json`;
 
   return {
     path,
     document: {
       title: "Half-life table as Evidence Tier claims",
-      version: date,
+      version: release.version,
       schema: `${SITE}/standards/evidence-tier/${SCHEMA_VERSION}/schema.json`,
       license: "https://creativecommons.org/licenses/by/4.0/",
-      citation: `American Peptide Project. Half-life table as Evidence Tier claims. Version ${date}. ${SITE}${path}`,
-      derived_from: [`${SITE}${TABLE_PATH}`, `${SITE}${sourcesPath}`],
+      citation: `American Peptide Project. Half-life table as Evidence Tier claims. Version ${release.version}. ${SITE}${path}`,
+      derived_from: [`${SITE}${TABLE_PATH}`, `${SITE}${sourcesPath(date)}`],
+      ...(release.errata ? { errata: release.errata } : {}),
       note:
         "One claim per sourced value. FDA label values are clinical. Table values with no structured source are community. " +
         "Where a label value exists, the table value is kept as a superseded claim so the change is visible. " +
@@ -147,18 +161,13 @@ export function buildClaims(table, sources, sourcesPath) {
   };
 }
 
-function newestSources() {
-  const names = readdirSync("public/data/sources").filter((name) => /^fda-label-half-lives-\d{4}-\d{2}-\d{2}\.json$/.test(name)).sort();
-  if (!names.length) throw new Error("No label excerpt file. Run scripts/fetch-label-half-lives.mjs first.");
-  return `/data/sources/${names.at(-1)}`;
-}
-
 function main() {
-  const sourcesPath = newestSources();
-  const { path, document } = buildClaims(read(`public${TABLE_PATH}`), read(`public${sourcesPath}`), sourcesPath);
   mkdirSync("public/data/claims", { recursive: true });
-  writeFileSync(`public${path}`, `${JSON.stringify(document, null, 2)}\n`);
-  console.log(`wrote public${path}: ${JSON.stringify(document.summary)}`);
+  for (const release of RELEASES) {
+    const { path, document } = buildClaims(release, read(`public${tablePath(release.table)}`), read(`public${sourcesPath(release.sources)}`));
+    writeFileSync(`public${path}`, `${JSON.stringify(document, null, 2)}\n`);
+    console.log(`wrote public${path}: ${JSON.stringify(document.summary)}`);
+  }
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) main();
