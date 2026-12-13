@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import claimsFile from "@/public/data/claims/pk-half-lives-2026-12-13.json";
+import claimsFile from "@/public/data/claims/pk-half-lives-2026-12-13-r2.json";
+import firstRelease from "@/public/data/claims/pk-half-lives-2026-12-13.json";
 
 const PATH = "/data/claims/pk-half-lives";
 const FILE = `/data/claims/pk-half-lives-${claimsFile.version}.json`;
@@ -50,7 +51,6 @@ export default function HalfLifeClaimsPage() {
     .sort((a, b) => WEIGHT[b.tier] - WEIGHT[a.tier] || b.value - a.value);
   const superseded = claims.filter((c) => c.freshness === "superseded");
   const disagreements = claimsFile.table_checks.filter((check) => !check.agrees);
-  // The note below describes today's disagreements; claims.test.ts fails if that list changes.
 
   return (
     <article className="prose">
@@ -87,15 +87,6 @@ export default function HalfLifeClaimsPage() {
 
       {disagreements.length > 0 && <>
         <h2 id="table-checks">Where the label and the table disagree</h2>
-        <div className="note">
-          <p>
-            Each clinical value was compared with the table's stored range. Two label values fall outside it, both
-            for tesamorelin. The table stores 0.4–0.6 h (about 26–38 min), which the structured
-            reference also cites. The current EGRIFTA SV and EGRIFTA WR labels state 8 and 11 minutes. The
-            calculator table is unchanged. Its tesamorelin row is marked superseded here until it is corrected or the
-            difference is explained.
-          </p>
-        </div>
         <div className="table-scroll"><table className="file-table">
           <thead><tr><th scope="col">Claim</th><th scope="col">Label</th><th scope="col">Table range</th></tr></thead>
           <tbody>{disagreements.map((check) => <tr key={check.claim}>
@@ -105,6 +96,16 @@ export default function HalfLifeClaimsPage() {
           </tr>)}</tbody>
         </table></div>
       </>}
+
+      <h2 id="corrections">Corrections</h2>
+      <p>
+        Every label value now falls inside the table's stored range. The first release of this file, built from the
+        2026-11-18 table, found two that did not, both for tesamorelin. The table stored 0.4–0.6 h (about 26–38 min);
+        the current EGRIFTA SV and EGRIFTA WR labels state 8 and 11 minutes. <Link href="/errata#e-002">Erratum
+        E-002</Link> corrected the table in the 2026-12-13 snapshot, and this release is built from it. The{" "}
+        <a href={`/data/claims/pk-half-lives-${firstRelease.version}.json`}>first release</a> stays at its URL with{" "}
+        {firstRelease.summary.table_disagreements.length} disagreements recorded.
+      </p>
 
       <h2 id="current">Current claims</h2>
       <p className="meta">Sorted by tier weight, then value descending, as in spec §6. Field <code>half_life_elimination</code>, kind <code>pharmacokinetic</code>.</p>

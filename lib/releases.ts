@@ -1,5 +1,5 @@
 export const EVIDENCE_ROOT = "/standards/evidence-tier";
-export const DATASET_SNAPSHOT = "2026-11-18";
+export const DATASET_SNAPSHOT = "2026-12-13";
 
 export const releases = [
   { version: "0.1.0", date: "2026-11-18", notes: "evidence-tier-0.1.0", terms: {} },

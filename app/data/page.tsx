@@ -8,7 +8,7 @@ import Link from "next/link";
 import { citation, citationFile } from "@/lib/citations";
 import { DATASET_SNAPSHOT } from "@/lib/releases";
 import { publisher, SITE, SITE_NAME, website } from "@/lib/site";
-import datasets from "@/public/data/2026-11-18/manifest.json";
+import datasets from "@/public/data/2026-12-13/manifest.json";
 
 export const metadata: Metadata = {
   title: "Open data",

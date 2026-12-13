@@ -1,6 +1,6 @@
 {
   "title": "American Peptide compound identity table",
-  "version": "2026-11-18",
+  "version": "2026-12-13",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "source": "https://americanpeptide.com/catalog",
   "fields_note": "Identity and registry fields only. Narrative monographs stay on americanpeptide.com.",
@@ -2709,6 +2709,6 @@
       "unlisted": false
     }
   ],
-  "citation": "American Peptide Project. Compound identity table. Version 2026-11-18. https://americanpeptide.org/data/compounds.json",
+  "citation": "American Peptide Project. Compound identity table. Version 2026-12-13. https://americanpeptide.org/data/compounds.json",
   "retrieved": "2026-11-18"
 }

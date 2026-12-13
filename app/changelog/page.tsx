@@ -60,6 +60,23 @@ export default function ChangelogPage() {
         <Link href="/standards/evidence-tier/0.1.0">0.1.0</Link> for an archived example. To depend on a specific
         shape, cite a pinned patch URL rather than <code>v0.1</code>.
       </p>
+      <h2>2026-12-13 — dataset snapshot and erratum E-002</h2>
+      <ul>
+        <li id="dataset-2026-12-13">
+          Released dataset snapshot 2026-12-13. The half-life table corrects tesamorelin to 0.1333–0.1833 h (8–11
+          min) under <Link href="/errata#e-002">E-002</Link>, and the structured reference for EGRIFTA now cites the
+          current labels. Compound identity (111 rows) and the trials index (25 studies) are carried forward
+          unchanged; the trials index keeps its 2026-11-19 retrieval date.
+        </li>
+        <li>
+          Published half-life claims release <code>2026-12-13-r2</code>, built from the corrected table. Every
+          label value now falls inside the table range. Release <code>2026-12-13</code> stays as published.
+        </li>
+        <li>
+          Added a <Link href="/data/compound-history/2026-12-13">compound identity release</Link> for the new
+          snapshot. It records no changes.
+        </li>
+      </ul>
       <h2 id="feedback-2026-12-13">2026-12-13 — draft review</h2>
       <ul>
         <li>

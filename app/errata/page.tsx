@@ -43,6 +43,42 @@ export default function ErrataPage() {
         erratum. The archived text is{" "}
         <Link href="/standards/evidence-tier/0.1.0">/standards/evidence-tier/0.1.0</Link>.
       </p>
+
+      <div className="erratum-heading note">
+        <AssetPicture name="erratum-marker" width={220} height={148} alt="" />
+        <h2 id="e-002">E-002 — Tesamorelin half-life was from a superseded label</h2>
+      </div>
+      <p className="meta">
+        Affects dataset snapshot 2026-11-18 (half-life inputs, structured references) · Corrected in snapshot
+        2026-12-13 · Filed 13 December 2026
+      </p>
+      <p>
+        <strong>What was wrong.</strong> The half-life table gave tesamorelin 0.4–0.6 h, noted as “FDA label
+        (Egrifta): ~26–38 min”, and the structured reference <code>fda-egrifta</code> repeated that figure. The
+        current labels state a mean elimination half-life of 8 minutes for EGRIFTA SV (1.4 mg of the 2 mg/vial
+        formulation) and 11 minutes for EGRIFTA WR (1.28 mg of the 11.6 mg/vial formulation), in healthy subjects
+        after a single subcutaneous dose. The table range was three to five times the labelled value.
+      </p>
+      <p>
+        <strong>How it was found.</strong> Building the <Link href="/data/claims/pk-half-lives">half-life
+        claims</Link> compared every FDA label value with the table's stored range. Tesamorelin was the only
+        compound outside it. The quoted label sentences and SPL set ids are in the{" "}
+        <a href="/data/sources/fda-label-half-lives-2026-12-13.json">label excerpts</a>.
+      </p>
+      <p>
+        <strong>What to do instead.</strong> Use the{" "}
+        <a href="/data/2026-12-13/pk-half-lives.json">2026-12-13 half-life table</a>, which stores 0.1333–0.1833 h
+        (8–11 min). In the single-compartment model every time-based output scales with the half-life, so times to
+        clear or to reach steady state computed from the old range were three to five times too long. Recompute
+        tesamorelin results that used the 2026-11-18 table.
+      </p>
+      <p>
+        <strong>What did not change.</strong> The other 43 half-life rows, the compound identity table, and the
+        trials index. Those datasets are carried into the 2026-12-13 snapshot unchanged. The 2026-11-18 files stay
+        at their URLs, and the{" "}
+        <a href="/data/claims/pk-half-lives-2026-12-13.json">first claims release</a>, which recorded the
+        disagreement, is kept as published.
+      </p>
     </article>
   );
 }
