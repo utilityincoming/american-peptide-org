@@ -368,3 +368,28 @@ main button:disabled { opacity: .55; cursor: default; }
 .publication-diagram figcaption strong { display: block; color: var(--text); }
 .publication-diagram figcaption p { margin: 0.25rem 0; }
 .publication-diagram figcaption a + a { margin-inline-start: 0.8rem; }
+
+/* Evidence tier labels. Spec §2 hues: reference and clinical teal, preclinical and third_party slate,
+   vendor_reported and community amber. A low tier is a disclosure, not an error. */
+.tier-pill {
+  display: inline-block;
+  min-width: 3.4em;
+  padding: 0.05rem 0.4rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+.tier-pill[data-tier="reference"], .tier-pill[data-tier="clinical"] { color: var(--provenance); }
+.tier-pill[data-tier="preclinical"], .tier-pill[data-tier="third_party"] { color: var(--provenance-slate); }
+.tier-pill[data-tier="vendor_reported"], .tier-pill[data-tier="community"] { color: var(--caution); }
+.claim-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.6rem; margin: 1rem 0; }
+.claim-summary > div { background: var(--raised); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.6rem 0.8rem; }
+.claim-summary dt { font-size: 0.85rem; color: var(--text-muted); }
+.claim-summary dd { margin: 0; font-size: 1.4rem; font-variant-numeric: tabular-nums; }
+.claim-table td, .claim-table th { vertical-align: top; }
+.claim-table details { font-size: 0.88rem; }
+.claim-table tr:target { background: var(--caution-soft); }
+.claim-table .nowrap { white-space: nowrap; }

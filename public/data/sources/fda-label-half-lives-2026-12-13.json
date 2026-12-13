@@ -1,0 +1,203 @@
+{
+  "title": "FDA label half-life excerpts for the calculator half-life table",
+  "retrieved_at": "2026-12-13T07:40:04Z",
+  "upstream": "https://api.fda.gov/drug/label.json",
+  "license": "Label text is a U.S. government record via openFDA. This compilation is CC BY 4.0.",
+  "note": "Each sentence is quoted from the label's pharmacokinetics or clinical pharmacology text as openFDA returned it at retrieved_at, with whitespace collapsed. A repackager listing reproduces the application holder's label text; the labeler field names who listed it.",
+  "excerpts": [
+    {
+      "id": "fda-label-semaglutide",
+      "slug": "semaglutide",
+      "brand_name": "Ozempic",
+      "generic_name": "SEMAGLUTIDE",
+      "labeler": "A-S Medication Solutions",
+      "route": [
+        "SUBCUTANEOUS"
+      ],
+      "set_id": "42bdd912-2393-44c4-b7e0-47672ca28991",
+      "spl_version": "1",
+      "effective_time": "20260730",
+      "label_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=42bdd912-2393-44c4-b7e0-47672ca28991",
+      "query_url": "https://api.fda.gov/drug/label.json?search=set_id:%2242bdd912-2393-44c4-b7e0-47672ca28991%22&limit=1",
+      "phrase": "With an elimination half-life of approximately 1 week",
+      "sentence": "With an elimination half-life of approximately 1 week, semaglutide will be present in the circulation for about 5 weeks after the last dose.",
+      "hours": 168,
+      "conversion": "1 week = 168 h"
+    },
+    {
+      "id": "fda-label-liraglutide",
+      "slug": "liraglutide",
+      "brand_name": "Victoza",
+      "generic_name": "LIRAGLUTIDE",
+      "labeler": "Novo Nordisk",
+      "route": [
+        "SUBCUTANEOUS"
+      ],
+      "set_id": "5a9ef4ea-c76a-4d34-a604-27c5b505f5a4",
+      "spl_version": "31",
+      "effective_time": "20251014",
+      "label_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9ef4ea-c76a-4d34-a604-27c5b505f5a4",
+      "query_url": "https://api.fda.gov/drug/label.json?search=set_id:%225a9ef4ea-c76a-4d34-a604-27c5b505f5a4%22&limit=1",
+      "phrase": "with an elimination half-life of approximately 13 hours",
+      "sentence": "The mean apparent clearance following subcutaneous administration of a single dose of liraglutide is approximately 1.2 L/h with an elimination half-life of approximately 13 hours.",
+      "hours": 13,
+      "conversion": "stated in hours"
+    },
+    {
+      "id": "fda-label-tirzepatide",
+      "slug": "tirzepatide",
+      "brand_name": "MOUNJARO",
+      "generic_name": "TIRZEPATIDE",
+      "labeler": "A-S Medication Solutions",
+      "route": [
+        "SUBCUTANEOUS"
+      ],
+      "set_id": "0818426a-53eb-4db7-9609-bbae1e7a3964",
+      "spl_version": "1",
+      "effective_time": "20260729",
+      "label_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0818426a-53eb-4db7-9609-bbae1e7a3964",
+      "query_url": "https://api.fda.gov/drug/label.json?search=set_id:%220818426a-53eb-4db7-9609-bbae1e7a3964%22&limit=1",
+      "phrase": "with an elimination half-life of approximately 5 days",
+      "sentence": "The apparent population mean clearance of tirzepatide is 0.061 L/h with an elimination half-life of approximately 5 days, enabling once-weekly dosing.",
+      "hours": 120,
+      "conversion": "5 days = 120 h"
+    },
+    {
+      "id": "fda-label-dulaglutide",
+      "slug": "dulaglutide",
+      "brand_name": "TRULICITY",
+      "generic_name": "DULAGLUTIDE",
+      "labeler": "A-S Medication Solutions",
+      "route": [
+        "SUBCUTANEOUS"
+      ],
+      "set_id": "af4e38a6-ad3f-480c-ae82-5ac6c7735b99",
+      "spl_version": "1",
+      "effective_time": "20250703",
+      "label_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=af4e38a6-ad3f-480c-ae82-5ac6c7735b99",
+      "query_url": "https://api.fda.gov/drug/label.json?search=set_id:%22af4e38a6-ad3f-480c-ae82-5ac6c7735b99%22&limit=1",
+      "phrase": "The elimination half-life of dulaglutide was approximately 5 days",
+      "sentence": "The elimination half-life of dulaglutide was approximately 5 days.",
+      "hours": 120,
+      "conversion": "5 days = 120 h"
+    },
+    {
+      "id": "fda-label-exenatide",
+      "slug": "exenatide",
+      "brand_name": "Byetta",
+      "generic_name": "EXENATIDE",
+      "labeler": "AstraZeneca Pharmaceuticals LP",
+      "route": [
+        "SUBCUTANEOUS"
+      ],
+      "set_id": "53d03c03-ebf7-418d-88a8-533eabd2ee4f",
+      "spl_version": "26",
+      "effective_time": "20250902",
+      "label_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=53d03c03-ebf7-418d-88a8-533eabd2ee4f",
+      "query_url": "https://api.fda.gov/drug/label.json?search=set_id:%2253d03c03-ebf7-418d-88a8-533eabd2ee4f%22&limit=1",
+      "phrase": "the mean terminal half-life is 2.4 hours",
+      "sentence": "The mean apparent clearance of exenatide in humans is 9.1 L/hour and the mean terminal half-life is 2.4 hours.",
+      "hours": 2.4,
+      "conversion": "stated in hours"
+    },
+    {
+      "id": "fda-label-pramlintide",
+      "slug": "pramlintide",
+      "brand_name": "SymlinPen",
+      "generic_name": "PRAMLINTIDE ACETATE",
+      "labeler": "AstraZeneca Pharmaceuticals LP",
+      "route": [
+        "SUBCUTANEOUS"
+      ],
+      "set_id": "4aea30ff-eb0d-45c1-b114-3127966328ff",
+      "spl_version": "18",
+      "effective_time": "20191218",
+      "label_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4aea30ff-eb0d-45c1-b114-3127966328ff",
+      "query_url": "https://api.fda.gov/drug/label.json?search=set_id:%224aea30ff-eb0d-45c1-b114-3127966328ff%22&limit=1",
+      "phrase": "the half-life of pramlintide is approximately 48 minutes",
+      "sentence": "In healthy individuals, the half-life of pramlintide is approximately 48 minutes.",
+      "hours": 0.8,
+      "conversion": "48 min = 0.8 h"
+    },
+    {
+      "id": "fda-label-tesamorelin-egrifta-sv",
+      "slug": "tesamorelin",
+      "brand_name": "EGRIFTA SV",
+      "generic_name": "TESAMORELIN",
+      "labeler": "Theratechnologies Inc.",
+      "route": [
+        "SUBCUTANEOUS"
+      ],
+      "set_id": "3d783378-b02d-4f19-99dd-0fc91a042224",
+      "spl_version": "9",
+      "effective_time": "20260729",
+      "label_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3d783378-b02d-4f19-99dd-0fc91a042224",
+      "query_url": "https://api.fda.gov/drug/label.json?search=set_id:%223d783378-b02d-4f19-99dd-0fc91a042224%22&limit=1",
+      "phrase": "Mean elimination half-life (t 1/2 ) of tesamorelin was 8 minutes",
+      "sentence": "Mean elimination half-life (t 1/2 ) of tesamorelin was 8 minutes in healthy subjects after single dose subcutaneous administration of the 1.4 mg of EGRIFTA SV (2 mg/vial formulation).",
+      "hours": 0.1333,
+      "conversion": "8 min = 0.1333 h, rounded to 4 places"
+    },
+    {
+      "id": "fda-label-tesamorelin-egrifta-wr",
+      "slug": "tesamorelin",
+      "brand_name": "EGRIFTA WR",
+      "generic_name": "TESAMORELIN",
+      "labeler": "Theratechnologies Inc.",
+      "route": [
+        "SUBCUTANEOUS"
+      ],
+      "set_id": "839334d3-8c1d-4c26-9036-2ab524a6ea75",
+      "spl_version": "2",
+      "effective_time": "20260729",
+      "label_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=839334d3-8c1d-4c26-9036-2ab524a6ea75",
+      "query_url": "https://api.fda.gov/drug/label.json?search=set_id:%22839334d3-8c1d-4c26-9036-2ab524a6ea75%22&limit=1",
+      "phrase": "Mean elimination half-life (t1/2) of tesamorelin was 11 minutes",
+      "sentence": "Mean elimination half-life (t1/2) of tesamorelin was 11 minutes in healthy subjects after single dose subcutaneous administration of the 1.28 mg of EGRIFTA WR (11.6 mg/vial formulation).",
+      "hours": 0.1833,
+      "conversion": "11 min = 0.1833 h, rounded to 4 places"
+    },
+    {
+      "id": "fda-label-pt-141",
+      "slug": "pt-141",
+      "brand_name": "Vyleesi",
+      "generic_name": "BREMELANOTIDE",
+      "labeler": "Cosette Pharmaceuticals, Inc.",
+      "route": [
+        "SUBCUTANEOUS"
+      ],
+      "set_id": "f1d0c1b5-2f39-4bad-a6a4-0066e3ad5dcf",
+      "spl_version": "2",
+      "effective_time": "20261105",
+      "label_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f1d0c1b5-2f39-4bad-a6a4-0066e3ad5dcf",
+      "query_url": "https://api.fda.gov/drug/label.json?search=set_id:%22f1d0c1b5-2f39-4bad-a6a4-0066e3ad5dcf%22&limit=1",
+      "phrase": "mean terminal half-life of bremelanotide is approximately 2.7 hours (range: 1.9– 4.0 hours)",
+      "sentence": "Following a single subcutaneous administration of VYLEESI, mean terminal half-life of bremelanotide is approximately 2.7 hours (range: 1.9– 4.0 hours) and the mean (± SD) clearance (CL/F) is 6.5 ±1.0 L/hr.",
+      "hours": 2.7,
+      "range_hours": [
+        1.9,
+        4
+      ],
+      "conversion": "stated in hours"
+    },
+    {
+      "id": "fda-label-teriparatide",
+      "slug": "teriparatide",
+      "brand_name": "Forteo",
+      "generic_name": "TERIPARATIDE",
+      "labeler": "Eli Lilly and Company",
+      "route": [
+        "SUBCUTANEOUS"
+      ],
+      "set_id": "aae667c5-381f-4f92-93df-2ed6158d07b0",
+      "spl_version": "44",
+      "effective_time": "20260803",
+      "label_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=aae667c5-381f-4f92-93df-2ed6158d07b0",
+      "query_url": "https://api.fda.gov/drug/label.json?search=set_id:%22aae667c5-381f-4f92-93df-2ed6158d07b0%22&limit=1",
+      "phrase": "The half-life of teriparatide in serum was approximately 1 hour when administered by subcutaneous injection",
+      "sentence": "The half-life of teriparatide in serum was approximately 1 hour when administered by subcutaneous injection.",
+      "hours": 1,
+      "conversion": "stated in hours"
+    }
+  ]
+}
