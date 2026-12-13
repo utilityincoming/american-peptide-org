@@ -8,7 +8,7 @@ import Link from "next/link";
 import { citation, citationFile } from "@/lib/citations";
 import { DATASET_SNAPSHOT } from "@/lib/releases";
 import { publisher, SITE, SITE_NAME, website } from "@/lib/site";
-import datasets from "@/public/data/2026-12-13/manifest.json";
+import { readManifest } from "@/lib/datasets";
 
 export const metadata: Metadata = {
   title: "Open data",
@@ -19,6 +19,7 @@ export const metadata: Metadata = {
 };
 
 export default function DataPage() {
+  const datasets = readManifest();
   const formats: Record<string, string> = {
     json: "application/json",
     csv: "text/csv",
@@ -107,7 +108,7 @@ export default function DataPage() {
       {dataset.id === "compounds" && <p><Link href={compoundHistoryPath}>Compound identity release history</Link></p>}
       <p>{dataset.rowCount} rows · Snapshot <time dateTime={dataset.snapshot}>{dataset.snapshot}</time> · <a href={dataset.license}>CC BY 4.0</a></p>
       {dataset.id === "pk-half-lives" && <p><Link href="/data/claims/pk-half-lives">These rows as Evidence Tier claims</Link>, with FDA label sources and a table cross-check</p>}
-      {dataset.id === "trials-index" && <p>Five results per query at retrieval. Re-query <a href="https://clinicaltrials.gov/">ClinicalTrials.gov</a> for current status.</p>}
+      {dataset.id === "trials-index" && <p>A fixed set of studies, five per query term when first chosen, re-queried by NCT ID at each snapshot. Not a complete trials database. Re-query <a href="https://clinicaltrials.gov/">ClinicalTrials.gov</a> before citing a status.</p>}
       <div className="table-scroll"><table className="file-table">
         <thead><tr><th scope="col">Download</th><th scope="col">SHA-256</th></tr></thead>
         <tbody>{Object.entries(dataset.files).map(([format, file]) =>

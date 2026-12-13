@@ -17,7 +17,7 @@
 //   community claim (spec §8: same field, higher tier, compatible scope).
 // - A row with no number is listed under not_claimed. A claim needs a value.
 
-import { readFileSync, mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, mkdirSync, writeFileSync } from "node:fs";
 
 const SITE = "https://americanpeptide.org";
 const SCHEMA_VERSION = "0.1.1";
@@ -25,10 +25,8 @@ const FIELD = "half_life_elimination";
 
 // version: the file's version and URL. table: half-life snapshot date. sources:
 // label excerpt retrieval date. A second release on one day takes a -r2 suffix.
-export const RELEASES = [
-  { version: "2026-12-13", table: "2026-11-18", sources: "2026-12-13" },
-  { version: "2026-12-13-r2", table: "2026-12-13", sources: "2026-12-13", errata: ["https://americanpeptide.org/errata#e-002"] },
-];
+// The list lives in public/data/claims/releases.json so the site and the refresh script share it.
+export const RELEASES = JSON.parse(readFileSync(new URL("../public/data/claims/releases.json", import.meta.url), "utf8")).releases;
 export const tablePath = (snapshot) => `/data/${snapshot}/pk-half-lives.json`;
 export const sourcesPath = (date) => `/data/sources/fda-label-half-lives-${date}.json`;
 const ROUTES = { SUBCUTANEOUS: "sc", INTRAVENOUS: "iv", ORAL: "po", INTRAMUSCULAR: "im" };
@@ -165,7 +163,13 @@ function main() {
   mkdirSync("public/data/claims", { recursive: true });
   for (const release of RELEASES) {
     const { path, document } = buildClaims(release, read(`public${tablePath(release.table)}`), read(`public${sourcesPath(release.sources)}`));
-    writeFileSync(`public${path}`, `${JSON.stringify(document, null, 2)}\n`);
+    const text = `${JSON.stringify(document, null, 2)}\n`;
+    if (existsSync(`public${path}`)) {
+      // A published release is frozen. If its inputs no longer rebuild it, stop rather than rewrite it.
+      if (readFileSync(`public${path}`, "utf8") !== text) throw new Error(`Published release ${release.version} would change. Its inputs were edited.`);
+      continue;
+    }
+    writeFileSync(`public${path}`, text);
     console.log(`wrote public${path}: ${JSON.stringify(document.summary)}`);
   }
 }

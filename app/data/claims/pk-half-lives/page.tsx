@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import claimsFile from "@/public/data/claims/pk-half-lives-2026-12-13-r2.json";
+import { readClaimReleases, readClaims } from "@/lib/datasets";
 import firstRelease from "@/public/data/claims/pk-half-lives-2026-12-13.json";
+
+// The first release is fixed history; the page shows the newest release.
+const claimsFile: typeof firstRelease = readClaims(readClaimReleases().at(-1)!.version);
 
 const PATH = "/data/claims/pk-half-lives";
 const FILE = `/data/claims/pk-half-lives-${claimsFile.version}.json`;
@@ -65,7 +68,7 @@ export default function HalfLifeClaimsPage() {
         <code>community</code>, the floor for a number not yet sourced.
       </p>
       <ul>
-        <li><a href={FILE} download>Claims file</a> (JSON, {summary.claims} claims, version <time dateTime={claimsFile.version}>{claimsFile.version}</time>)</li>
+        <li><a href={FILE} download>Claims file</a> (JSON, {summary.claims} claims, version <time dateTime={claimsFile.version.slice(0, 10)}>{claimsFile.version}</time>)</li>
         <li><a href={SOURCES}>FDA label excerpts</a> with the quoted sentence behind each clinical value</li>
         <li><Link href="/standards/evidence-tier/validate">Validate a claim</Link> against the published schema</li>
       </ul>
@@ -99,7 +102,7 @@ export default function HalfLifeClaimsPage() {
 
       <h2 id="corrections">Corrections</h2>
       <p>
-        Every label value now falls inside the table's stored range. The first release of this file, built from the
+        {disagreements.length ? "" : "Every label value now falls inside the table's stored range. "}The first release of this file, built from the
         2026-11-18 table, found two that did not, both for tesamorelin. The table stored 0.4–0.6 h (about 26–38 min);
         the current EGRIFTA SV and EGRIFTA WR labels state 8 and 11 minutes. <Link href="/errata#e-002">Erratum
         E-002</Link> corrected the table in the 2026-12-13 snapshot, and this release is built from it. The{" "}

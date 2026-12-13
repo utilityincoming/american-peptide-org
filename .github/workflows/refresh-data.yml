@@ -1,0 +1,71 @@
+name: Refresh datasets
+
+# Monthly: re-query the trials index studies and the FDA label excerpts. If
+# anything changed upstream, release a dated snapshot and open a pull request.
+# Nothing is published until a maintainer merges it.
+#
+# Needs the repository setting "Allow GitHub Actions to create and approve pull
+# requests" (Settings > Actions > General). A pull request opened with the
+# workflow token does not trigger CI, so this job runs the same checks itself.
+
+on:
+  schedule:
+    - cron: "23 7 3 * *" # 07:23 UTC on the 3rd of each month
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: refresh-datasets
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: npm ci
+      - run: python -m pip install -r scripts/requirements.txt
+
+      - name: Refresh from ClinicalTrials.gov and openFDA
+        id: refresh
+        run: node scripts/refresh-datasets.mjs
+        env:
+          REFRESH_SUMMARY_FILE: ${{ runner.temp }}/summary.md
+
+      - name: Test, typecheck, and build the refreshed snapshot
+        if: steps.refresh.outputs.changed == 'true'
+        run: |
+          npm test
+          npm run typecheck
+          npm run build
+
+      - name: Open a pull request
+        if: steps.refresh.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DATE: ${{ steps.refresh.outputs.date }}
+          SUMMARY: ${{ runner.temp }}/summary.md
+        run: |
+          branch="data-refresh/$DATE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add public/data
+          git commit -m "Release dataset snapshot $DATE" -m "$(cat "$SUMMARY")"
+          git push origin "$branch"
+          {
+            cat "$SUMMARY"
+            echo
+            echo "Opened by the scheduled refresh. Tests, typecheck, and build passed in [this run]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID). CI does not run on pull requests opened with the workflow token."
+          } > "$RUNNER_TEMP/body.md"
+          gh pr create --base main --head "$branch" --title "Dataset snapshot $DATE" --body-file "$RUNNER_TEMP/body.md"

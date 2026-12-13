@@ -1,0 +1,8 @@
+{
+  "title": "Dataset snapshot index",
+  "note": "Every published dataset snapshot, oldest first. The last entry is the current snapshot. Entries written by scripts/refresh-datasets.mjs list what changed; earlier entries are described in the changelog.",
+  "snapshots": [
+    { "date": "2026-11-18" },
+    { "date": "2026-12-13" }
+  ]
+}

@@ -9,7 +9,7 @@
     "build": "next build && node scripts/mirror-export.mjs",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test": "node --test packages/**/*.test.ts",
+    "test": "node --test packages/**/*.test.ts scripts/*.test.mjs",
     "assets": "node scripts/generate-assets.mjs"
   },
   "dependencies": {
