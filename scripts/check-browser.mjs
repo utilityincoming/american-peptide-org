@@ -39,7 +39,7 @@ try {
     await page.goto(url);
     await page.evaluate(() => document.fonts.ready);
     await page.addScriptTag({ path: fileURLToPath(import.meta.resolve("axe-core/axe.min.js")) });
-    for (const width of [375, 768, 1440]) {
+    for (const width of [320, 375, 768, 1440]) {
       await page.setViewportSize({ width, height: 850 });
       await page.emulateMedia({ colorScheme: width === 1440 ? "dark" : "light" });
       const issues = await page.evaluate(() => {
@@ -55,7 +55,7 @@ try {
         return problems;
       });
       assert.deepEqual(issues, [], `${url} at ${width}px: ${issues.join(", ")}`);
-      if (width === 768) continue;
+      if (width !== 375 && width !== 1440) continue;
       const violations = await page.evaluate(async () => {
         const result = await window.axe.run(document, {
           runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] },
@@ -63,6 +63,20 @@ try {
         return result.violations.map(v => `${v.id} on ${v.nodes[0].target}`);
       });
       assert.deepEqual(violations, [], `${url} at ${width}px: ${violations.join(", ")}`);
+    }
+    // Enlarge text independently of viewport width and expose all collapsed content.
+    await page.evaluate(() => {
+      document.documentElement.style.fontSize = "200%";
+      document.querySelectorAll("details").forEach(el => { el.open = true; });
+    });
+    for (const width of [320, 375, 768]) {
+      await page.setViewportSize({ width, height: 850 });
+      const overflow = await page.evaluate(() => {
+        const regions = document.querySelectorAll("html, .wrap, .nav a, .footer h2, .footer-meta p");
+        return Array.from(regions).filter(el => el.scrollWidth > el.clientWidth + 1)
+          .map(el => el.className || el.tagName);
+      });
+      assert.deepEqual(overflow, [], `${url} at ${width}px with enlarged text: ${overflow}`);
     }
   }
 
@@ -85,6 +99,25 @@ try {
   await page.keyboard.press("Enter");
   await page.locator("main:focus").waitFor({ timeout: 3000 });
 
+  await page.goto(origin + "/data");
+  const comparison = page.getByRole("region", { name: "Snapshot comparison" });
+  assert.ok(await comparison.evaluate(el => el.scrollWidth <= el.clientWidth),
+    "Snapshot downloads should fit at 375px");
+  const summary = page.locator("summary").first();
+  await summary.focus();
+  await page.keyboard.press("Enter");
+  assert.ok(await page.locator("details[open]").count(), "Field schema should open from the keyboard");
+  await page.keyboard.press("Space");
+  assert.equal(await page.locator("details[open]").count(), 0);
+
+  await page.setViewportSize({ width: 768, height: 850 });
+  await page.goto(origin + "/methods/blend");
+  await page.locator('.toc a[href="#edge-cases"]').click();
+  await page.waitForURL("**/methods/blend#edge-cases");
+  const heading = await page.locator(":target").boundingBox();
+  const header = await page.locator(".top").boundingBox();
+  assert.ok(heading.y >= header.y + header.height && heading.y < 850, "Section heading must be visible");
+
   await page.goto(origin + "/open-source");
   const forms = page.locator("main form");
   assert.ok(await forms.count(), "Expected interactive examples");
@@ -105,7 +138,7 @@ try {
   await validate.click();
   await status.filter({ hasText: /^Valid under JSON Schema/ }).waitFor({ timeout: 5000 });
   assert.deepEqual(errors, []);
-  console.log(`Checked ${urls.length} pages at three widths, light and dark axe scans, font swap, skip navigation, calculators and validation`);
+  console.log(`Checked ${urls.length} pages at four widths and 200% text size, light and dark axe scans, font swap, skip navigation, calculators and validation`);
 } finally {
   await browser.close();
 }
