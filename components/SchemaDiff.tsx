@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { citation, citationFile } from "@/lib/citations";
+import { selectSchema, useSchemaSelection } from "./useSchemaSelection";
+import { citationReference, citationFile } from "@/lib/citation-links";
 import { releases, releasePath } from "@/lib/releases";
 
 type Schema = {
@@ -34,30 +34,8 @@ function terms(schema: Schema) {
   return entries;
 }
 
-const initial = [releases[0].version, releases[releases.length - 1].version];
-const versionOr = (value: string | null, fallback: string) =>
-  releases.some((release) => release.version === value) ? value! : fallback;
-
 export default function SchemaDiff({ schemas }: { schemas: Record<string, Schema> }) {
-  const [[left, right], setPair] = useState<string[]>(initial);
-  useEffect(() => {
-    function readLocation() {
-      const query = new URLSearchParams(location.search);
-      setPair([versionOr(query.get("from"), initial[0]), versionOr(query.get("to"), initial[1])]);
-    }
-    readLocation();
-    window.addEventListener("popstate", readLocation);
-    return () => window.removeEventListener("popstate", readLocation);
-  }, []);
-
-  function select(from: string, to: string) {
-    const url = new URL(location.href);
-    url.searchParams.set("from", from);
-    url.searchParams.set("to", to);
-    history.pushState(null, "", url);
-    setPair([from, to]);
-  }
-
+  const { from: left, to: right } = useSchemaSelection();
   const before = terms(schemas[left]);
   const after = terms(schemas[right]);
   const versions: string[] = releases.map(({ version }) => version);
@@ -69,13 +47,13 @@ export default function SchemaDiff({ schemas }: { schemas: Record<string, Schema
   }>(releases.slice(start + 1, end + 1).flatMap((release) =>
     Object.entries(release.terms).map(([name, note]) => [name, { ...note, release }] as const)));
   const names = [...new Set([...before.keys(), ...after.keys(), ...notes.keys()])].sort();
-  const record = citation("/standards/evidence-tier/compare", { from: left, to: right })!;
+  const record = citationReference("/standards/evidence-tier/compare", { from: left, to: right })!;
   return <>
     <div className="tool-controls">
-      <label>Left release <select value={left} onChange={(event) => select(event.target.value, right)}>
+      <label>Left release <select value={left} onChange={(event) => selectSchema({ from: event.target.value, to: right })}>
         {versions.map((version) => <option key={version}>{version}</option>)}
       </select></label>
-      <label>Right release <select value={right} onChange={(event) => select(left, event.target.value)}>
+      <label>Right release <select value={right} onChange={(event) => selectSchema({ from: left, to: event.target.value })}>
         {versions.map((version) => <option key={version}>{version}</option>)}
       </select></label>
     </div>

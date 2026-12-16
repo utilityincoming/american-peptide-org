@@ -60,7 +60,10 @@ list values as JSON arrays. The existing undated URLs stay available.
 The citation downloads are generated during the Next.js export. Exact schema
 and dataset citations use their public patch or snapshot URLs. General page
 citations use public Git commit permalinks, and the DataCite metadata also
-includes the live rendered URL. Vercel supplies the build commit. Local builds
+includes the live rendered URL. The validator uses `?version=` and comparisons
+use `?from=` and `&to=` to restore release selections. The tool and footer
+link to the same selected citation. Pasted records and uploaded files stay
+local and are excluded from these URLs. Vercel supplies the build commit. Local builds
 use their checked-out commit when the working tree is clean.
 
 ## Scheduled dataset refresh

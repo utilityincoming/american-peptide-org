@@ -130,19 +130,73 @@ try {
     await form.locator('[role="status"] pre').waitFor({ timeout: 5000 });
   }
 
-  await page.goto(origin + "/standards/evidence-tier/validate");
+  await page.goto(origin + "/standards/evidence-tier/validate?version=0.1.1");
   await page.getByLabel("Schema release").selectOption("0.1.1");
   const input = page.locator("#claim-json");
   const validate = page.getByRole("button", { name: "Validate JSON" });
   const status = page.locator('form [role="status"]');
+  await input.fill("{");
+  await validate.click();
+  await status.filter({ hasText: "Invalid JSON" }).waitFor({ timeout: 5000 });
+  assert.equal(await input.getAttribute("aria-invalid"), "true");
   await input.fill("{}");
   await validate.click();
   await status.filter({ hasText: "Invalid under JSON Schema" }).waitFor({ timeout: 5000 });
+  assert.equal(await input.getAttribute("aria-invalid"), "true");
   await input.fill(readFileSync("out/standards/evidence-tier/0.1.1/examples/vendor-price.json", "utf8"));
   await validate.click();
   await status.filter({ hasText: /^Valid under JSON Schema/ }).waitFor({ timeout: 5000 });
+
+  assert.equal(await input.getAttribute("aria-invalid"), "false");
+
+  // The footer and the active tool must reference the same exported selection.
+  async function checkSelection(tool, params) {
+    const versions = Object.values(params).join(" and ");
+    const rendered = `${origin}/standards/evidence-tier/${tool}?${new URLSearchParams(params)}`;
+    await page.locator(".footer-citation span").filter({ hasText: `Schema ${versions} ·` })
+      .waitFor({ timeout: 5000 });
+    const files = {};
+    for (const ext of ["bib", "json"]) {
+      const selector = `a[href^="/cite/records/"][href$=".${ext}"]`;
+      const href = await page.locator("main " + selector).getAttribute("href");
+      assert.equal(await page.locator("footer " + selector).getAttribute("href"), href);
+      files[ext] = readFileSync("out" + href, "utf8");
+    }
+    assert.ok(files.bib.includes(`version = {${versions}}`));
+    const metadata = JSON.parse(files.json);
+    assert.equal(metadata.version, versions);
+    assert.ok(metadata.alternateIdentifiers.some(item => item.alternateIdentifier === rendered));
+  }
+
+  const release = page.getByLabel("Schema release");
+  const original = await input.inputValue();
+  await release.selectOption("0.1.0");
+  assert.equal(new URL(page.url()).search, "?version=0.1.0");
+  await checkSelection("validate", { version: "0.1.0" });
+  assert.equal(await status.textContent(), "");
+  await validate.click();
+  await status.filter({ hasText: /under JSON Schema 0\.1\.0/ }).waitFor({ timeout: 5000 });
+  await page.goBack();
+  await checkSelection("validate", { version: "0.1.1" });
+  assert.equal(await release.inputValue(), "0.1.1");
+  assert.equal(await input.inputValue(), original);
+  assert.equal(await status.textContent(), "");
+  await page.goForward();
+  await page.reload();
+  await checkSelection("validate", { version: "0.1.0" });
+  assert.equal(await release.inputValue(), "0.1.0");
+
+  await page.goto(origin + "/standards/evidence-tier/compare?from=0.1.1&to=0.1.0");
+  await checkSelection("compare", { from: "0.1.1", to: "0.1.0" });
+  const left = page.getByLabel("Left release");
+  await left.selectOption("0.1.0");
+  await checkSelection("compare", { from: "0.1.0", to: "0.1.0" });
+  await page.getByLabel("Right release").selectOption("0.1.1");
+  await checkSelection("compare", { from: "0.1.0", to: "0.1.1" });
+  await page.goBack();
+  await checkSelection("compare", { from: "0.1.0", to: "0.1.0" });
   assert.deepEqual(errors, []);
-  console.log(`Checked ${urls.length} pages and the 404 at four widths and 200% text size, light and dark axe scans, font swap, skip navigation, calculators and validation`);
+  console.log(`Checked ${urls.length} pages and the 404 at four widths and 200% text size, light and dark axe scans, font swap, skip navigation, calculators, schema history and citation downloads`);
 } finally {
   await browser.close();
 }
