@@ -1,4 +1,5 @@
 import { PublicationDiagram } from "@/components/PublicationDiagram";
+import { MethodSchema } from "@/components/MethodSchema";
 import MethodIllustration from "@/components/MethodIllustration";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <article className="prose">
+      <MethodSchema id="blend-screen" />
       <p className="breadcrumb kicker"><Link href="/methods">Methods</Link> <span aria-hidden="true">/</span> <span className="pill">Reference tier</span> <span className="pill">Beta</span></p>
       <h1>Blend screen</h1>
       <MethodIllustration id="blend-screen" />

@@ -1,4 +1,5 @@
 import { PublicationDiagram } from "@/components/PublicationDiagram";
+import { MethodSchema } from "@/components/MethodSchema";
 import MethodIllustration from "@/components/MethodIllustration";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <article className="prose">
+      <MethodSchema id="pharmacokinetics" />
       <p className="breadcrumb kicker"><Link href="/methods">Methods</Link></p>
       <h1>Pharmacokinetics</h1>
       <MethodIllustration id="pharmacokinetics" />
