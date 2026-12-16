@@ -1,0 +1,111 @@
+import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { chromium } from "playwright-core";
+
+const origin = "https://americanpeptide.org";
+const sitemap = readFileSync("out/sitemap.xml", "utf8");
+const urls = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), ([, url]) => url);
+assert.ok(urls.length, "Build the site before checking the browser layout");
+
+const executablePath = process.env.CHROME_PATH ||
+  ["/usr/bin/google-chrome", "/usr/bin/chromium"].find(path => existsSync(path));
+const browser = await chromium.launch(executablePath ? { executablePath } : { channel: "chrome" });
+try {
+  const page = await browser.newPage({ reducedMotion: "reduce" });
+  const errors = [];
+  page.on("pageerror", error => errors.push(error.message));
+  page.on("console", message => {
+    if (message.type() === "error") errors.push(message.text());
+  });
+
+  // Resolve clean URLs against the local export. Keep analytics and external requests offline.
+  await page.route("**/*", route => {
+    const { origin: host, pathname } = new URL(route.request().url());
+    if (host !== origin) return route.abort();
+    if (pathname.startsWith("/_vercel/")) {
+      return route.fulfill({ contentType: "application/javascript", body: "" });
+    }
+    const file = "out" + (pathname === "/" ? "/index" : pathname);
+    const path = existsSync(file + ".html") ? file + ".html" : file;
+    if (!existsSync(path)) {
+      errors.push(`Missing asset ${pathname}`);
+      return route.abort();
+    }
+    return route.fulfill({ path });
+  });
+
+  for (const url of urls) {
+    await page.goto(url);
+    await page.evaluate(() => document.fonts.ready);
+    await page.addScriptTag({ path: fileURLToPath(import.meta.resolve("axe-core/axe.min.js")) });
+    for (const width of [375, 768, 1440]) {
+      await page.setViewportSize({ width, height: 850 });
+      await page.emulateMedia({ colorScheme: width === 1440 ? "dark" : "light" });
+      const issues = await page.evaluate(() => {
+        const problems = [];
+        if (document.documentElement.scrollWidth > innerWidth) problems.push("horizontal overflow");
+        for (const el of document.querySelectorAll("a, button, input, select, summary, textarea")) {
+          if (!el.offsetWidth || (el.offsetWidth >= 44 && el.offsetHeight >= 44)) continue;
+          // Inline links surrounded by prose follow the text line height.
+          if (el.matches("a") && el.parentElement.textContent.replace(el.textContent, "").trim()
+            && !el.closest("nav, header, footer")) continue;
+          problems.push(`Small target: ${el.outerHTML.slice(0, 110)}`);
+        }
+        return problems;
+      });
+      assert.deepEqual(issues, [], `${url} at ${width}px: ${issues.join(", ")}`);
+      if (width === 768) continue;
+      const violations = await page.evaluate(async () => {
+        const result = await window.axe.run(document, {
+          runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] },
+        });
+        return result.violations.map(v => `${v.id} on ${v.nodes[0].target}`);
+      });
+      assert.deepEqual(violations, [], `${url} at ${width}px: ${violations.join(", ")}`);
+    }
+  }
+
+  // Reproduce the narrow-screen fallback font swap without a timing threshold.
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.emulateMedia({ colorScheme: "light" });
+  const fonts = Promise.withResolvers();
+  await page.route("**/*.woff2", async route => {
+    await fonts.promise;
+    await route.fallback();
+  });
+  await page.goto(origin, { waitUntil: "domcontentloaded" });
+  const title = page.locator(".hero h1");
+  const fallbackHeight = await title.evaluate(el => el.offsetHeight);
+  fonts.resolve();
+  await page.evaluate(() => document.fonts.ready);
+  assert.equal(await title.evaluate(el => el.offsetHeight), fallbackHeight, "Mobile headline shifted");
+  await page.keyboard.press("Tab");
+  assert.ok(await page.locator(".skip-link:focus").count(), "Skip link should receive first focus");
+  await page.keyboard.press("Enter");
+  await page.locator("main:focus").waitFor({ timeout: 3000 });
+
+  await page.goto(origin + "/open-source");
+  const forms = page.locator("main form");
+  assert.ok(await forms.count(), "Expected interactive examples");
+  for (const form of await forms.all()) {
+    await form.getByRole("button").click();
+    await form.locator('[role="status"] pre').waitFor({ timeout: 5000 });
+  }
+
+  await page.goto(origin + "/standards/evidence-tier/validate");
+  await page.getByLabel("Schema release").selectOption("0.1.1");
+  const input = page.locator("#claim-json");
+  const validate = page.getByRole("button", { name: "Validate JSON" });
+  const status = page.locator('form [role="status"]');
+  await input.fill("{}");
+  await validate.click();
+  await status.filter({ hasText: "Invalid under JSON Schema" }).waitFor({ timeout: 5000 });
+  await input.fill(readFileSync("out/standards/evidence-tier/0.1.1/examples/vendor-price.json", "utf8"));
+  await validate.click();
+  await status.filter({ hasText: /^Valid under JSON Schema/ }).waitFor({ timeout: 5000 });
+  assert.deepEqual(errors, []);
+  console.log(`Checked ${urls.length} pages at three widths, light and dark axe scans, font swap, skip navigation, calculators and validation`);
+} finally {
+  await browser.close();
+}

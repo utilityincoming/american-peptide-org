@@ -34,3 +34,4 @@ jobs:
       - name: Build static export
         run: npm run build
       - run: python3 scripts/check-export.py
+      - run: npm run test:browser

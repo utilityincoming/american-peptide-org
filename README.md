@@ -26,6 +26,14 @@ Run `python3 scripts/check-export.py` after the build to verify sitemap coverage
 page metadata, heading order, image attributes, and internal links.
 Use Python 3.9 or newer. No additional Python packages are needed for this check.
 
+Run `npm run test:browser` against the same export with Chrome or Chromium installed.
+Set `CHROME_PATH` to the browser executable if it is outside the default locations.
+The test serves files directly from `out/` through Playwright, stubs analytics,
+and checks widths of 375, 768 and 1440 pixels. It runs axe in mobile light and
+desktop dark modes, delays fonts to check the mobile headline, and exercises
+keyboard navigation, calculators and schema validation. Include manual keyboard
+and screen-reader testing when reviewing changes to interactive content.
+
 Code in `packages/calculators` is MIT. The specification, schemas, and datasets are CC BY 4.0. See `LICENSE`.
 
 ## Release artifacts
