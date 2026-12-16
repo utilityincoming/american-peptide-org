@@ -1,3 +1,6 @@
+import fs from "node:fs";
+import path from "node:path";
+
 const diagrams = {
   reconstitution: {
     title: "Reconstitution and U-100 scale",
@@ -40,9 +43,12 @@ const diagrams = {
 export function PublicationDiagram({ name }: { name: keyof typeof diagrams }) {
   const { title, height, alt, caption } = diagrams[name];
   const source = `/assets/diagrams/${name}.svg`;
+  const raw = fs.readFileSync(path.join(process.cwd(), "public", source), "utf8");
+  const viewBox = raw.match(/viewBox="([^"]+)"/)?.[1] ?? `0 0 360 ${height}`;
+  const body = raw.replace(/<svg[^>]*>/, "").replace(/<\/svg>\s*$/, "").replace(/<style[\s\S]*?<\/style>/, "");
   return (
     <figure className="publication-diagram">
-      <img src={source} width={360} height={height} alt={alt} loading="lazy" decoding="async" />
+      <svg viewBox={viewBox} role="img" aria-label={alt} width={360} height={height} dangerouslySetInnerHTML={{ __html: body }} />
       <figcaption>
         <strong>{title}</strong>
         <p>{caption}</p>

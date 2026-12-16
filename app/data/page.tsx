@@ -3,6 +3,7 @@ import { compoundHistoryPath } from "@/lib/compound-history";
 import { ReleasePanel } from "@/components/ReleasePanel";
 import visualStyles from "@/components/PublicationVisuals.module.css";
 import { SectionHero } from "@/components/AssetPicture";
+import { Breadcrumb } from "@/components/Breadcrumb";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { citation, citationFile } from "@/lib/citations";
@@ -47,6 +48,7 @@ export default function DataPage() {
 
   return <article className="prose">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+    <Breadcrumb current="Data" />
     <p className="kicker">Data · CC BY 4.0</p>
     <h1>Dataset exports</h1>
       <SectionHero name="data" />

@@ -37,7 +37,7 @@ export function SpecPage({
     citation: `American Peptide Project. Evidence Tier Schema, version ${version}. 18 November 2026. ${SITE}${canonical}`,
   };
   return (
-    <article>
+    <article className="with-rail">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <p className="meta">
         Canonical URL <a href={canonical}>{canonical}</a>

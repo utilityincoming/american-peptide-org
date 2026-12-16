@@ -7,6 +7,7 @@ import { EvidenceTierDiagram } from "@/components/EvidenceTierDiagram";
 import { SITE_NAME } from "@/lib/site";
 import { SectionHero, SchemaFlow } from "@/components/AssetPicture";
 import type { Metadata } from "next";
+import { Breadcrumb } from "@/components/Breadcrumb";
 import Link from "next/link";
 
 export const metadata: Metadata = {
@@ -23,7 +24,8 @@ export default function StandardsIndex() {
   const record = citation(spec)!;
 
   return (
-    <article>
+    <article className="prose">
+      <Breadcrumb current="Standards" />
       <p className="kicker">Standard</p>
       <h1 className="page-title">Evidence Tier Schema</h1>
       <p className="lede">

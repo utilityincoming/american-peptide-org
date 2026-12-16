@@ -1,4 +1,5 @@
-import { AssetPicture } from "@/components/AssetPicture";
+import { Breadcrumb } from "@/components/Breadcrumb";
+import { Glyph } from "@/components/Marks";
 import { methods } from "@/lib/calculator-methods";
 import { SITE_NAME } from "@/lib/site";
 import type { Metadata } from "next";
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
 export default function MethodsPage() {
   return (
     <article className="prose">
+      <Breadcrumb current="Methods" />
       <p className="kicker">Methods</p>
       <h1>How the calculators work</h1>
       <p>
@@ -25,7 +27,7 @@ export default function MethodsPage() {
           {methods.map((method) => (
             <li key={method.id}>
               <Link href={`/methods/${method.id}`} className="card">
-                <AssetPicture name={`method-${method.id}`} width={480} height={220} alt="" />
+                <Glyph name="method" />
                 <span>{method.title}</span>
               </Link>
             </li>

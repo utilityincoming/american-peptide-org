@@ -1,7 +1,9 @@
 import CalculatorExample from "@/components/CalculatorExample";
+import { Formula } from "@/components/Formula";
 import { calculatorSource, methods, METHODS_REVISION } from "@/lib/calculator-methods";
 import { SITE } from "@/lib/site";
 import type { Metadata } from "next";
+import { Breadcrumb } from "@/components/Breadcrumb";
 import Link from "next/link";
 import { REPO } from "@/lib/site";
 
@@ -14,6 +16,7 @@ export const metadata: Metadata = {
 export default function OpenSourcePage() {
   return (
     <article className="prose">
+      <Breadcrumb current="Open source" />
       <p className="kicker">Project</p>
       <h1>Open-source home</h1>
       <p>
@@ -28,7 +31,7 @@ export default function OpenSourcePage() {
         License: MIT. The written method, including edge cases the types do not express, is under{" "}
         <Link href="/methods">/methods</Link>.
       </p>
-      <pre className="formula">{`node --test packages/calculators/calculators.test.ts`}</pre>
+      <Formula lang="shell">{`node --test packages/calculators/calculators.test.ts`}</Formula>
       <p>
         Both trees carry npm manifests. <code>npm pack ./packages/calculators</code> builds JavaScript with type
         declarations, one subpath per module. The packages are not yet on the npm registry; download the files

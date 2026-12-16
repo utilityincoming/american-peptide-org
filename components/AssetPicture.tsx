@@ -17,18 +17,42 @@ export function AssetPicture({ name, width, height, alt, eager }: AssetPicturePr
   </picture>;
 }
 
-export function SectionHero({ name }: { name: "evidence" | "methods" | "data" }) {
-  return <div className="section-art">
-    <AssetPicture name={`hero-${name}`} width={1200} height={630} alt={assets.files[`hero-${name}.png`].alt} eager />
-  </div>;
+const heroAlt = {
+  evidence: assets.files["hero-evidence.png"].alt,
+  methods: assets.files["hero-methods.png"].alt,
+  data: assets.files["hero-data.png"].alt,
+} as const;
+
+export function SectionHero({ name }: { name: keyof typeof heroAlt }) {
+  return (
+    <div className="section-art">
+      <svg className="line-diagram" viewBox="0 0 320 72" role="img" aria-label={heroAlt[name]}>
+        <title>{heroAlt[name]}</title>
+        <path d="M8 36c18-20 36-20 54 0s36 20 54 0 36-20 54 0 36 20 54 0 36-20 54 0" fill="none" stroke="currentColor" strokeWidth="1.25" />
+        <path d="M8 36c18 20 36 20 54 0s36-20 54 0 36 20 54 0 36-20 54 0" fill="none" stroke="currentColor" strokeWidth="1.25" />
+      </svg>
+    </div>
+  );
 }
 
 export function SchemaFlow() {
-  return <picture className="schema-flow">
-    <source media="(max-width: 40rem)" type="image/svg+xml" srcSet="/assets/schema-flow-stacked.svg" width={320} height={570} />
-    <source media="(max-width: 40rem)" type="image/png" srcSet="/assets/schema-flow-stacked@2x.png 2x" width={320} height={570} />
-    <source type="image/svg+xml" srcSet="/assets/schema-flow.svg" />
-    <img src="/assets/schema-flow@2x.png" width={960} height={210}
-      alt="Four connected stages show the evidence pipeline in order: claim, source, tier, and citation." />
-  </picture>;
+  const label = "Four connected stages show the evidence pipeline in order: claim, source, tier, and citation.";
+  const nodes = ["Claim", "Source", "Tier", "Citation"];
+  return (
+    <svg className="schema-flow line-diagram" viewBox="0 0 640 96" role="img" aria-label={label}>
+      <title>{label}</title>
+      {nodes.map((node, index) => {
+        const x = 16 + index * 156;
+        return (
+          <g key={node}>
+            {index < nodes.length - 1 && (
+              <path d={`M${x + 120} 40h28`} fill="none" stroke="currentColor" strokeWidth="1.25" />
+            )}
+            <rect x={x} y="16" width="120" height="48" fill="none" stroke="currentColor" strokeWidth="1.25" />
+            <text x={x + 60} y="46" textAnchor="middle" fill="currentColor" fontSize="14" fontFamily="ui-monospace, monospace">{node}</text>
+          </g>
+        );
+      })}
+    </svg>
+  );
 }

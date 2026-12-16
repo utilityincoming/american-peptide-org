@@ -1,14 +1,16 @@
+import { Monogram } from "@/components/Marks";
 import { PrimaryNav } from "@/components/PrimaryNav";
 import PageCitation from "@/components/PageCitation";
 import type { Metadata } from "next";
-import { Source_Sans_3, Source_Serif_4 } from "next/font/google";
+import { IBM_Plex_Mono, Source_Sans_3, Source_Serif_4 } from "next/font/google";
 import Link from "next/link";
 import "./globals.css";
 import { HOME_DESCRIPTION, HOME_TITLE, NAV, SITE, SITE_NAME } from "@/lib/site";
 import { Analytics } from "@vercel/analytics/next";
 
 const sans = Source_Sans_3({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
-const serif = Source_Serif_4({ subsets: ["latin"], variable: "--font-serif", display: "swap" });
+const serif = Source_Serif_4({ subsets: ["latin"], weight: "500", variable: "--font-serif", display: "swap" });
+const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: "400", variable: "--font-mono", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
@@ -29,18 +31,18 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${sans.variable} ${serif.variable}`}>
+    <html lang="en" className={`${sans.variable} ${serif.variable} ${mono.variable}`}>
       <body>
         <div className="shell">
-          <div className="ribbon" aria-hidden="true" />
+          <a className="skip" href="#content">Skip to content</a>
           <header className="top">
             <Link href="/" className="brand">
+              <Monogram />
               <strong>American Peptide</strong>
-              <span>standards &amp; methods</span>
             </Link>
             <PrimaryNav />
           </header>
-          <main>
+          <main id="content">
             <div className="wrap">{children}</div>
           </main>
           <footer className="footer">

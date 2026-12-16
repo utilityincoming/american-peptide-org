@@ -1,5 +1,6 @@
 import { PropertyRelationship } from "@/components/PropertyRelationship";
 import type { Metadata } from "next";
+import { Breadcrumb } from "@/components/Breadcrumb";
 import Link from "next/link";
 import { publisher, REPO, SITE, website } from "@/lib/site";
 
@@ -27,6 +28,7 @@ export default function AboutPage() {
   return (
     <article className="prose">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      <Breadcrumb current="About" />
       <h1>About the American Peptide Project</h1>
       <p>
         AmericanPeptide.org publishes public evidence standards, scientific and computational methods,
