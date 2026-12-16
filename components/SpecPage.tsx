@@ -26,6 +26,7 @@ export function SpecPage({
     "@type": "TechArticle",
     headline: `American Peptide Evidence Tier Schema ${version}`,
     version,
+    image: `${SITE}/assets/og-release-${version}.png`,
     datePublished: "2026-11-18",
     inLanguage: "en",
     url: `${SITE}${canonical}`,

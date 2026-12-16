@@ -1,3 +1,4 @@
+import { publicationMetadata } from "@/lib/publication-metadata";
 import { PublicationDiagram } from "@/components/PublicationDiagram";
 import { MethodSchema } from "@/components/MethodSchema";
 import MethodIllustration from "@/components/MethodIllustration";
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
   title: "Pharmacokinetic calculator method",
   description:
     "Single-compartment half-life math used by American Peptide: remaining fraction, steady state, accumulation, and what the model leaves out.",
-  alternates: { canonical: "/methods/pharmacokinetics" },
+  ...publicationMetadata("/methods/pharmacokinetics", "og-methods.png", "article"),
 };
 
 export default function Page() {

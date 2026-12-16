@@ -1,3 +1,4 @@
+import { publicationMetadata } from "@/lib/publication-metadata";
 import { PublicationDiagram } from "@/components/PublicationDiagram";
 import { MethodSchema } from "@/components/MethodSchema";
 import MethodIllustration from "@/components/MethodIllustration";
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
   title: "Blend calculator method",
   description:
     "Shared-draw math for the American Peptide blend calculator, including the scarcest-component rule and overage.",
-  alternates: { canonical: "/methods/blend" },
+  ...publicationMetadata("/methods/blend", "og-methods.png", "article"),
 };
 
 export default function Page() {

@@ -1,3 +1,4 @@
+import { publicationMetadata } from "@/lib/publication-metadata";
 import { PublicationDiagram } from "@/components/PublicationDiagram";
 import { MethodSchema } from "@/components/MethodSchema";
 import MethodIllustration from "@/components/MethodIllustration";
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
   title: "Blend screen method",
   description:
     "Post-reconstitution flags for the American Peptide blend calculator: charge, pI, GRAVY, cysteines, and labeled syringe incompatibilities.",
-  alternates: { canonical: "/methods/blend-screen" },
+  ...publicationMetadata("/methods/blend-screen", "og-methods.png", "article"),
 };
 
 export default function Page() {

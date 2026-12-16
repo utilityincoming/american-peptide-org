@@ -1,3 +1,4 @@
+import { publicationMetadata } from "@/lib/publication-metadata";
 import { PublicationDiagram } from "@/components/PublicationDiagram";
 import { compoundHistoryPath } from "@/lib/compound-history";
 import { ReleasePanel } from "@/components/ReleasePanel";
@@ -7,15 +8,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { citation, citationFile } from "@/lib/citations";
 import { DATASET_SNAPSHOT } from "@/lib/releases";
-import { publisher, SITE, SITE_NAME, website } from "@/lib/site";
+import { publisher, SITE, website } from "@/lib/site";
 import { readManifest } from "@/lib/datasets";
 
 export const metadata: Metadata = {
   title: "Open data",
   description: "Versioned CC BY 4.0 exports with checksums and field schemas.",
-  openGraph: { type: "website", siteName: SITE_NAME, url: "/data", images: [{ url: "/assets/og-data.png", width: 1200, height: 630, alt: "Dataset exports. Public methods and standards." }] },
-  twitter: { card: "summary_large_image", images: ["/assets/og-data.png"] },
-  alternates: { canonical: "/data" },
+  ...publicationMetadata("/data", "og-data.png"),
 };
 
 export default function DataPage() {

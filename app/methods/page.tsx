@@ -1,15 +1,13 @@
+import { publicationMetadata } from "@/lib/publication-metadata";
 import { AssetPicture } from "@/components/AssetPicture";
 import { methods } from "@/lib/calculator-methods";
-import { SITE_NAME } from "@/lib/site";
 import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Calculator methods",
   description: "Methodology for the American Peptide reconstitution, blend, and pharmacokinetic calculators.",
-  openGraph: { type: "website", siteName: SITE_NAME, url: "/methods", images: [{ url: "/assets/og-methods.png", width: 1200, height: 630, alt: "Calculator methods. Public methods and standards." }] },
-  twitter: { card: "summary_large_image", images: ["/assets/og-methods.png"] },
-  alternates: { canonical: "/methods" },
+  ...publicationMetadata("/methods", "og-methods.png"),
 };
 
 export default function MethodsPage() {
