@@ -14,9 +14,17 @@ Use Node.js 26.x to build the site.
 
 ```
 npm ci
+npm run lint
+npm run typecheck
 npm test
 npm run dev
 ```
+
+Run `npm run build` from a clean checkout for the static production export.
+The build mirrors `out/` into `public/`, including generated `public/_next/`.
+Run `python3 scripts/check-export.py` after the build to verify sitemap coverage,
+page metadata, heading order, image attributes, and internal links.
+Use Python 3.9 or newer. No additional Python packages are needed for this check.
 
 Code in `packages/calculators` is MIT. The specification, schemas, and datasets are CC BY 4.0. See `LICENSE`.
 

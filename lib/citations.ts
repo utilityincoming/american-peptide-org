@@ -44,7 +44,7 @@ export function citation(path: string, selected?: { from?: string; to: string })
   const query = new URLSearchParams();
   if (selected?.from) query.set("from", selected.from);
   if (selected) query.set(selected.from ? "to" : "version", selected.to);
-  const key = [path === "/" ? "home" : path.slice(1).replace(/[\/#]/g, "-"),
+  const key = [path === "/" ? "home" : path.slice(1).replace(/[/#]/g, "-"),
     selected?.from, version, DATASET_SNAPSHOT].filter(Boolean).join("--");
   const frozenSpec = /^\/standards\/evidence-tier\/\d+\.\d+\.\d+$/.test(pinnedPath);
   const renderedUrl = dataset

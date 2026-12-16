@@ -10,7 +10,8 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test": "node --test packages/**/*.test.ts scripts/*.test.mjs",
-    "assets": "node scripts/generate-assets.mjs"
+    "assets": "node scripts/generate-assets.mjs",
+    "lint": "oxlint --deny-warnings app components lib packages scripts next.config.ts"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
@@ -24,6 +25,7 @@
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.1.0",
+    "oxlint": "^1.98.0",
     "sharp": "0.35.6",
     "typescript": "^7.0.2"
   },
