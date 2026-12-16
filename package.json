@@ -12,7 +12,9 @@
     "test": "node --test packages/**/*.test.ts scripts/*.test.mjs",
     "assets": "node scripts/generate-assets.mjs",
     "lint": "oxlint --deny-warnings app components lib packages scripts next.config.ts",
-    "test:browser": "node scripts/check-browser.mjs"
+    "test:browser": "node scripts/check-browser.mjs",
+    "prebuild": "node scripts/mirror-export.mjs --prepare",
+    "predev": "node scripts/mirror-export.mjs --prepare"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

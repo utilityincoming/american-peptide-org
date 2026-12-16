@@ -16,3 +16,5 @@ public/icon.svg
 public/cite/records/
 
 packages/*/dist
+
+/.export-mirror.json

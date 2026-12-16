@@ -20,8 +20,15 @@ npm test
 npm run dev
 ```
 
-Run `npm run build` from a clean checkout for the static production export.
-The build mirrors `out/` into `public/`, including generated `public/_next/`.
+Run `npm run build` for the static production export. The build mirrors
+generated files from `out/` into `public/` and records their checksums in the
+ignored `.export-mirror.json`. Keep this local file alongside the mirror.
+Both `npm run build` and `npm run dev` clear the previous generated copies
+before Next starts. If a generated copy was edited, save the edit outside
+`public/` and move the copy out of the way before retrying. For an older
+checkout with an existing `public/_next/` and no manifest, use a fresh
+checkout to avoid confusing previous output with source assets.
+
 Run `python3 scripts/check-export.py` after the build to verify sitemap coverage,
 page metadata, heading order, image attributes, and internal links. The check
 also verifies social preview image dimensions and alt text, article metadata,
