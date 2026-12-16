@@ -10,7 +10,7 @@ export default function MethodIllustration({ id }: { id: (typeof methods)[number
     <figure className={styles.panel}>
       <div className={styles.methodOverview}>
         <div className="method-art">
-          <AssetPicture name={`method-${id}`} width={480} height={220} alt={method.imageAlt} />
+          <AssetPicture name={`method-${id}`} width={480} height={220} alt={method.imageAlt} eager />
         </div>
         <dl className={styles.traceFields}>
           <div><dt>Inputs</dt><dd>{method.inputs}</dd></div>

@@ -22,10 +22,10 @@ export default function MethodsPage() {
       </p>
       <nav aria-label="Calculator methods">
         <ul className="pipeline">
-          {methods.map((method) => (
+          {methods.map((method, index) => (
             <li key={method.id}>
               <Link href={`/methods/${method.id}`} className="card">
-                <AssetPicture name={`method-${method.id}`} width={480} height={220} alt="" />
+                <AssetPicture name={`method-${method.id}`} width={480} height={220} alt="" eager={index === 0} />
                 <span>{method.title}</span>
               </Link>
             </li>
