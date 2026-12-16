@@ -3,7 +3,7 @@
   <desc id="desc">Standalone counts S_i come from each component mass and intended dose. The floor of the smallest valid count gives N. Divide volume by N and compute over fraction independently of the blend screen.</desc>
   <metadata>American Peptide Project. Licensed under CC BY 4.0, https://creativecommons.org/licenses/by/4.0/.</metadata>
   <style>
-svg { --text: #202b34; --surface: #f8f5ee; --input-fill: #e6eff0; --input-stroke: #517279; --output-fill: #e5edf5; --output-stroke: #4d6485; --warning-fill: #faf0db; --warning-stroke: #785019; --raised: #fffdf8; --frame: #6e7885; --axis: #435468; --provenance: #176258; --accent: #234f79; }
+svg { --text: #122941; --surface: #f6f9fa; --input-fill: #d4f0ee; --input-stroke: #517279; --output-fill: #e5eff7; --output-stroke: #4d6485; --warning-fill: #faf0db; --warning-stroke: #785019; --raised: #ffffff; --frame: #6e7885; --axis: #435468; --provenance: #176258; --accent: #154872; }
 @media (prefers-color-scheme: dark) {
   svg { color-scheme: dark; --text: #e9edf2; --surface: #151b22; --input-fill: #203831; --input-stroke: #83bdaf; --output-fill: #293e56; --output-stroke: #9fb5d4; --warning-fill: #382e23; --warning-stroke: #f1c987; --raised: #202832; --frame: #8c9bac; --axis: #aab8c8; --provenance: #8cdbcb; --accent: #a9d1fa; }
 }

@@ -1,0 +1,59 @@
+import { citationReference, datasetTitles, paths } from "./citation-links";
+import { CURRENT_SCHEMA, datasetSnapshots, EVIDENCE_ROOT, releases, releasePath } from "./releases";
+
+// Reuse the publication and dataset registries so the index ships with the
+// static site. No query or browsing history needs to leave the browser.
+const categories = ["Standards", "Methods", "Data", "Project"] as const;
+export const filters = ["All", ...categories] as const;
+type Category = typeof categories[number];
+
+function entry(path: string, title: string, category: Category, keywords = "") {
+  return { path, title, category, keywords };
+}
+
+const aliases: Record<string, string> = {
+  "/cite": "citations bibtex datacite metadata",
+  "/errata": "corrections e-001 e-002",
+  "/changelog": "release notes versioning updates",
+  "/data": "downloads snapshots csv json parquet",
+  "/methods/pharmacokinetics": "pk",
+  [EVIDENCE_ROOT + "/validate"]: "validate json",
+  [EVIDENCE_ROOT + "/compare"]: "compare changes differences",
+};
+
+function publication(path: string) {
+  const category = path.startsWith(EVIDENCE_ROOT) ? "Standards"
+    : path.startsWith("/methods") ? "Methods" : path === "/data" ? "Data" : "Project";
+  let title = citationReference(path)!.title;
+  const release = releases.find(item => path === releasePath(item.version));
+  if (release) title += " " + release.version;
+  if (path.endsWith("/v0.1")) title += " v0.1";
+  if (path === "/") title = "American Peptide home";
+  return entry(path, title, category, aliases[path] ?? "");
+}
+
+const featured = [EVIDENCE_ROOT, "/methods", "/data", "/cite", "/changelog", "/errata"];
+const publications = [
+  ...featured.map(publication),
+  ...paths.filter(path => !featured.includes(path)).map(publication),
+  entry("/about", "About the American Peptide Project", "Project", "license licensing reuse"),
+  entry("/data/compound-history", "Compound identity release history", "Data", "snapshots checksum"),
+  entry("/data/claims/pk-half-lives", "Half-life claims", "Data", "half lives"),
+  ...datasetSnapshots.map(({ date }) =>
+    entry("/data/compound-history/" + date, "Compound identity release · " + date, "Data", "snapshot checksum")),
+  ...Object.entries(datasetTitles).map(([id, title]) => entry("/data#" + id, title, "Data", "download")),
+];
+
+export function isPublication(path: string) {
+  return publications.some(item => item.path === path);
+}
+
+export function findPublications(query: string, filter: typeof filters[number]) {
+  const words = query.trim().toLowerCase().split(/\s+/);
+  return publications.filter(({ title, path, category, keywords }) => {
+    if (filter !== "All" && category !== filter) return false;
+    const version = path === releasePath(CURRENT_SCHEMA) ? "current" : "";
+    const index = [title, category, path, keywords, version].join(" ").toLowerCase();
+    return words.every(word => index.includes(word));
+  });
+}

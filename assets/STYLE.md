@@ -3,11 +3,10 @@
 American Peptide Project · CC BY 4.0
 
 Use flat technical diagrams with solid fills, generous margins, and a consistent
-stroke weight. Sample color tokens directly from `app/globals.css`. The source
-revision used for this asset family defines paper `#f4efe4`, secondary paper
-`#e6decc`, ink `#1a2744`, muted ink `#5a6270`, rule `#d4cbb8`, navy
-`#1b3a5f`, deep navy `#101e36`, crimson `#8e2f34`, and brass `#8a6840`.
-Use crimson sparingly for corrections and brass for a selected feature.
+stroke weight. The first root block of `app/globals.css` defines the palette
+used by `npm run assets`. Use navy for outlines, teal for selected features
+and crimson for corrections. Keep dark-mode colors in the same stylesheet.
+The generator embeds the matching dark colors in the SVG illustrations.
 
 Keep geometry clear at thumbnail scale. Use solid colors and place all
 meaning-bearing labels in HTML or SVG text. The social PNGs are rendered from
@@ -19,8 +18,10 @@ space using the 1× intrinsic dimensions. High-density variants double both axes
 
 - Standards hero — four overlapping archival sheets with distinct document,
   source, tier, and citation glyphs.
-- Methods hero — a graduated vessel and calibration ruler with unnumbered marks.
+- Methods overview — a four-panel composition for the social card. The index uses individual method illustrations.
 - Dataset hero — a ruled table with selected cells and an outward export arrow.
+- Compound history — three stacked tables identify dated snapshots. Edit
+  `public/assets/snapshots.svg` directly, including its dark palette.
 - Method headers — concentration vessel, converging paths into a common
   chamber, two profiles inside a screening window, and a single compartment
   beside a schematic decay curve.
@@ -29,11 +30,14 @@ space using the 1× intrinsic dimensions. High-density variants double both axes
 - Release marker — a folio tab and precision registration marks. The release
   identifier is page text and the accent is a CSS palette token.
 - Errata — a margin bracket marking a correction on an archival sheet.
-- Empty state — an unfilled record with guide lines. Icon — stacked sheets
-  inset into a navy square. Social cards — a large title and short subtitle
+- Empty state — an unfilled record with guide lines. Icon — the AP monogram
+  from `public/favicon.svg`. Social cards — a large title and short subtitle
   with their companion motif.
 
-The generator and its editable SVGs are the production sources. The brief and
+Edit the geometry in `scripts/generate-assets.mjs` and run `npm run assets`.
+The script updates the social cards, Apple touch icon, PNG icons and the
+generated illustrations. The homepage ribbon, favicon SVG, ICO and technical
+plates are maintained separately. The brief and
 source revision are recorded in the manifest.
 
 ## Technical plates

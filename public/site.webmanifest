@@ -1,0 +1,9 @@
+{
+  "name": "American Peptide Project",
+  "short_name": "American Peptide",
+  "start_url": "/",
+  "icons": [
+    { "src": "/assets/icon-192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "/assets/icon-512.png", "type": "image/png", "sizes": "512x512" }
+  ]
+}

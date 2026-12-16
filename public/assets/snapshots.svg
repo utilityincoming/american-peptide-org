@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" color="#154872">
+  <style>
+    svg { --page:#f6f9fa; --edge:#d4f0ee; --accent:#066e6b }
+    @media(prefers-color-scheme:dark) {
+      svg { color:#a9d1fa; --page:#151b22; --edge:#293e56; --accent:#83ded2 }
+    }
+  </style>
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1" fill="currentColor" opacity=".26"/>
+    </pattern>
+    <g id="sheet" stroke="currentColor" stroke-linejoin="round" stroke-width="2">
+      <path d="M82 80 215 14 370 87 237 153Z" fill="var(--page)"/>
+      <path d="m82 80 155 73 133-66v9l-133 66L82 89Z" fill="var(--edge)"/>
+    </g>
+    <g id="node" stroke="var(--accent)" stroke-width="2">
+      <circle r="7" fill="var(--page)"/><circle r="2" fill="var(--accent)"/>
+    </g>
+  </defs>
+  <rect x="16" y="8" width="448" height="240" fill="url(#dots)"/>
+  <g stroke="var(--accent)" stroke-width="1.5" fill="none">
+    <path d="M94 87H47v87h46M357 91h61v87h-61"/>
+    <path d="M47 39v178m371-178v178" stroke-dasharray="3 6"/>
+  </g>
+  <use href="#sheet" y="84"/>
+  <use href="#sheet" y="42"/>
+  <use href="#sheet"/>
+  <g transform="matrix(1 .47 -1 .5 215 34)" stroke="var(--accent)" stroke-width="2">
+    <path d="M0 0h112v92H0Z" fill="var(--edge)"/>
+    <path d="M0 0h112v21H0Z" fill="var(--accent)"/>
+    <path d="M0 45h112M0 68h112M44 21v71m33-71v71" fill="none"/>
+    <path d="M44 45h33v23H44Z" fill="var(--accent)"/>
+  </g>
+  <use href="#node" x="47" y="87"/><use href="#node" x="47" y="174"/>
+  <use href="#node" x="418" y="91"/><use href="#node" x="418" y="178"/>
+</svg>

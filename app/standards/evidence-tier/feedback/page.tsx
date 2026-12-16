@@ -1,3 +1,5 @@
+import styles from "@/components/PublicationArchive.module.css";
+import { SectionNav } from "@/components/SectionNav";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { REPO } from "@/lib/site";
@@ -78,41 +80,49 @@ const questions = [
 
 export default function FeedbackPage() {
   return (
-    <article className="prose">
-      <p className="kicker">Standard · Public draft</p>
-      <h1>Comment on the Evidence Tier Schema</h1>
-      <p>
-        Version <Link href="/standards/evidence-tier/0.1.1">0.1.1</Link> is a public draft. Review is open to anyone
-        who publishes, curates, or reuses peptide reference data. Comments are public GitHub issues in the{" "}
-        <a href={REPO}>source repository</a>.
-      </p>
-      <p><a href={NEW_ISSUE}>Open a feedback issue</a> · <a href={`${REPO}/issues?q=label%3Aspec-feedback`}>Read existing feedback</a></p>
+    <article className={`reader ${styles.archive}`}>
+      <div className="prose">
+        <p className="kicker">Standard · Public draft</p>
+        <h1>Comment on the Evidence Tier Schema</h1>
+        <p className="lede">
+          Version <Link href="/standards/evidence-tier/0.1.1">0.1.1</Link> is a public draft. Review is open to anyone
+          who publishes, curates, or reuses peptide reference data. Comments are public GitHub issues in the{" "}
+          <a href={REPO}>source repository</a>.
+        </p>
+        <p className="hero-links"><a href={NEW_ISSUE}>Open a feedback issue</a><a href={`${REPO}/issues?q=label%3Aspec-feedback`}>Read existing feedback</a></p>
+      </div>
+      <SectionNav items={[
+        { id: "process", label: "How feedback is handled" },
+        { id: "open-questions", label: "Open questions" },
+        ...questions.map(({ id, title }) => ({ id: id.toLowerCase(), label: `${id} · ${title}` })),
+      ]} />
+      <div className="prose">
+        <h2 id="process">How feedback is handled</h2>
+        <ol>
+          <li>Each issue is read and labelled as a question, a defect, or a proposal.</li>
+          <li>A defect in published text is recorded under <Link href="/errata">errata</Link> with an id, as E-001 was.</li>
+          <li>An accepted change is scheduled for a release under the <Link href="/changelog#versioning">versioning policy</Link>. Clarifications go in a patch; new optional fields go in a minor.</li>
+          <li>The release notes name the issue each change came from. A published version is never edited.</li>
+        </ol>
+        <p>
+          Report a wrong value in a dataset with the{" "}
+          <a href={`${REPO}/issues/new?template=data-correction.yml`}>data correction form</a> instead.
+        </p>
 
-      <h2 id="process">How feedback is handled</h2>
-      <ol>
-        <li>Each issue is read and labelled as a question, a defect, or a proposal.</li>
-        <li>A defect in published text is recorded under <Link href="/errata">errata</Link> with an id, as E-001 was.</li>
-        <li>An accepted change is scheduled for a release under the <Link href="/changelog#versioning">versioning policy</Link>. Clarifications go in a patch; new optional fields go in a minor.</li>
-        <li>The release notes name the issue each change came from. A published version is never edited.</li>
-      </ol>
-      <p>
-        Report a wrong value in a dataset with the{" "}
-        <a href={`${REPO}/issues/new?template=data-correction.yml`}>data correction form</a> instead.
-      </p>
-
-      <h2 id="open-questions">Open questions for the next release</h2>
-      <p>
-        These came up while applying 0.1.1 to real data in the{" "}
-        <Link href="/data/claims/pk-half-lives">half-life claims</Link>. Each names where it came up. Cite the id
-        in your issue.
-      </p>
-      {questions.map((question) => (
-        <section key={question.id} id={question.id.toLowerCase()}>
-          <h3>{question.id}. {question.title}</h3>
-          <p>{question.body}</p>
-          <p className="meta">Found while: {question.found}</p>
-        </section>
-      ))}
+        <h2 id="open-questions">Open questions for the next release</h2>
+        <p>
+          These came up while applying 0.1.1 to real data in the{" "}
+          <Link href="/data/claims/pk-half-lives">half-life claims</Link>. Each names where it came up. Cite the id
+          in your issue.
+        </p>
+        {questions.map((question) => (
+          <section className={styles.question} key={question.id} id={question.id.toLowerCase()}>
+            <h3><a href={`#${question.id.toLowerCase()}`}>{question.id}. {question.title}</a></h3>
+            <p>{question.body}</p>
+            <p className="meta">Found while: {question.found}</p>
+          </section>
+        ))}
+      </div>
     </article>
   );
 }

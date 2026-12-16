@@ -21,13 +21,18 @@ export default function StandardsIndex() {
   const record = citation(spec)!;
 
   return (
-    <article>
-      <p className="kicker">Standard</p>
-      <h1 className="page-title">Evidence Tier Schema</h1>
-      <p className="lede">
-        A claim-level provenance standard for peptide reference data. A tier says where a number came from. It does not say how confident the prose
-        sounds, and it is not a study-design ladder.
-      </p>
+    <article className="library">
+      <header className="library-intro">
+        <div>
+          <p className="kicker">Standard</p>
+          <h1 className="page-title">Evidence Tier Schema</h1>
+          <p className="lede">
+            A claim-level provenance standard for peptide reference data. A tier says where a number came from. It does not say how confident the prose
+            sounds, and it is not a study-design ladder.
+          </p>
+        </div>
+        <SectionHero name="evidence" />
+      </header>
       <ReleasePanel
         title="Cite and reuse the current schema"
         version={<>Version <strong>{release.version}</strong></>}
@@ -41,10 +46,11 @@ export default function StandardsIndex() {
           <li><Link href={`/changelog#${release.notes}`}>Release notes</Link></li>
         </ul>
       </ReleasePanel>
-      <SectionHero name="evidence" />
       <SchemaFlow />
-      <EvidenceTierDiagram />
-      <PublicationDiagram name="evidence-architecture" />
+      <div className="library-pair">
+        <EvidenceTierDiagram />
+        <PublicationDiagram name="evidence-architecture" />
+      </div>
       <div className="grid">
         <Link href="/standards/evidence-tier/compare" className="card">
           <h2>Compare releases</h2><p>See what changed between two releases.</p>
@@ -73,7 +79,7 @@ export default function StandardsIndex() {
           <p>Archived code-stamped shape, including the freshness defect corrected in 0.1.1.</p>
         </Link>
       </div>
-      <p className="lede" style={{ marginTop: "1.5rem" }}>
+      <p className="stability">
         <strong>Stability.</strong> Each version is frozen at its URL and never rewritten. Patch and minor releases
         stay backward compatible; a breaking change means a new major at a new URL. To depend on an exact shape, cite
         a pinned patch such as <code>0.1.1</code> rather than <code>v0.1</code>. The full rule, including the

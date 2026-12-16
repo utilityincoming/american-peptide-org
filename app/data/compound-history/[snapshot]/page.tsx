@@ -1,3 +1,5 @@
+import { SnapshotCheck } from "@/components/SnapshotCheck";
+import archive from "@/components/PublicationArchive.module.css";
 import styles from "@/components/PublicationVisuals.module.css";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -34,57 +36,68 @@ export default async function CompoundRelease({ params }: Props) {
   for (const change of changes) counts[change.kind]++;
 
   return (
-    <article className="prose">
+    <article className={archive.archive}>
       <p className="kicker"><Link href={compoundHistoryPath}>Compound identity release history</Link></p>
-      <h1>Compound identity release · {snapshot}</h1>
-      <section className={styles.panel} aria-labelledby="snapshot-summary">
-        <h2 id="snapshot-summary">{previous ? "Snapshot details" : "Baseline snapshot"}</h2>
-        {!previous && <p>This is the first dated compound identity snapshot. A comparison requires a second published snapshot.</p>}
-        <dl className={styles.snapshotFacts}>
-          <div><dt>Release date</dt><dd><time dateTime={current.date}>{current.date}</time></dd></div>
-          <div><dt>Records</dt><dd>{current.rows.length}</dd></div>
-          <div className={styles.checksum}>
-            <dt>Snapshot JSON checksum · SHA-256</dt>
-            <dd><code>{current.sha256}</code></dd>
-          </div>
-        </dl>
-        <p>To verify the download, compare its SHA-256 hash to the checksum above.</p>
-        <ul className={styles.releaseLinks}>
-          <li><a href={current.url} download>Download snapshot JSON</a></li>
-          <li><a href={current.manifest}>View snapshot manifest</a></li>
-        </ul>
-      </section>
-      {previous && (
-        <>
-          <h2>Changes since {previous.date}</h2>
-          <p><a href={previous.url}>Previous snapshot JSON</a> · <a href={previous.manifest}>Previous manifest</a></p>
-          <p>{counts.added} records added · {counts.removed} records removed · {counts.changed} field changes</p>
-          {changes.length === 0 && <p>The two snapshots contain the same records and field values.</p>}
-          {changes.map((change) => {
-            const id = changeId(change);
-            const note = release.notes?.[id];
-            return (
-              <section key={id} id={id} className="cite">
-                <h3>{change.name} · {change.kind === "changed" ? change.field : change.kind}</h3>
-                {change.kind === "changed" && (
-                  <dl className={styles.changeValues}>
-                    <div className={styles.node}>
-                      <dt>Before · <time dateTime={previous.date}>{previous.date}</time></dt>
-                      <dd><code>{display(change.before)}</code></dd>
-                    </div>
-                    <div className={styles.node}>
-                      <dt>After · <time dateTime={current.date}>{current.date}</time></dt>
-                      <dd><code>{display(change.after)}</code></dd>
-                    </div>
-                  </dl>
-                )}
-                {note ? <p>{note.reason} · <a href={note.source}>Supporting source</a></p> : <p>No reason documented.</p>}
-                <a href={`#${encodeURIComponent(id)}`} aria-label={`Permalink for ${change.name}, ${change.kind === "changed" ? change.field : change.kind}`}>Permalink</a>
-              </section>
-            );
-          })}
-        </>
-      )}
+      <h1 className="page-title">Compound identity release · <time dateTime={snapshot}>{snapshot}</time></h1>
+      <div className={archive.snapshot}>
+        <section className={styles.panel} aria-labelledby="snapshot-summary">
+          <h2 id="snapshot-summary">{previous ? "Snapshot details" : "Baseline snapshot"}</h2>
+          <dl className={styles.snapshotFacts}>
+            <div><dt>Release date</dt><dd><time dateTime={current.date}>{current.date}</time></dd></div>
+            <div><dt>Records</dt><dd>{current.rows.length}</dd></div>
+            <div className={styles.checksum}>
+              <dt>Snapshot JSON checksum · SHA-256</dt>
+              <dd><code>{current.sha256}</code></dd>
+            </div>
+          </dl>
+          <p>To verify the download, compare its SHA-256 hash to the checksum above.</p>
+          <ul className={styles.releaseLinks}>
+            <li><a href={current.url} download>Download snapshot JSON</a></li>
+            <li><a href={current.manifest}>View snapshot manifest</a></li>
+          </ul>
+          <SnapshotCheck key={snapshot} sha256={current.sha256} bytes={current.bytes} />
+        </section>
+        <aside className={archive.comparison}>
+          {previous ? (
+            <>
+              <h2>Changes since <Link href={`${compoundHistoryPath}/${previous.date}`}>{previous.date}</Link></h2>
+              <p className={archive.counts}>
+                <span><strong>{counts.added}</strong> records added</span>
+                <span><strong>{counts.removed}</strong> records removed</span>
+                <span><strong>{counts.changed}</strong> field changes</span>
+              </p>
+              {changes.length === 0 && <p>The two snapshots contain the same records and field values.</p>}
+              <p className={archive.resources}><a href={previous.url}>Previous snapshot JSON</a><a href={previous.manifest}>Previous manifest</a></p>
+            </>
+          ) : <p>This is the first dated compound identity snapshot. A comparison requires a second published snapshot.</p>}
+          <a className="action" href={`/changelog#dataset-${snapshot}`}>Release notes</a>
+        </aside>
+      </div>
+      {previous && <div className="prose">
+        {changes.map((change) => {
+          const id = changeId(change);
+          const note = release.notes?.[id];
+          return (
+            <section key={id} id={id} className="cite">
+              <h3>{change.name} · {change.kind === "changed" ? change.field : change.kind}</h3>
+              {change.kind === "changed" && (
+                <dl className={styles.changeValues}>
+                  <div className={styles.node}>
+                    <dt>Before · <time dateTime={previous.date}>{previous.date}</time></dt>
+                    <dd><code>{display(change.before)}</code></dd>
+                  </div>
+                  <div className={styles.node}>
+                    <dt>After · <time dateTime={current.date}>{current.date}</time></dt>
+                    <dd><code>{display(change.after)}</code></dd>
+                  </div>
+                </dl>
+              )}
+              {note ? <p>{note.reason} · <a href={note.source}>Supporting source</a></p> : <p>No reason documented.</p>}
+              <a href={`#${encodeURIComponent(id)}`} aria-label={`Permalink for ${change.name}, ${change.kind === "changed" ? change.field : change.kind}`}>Permalink</a>
+            </section>
+          );
+        })}
+      </div>}
       <p>American Peptide Project · Compound identity release · <time dateTime={snapshot}>{snapshot}</time></p>
     </article>
   );

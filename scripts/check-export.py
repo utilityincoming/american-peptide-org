@@ -28,6 +28,10 @@ class Page(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag in ("img", "source") and attrs.get("srcset"):
+            self.links.extend(item.split()[0] for item in attrs["srcset"].split(","))
+        if tag == "link" and attrs.get("rel") in ("icon", "apple-touch-icon", "manifest"):
+            self.links.append(attrs["href"])
         if "id" in attrs:
             self.ids.add(attrs["id"])
         if tag == "a":
@@ -114,6 +118,9 @@ class Page(HTMLParser):
 
 def main():
     assert f"Sitemap: {SITE}/sitemap.xml" in (ROOT / "robots.txt").read_text()
+    manifest = json.loads((ROOT / "site.webmanifest").read_text())
+    for icon in manifest["icons"]:
+        assert (ROOT / icon["src"].lstrip("/")).is_file(), icon
     pages = {}
     for loc in ET.parse(ROOT / "sitemap.xml").iterfind(".//{*}loc"):
         assert loc.text.startswith(SITE + "/"), loc.text

@@ -4,11 +4,32 @@ import sharp from "sharp";
 const output = new URL("../public/assets/", import.meta.url);
 const css = await readFile(new URL("../app/globals.css", import.meta.url), "utf8");
 const archive = css.match(/:root\s*\{([^}]+)\}/)?.[1] ?? "";
-const palette = Object.fromEntries([...archive.matchAll(/--([a-z-]+):\s*(#[0-9a-f]{6})\b/gi)].map(([, key, value]) => [key, value]));
-const { paper, ink, navy, crimson, brass, line, muted } = palette;
+const colors = block => Object.fromEntries([...block.matchAll(/--([a-z0-9-]+):\s*(#[0-9a-f]{6})\b/gi)].map(([, key, value]) => [key, value]));
+const palette = colors(archive);
+const dark = colors(css.match(/@media \(prefers-color-scheme: dark\)\s*\{\s*:root\s*\{([^}]+)\}/)?.[1] ?? "");
+const { paper, ink, navy, crimson, teal, line, muted } = palette;
 const deep = palette["navy-deep"];
 const secondary = palette["paper-2"];
-const sourceRevision = "archival-plates-v1";
+const screenColors = new Map([
+  [paper, dark["bg-primary"]], [secondary, dark["accent-soft"]], [ink, dark["text-primary"]],
+  [navy, dark["brand-primary"]], [teal, dark["brand-accent"]], [line, dark["control-border"]],
+  [muted, dark["text-secondary"]], [crimson, dark.crimson],
+]);
+
+// Standalone SVGs cannot inherit variables from the page that embeds them.
+function adaptive(markup) {
+  const rules = [];
+  for (const [light, night] of screenColors) {
+    if (!light || !night) throw new Error("Missing light or dark illustration token");
+    for (const prop of ["fill", "stroke"]) {
+      const attr = `${prop}="${light}"`;
+      if (markup.includes(attr)) rules.push(`[${attr}]{${prop}:${night}}`);
+    }
+  }
+  return markup.replace("</svg>", `<style>@media(prefers-color-scheme:dark){${rules.join("")}}</style></svg>`);
+}
+
+const sourceRevision = "publication-plates-v2";
 const license = "https://creativecommons.org/licenses/by/4.0/";
 const manifestUrl = new URL("../assets/manifest.json", import.meta.url);
 const previous = await readFile(manifestUrl, "utf8").then(JSON.parse, (error) => {
@@ -39,29 +60,32 @@ function svg(width, height, body, title, description, transparent = false) {
 const glyphs = [
   rect(5, 5, 38, 48, paper) + path("M13 19h22m-22 9h22m-22 9h14"),
   rect(5, 7, 33, 36, secondary) + circle(34, 31, 12, paper) + path("m43 40 12 12"),
-  path("M8 45h44M15 34h30M22 23h16", navy) + rect(25, 8, 10, 6, brass, "none"),
-  rect(6, 12, 29, 19, "none", navy, 9) + rect(24, 27, 29, 19, "none", brass, 9) + path("m22 35 15-13"),
+  path("M8 45h44M15 34h30M22 23h16", navy) + rect(25, 8, 10, 6, teal, "none"),
+  rect(6, 12, 29, 19, "none", navy, 9) + rect(24, 27, 29, 19, "none", teal, 9) + path("m22 35 15-13"),
 ];
 
 const tier = glyphs.map((glyph, index) => group(28 + index * 92, 24 + index * 35, 1,
-  rect(0, 0, 119, 136, index % 2 ? secondary : paper) + group(28, 42, 1.05, glyph))).join("");
+  rect(0, 0, 119, 136, index % 2 ? secondary : paper, navy, 9) +
+  path("M15 17h22", teal) + group(22, 37, 1.1, glyph) +
+  path("M15 114h54", line))).join("");
 const vessel = path("M35 20h112m-101 0v147q0 16 16 16h58q16 0 16-16V20") +
   path("M48 108h86v58q0 14-14 14H62q-14 0-14-14Z", "none", secondary) +
-  lines(6, (i) => path(`M111 ${45 + i * 21}h${i % 2 ? 11 : 21}`)) + path("M49 108h84", brass);
-const grid = rect(24, 26, 310, 184, paper) + rect(25, 27, 308, 37, secondary, "none") +
-  rect(150, 102, 85, 37, secondary, "none") +
-  lines(4, (i) => path(`M24 ${64 + i * 37}h310`, line)) + path("M150 27v182m85-182v182", line) +
-  arrow(285, 121, 134, brass);
-const recon = group(68, 15, 1, vessel) + arrow(232, 106, 76, brass) +
-  rect(330, 61, 95, 101, paper) + path("M346 134h63", brass) + lines(4, (i) => path(`M386 ${79 + i * 18}h22`));
+  lines(6, (i) => path(`M111 ${45 + i * 21}h${i % 2 ? 11 : 21}`)) + path("M49 108h84", teal);
+const grid = rect(24, 26, 310, 184, paper, navy, 7) + rect(24, 26, 310, 38, navy, navy, 5) +
+  lines(3, (i) => circle(43 + i * 15, 45, 3, secondary, "none")) +
+  lines(4, (i) => path(`M24 ${64 + i * 37}h310`, line)) + path("M150 65v144m85-144v144", line) +
+  lines(4, (i) => path(`M43 ${83 + i * 37}h${[60, 83, 43, 72][i]}`, navy)) +
+  rect(150, 102, 85, 37, secondary, teal, 3) + stroke(arrow(193, 121, 218, teal), 5);
+const recon = group(68, 15, 1, vessel) + arrow(232, 106, 76, teal) +
+  rect(330, 61, 95, 101, paper) + path("M346 134h63", teal) + lines(4, (i) => path(`M386 ${79 + i * 18}h22`));
 const blend = rect(41, 25, 79, 58, secondary) + rect(41, 131, 79, 58, paper) +
-  path("M121 54h57l58 52h54m-169 54h57l58-54", brass) +
+  path("M121 54h57l58 52h54m-169 54h57l58-54", teal) +
   rect(290, 52, 133, 110, paper) + path("M311 130h90M313 110h55M313 90h32", navy);
 const screen = rect(54, 27, 376, 160, paper) + rect(169, 28, 144, 158, secondary, "none") +
   path("M75 145h330M85 45v112", muted) +
   path("M90 131c55 0 64-83 119-83s64 83 121 83", navy) +
-  path("M148 131c57 0 67-68 126-68s68 68 125 68", brass);
-const pk = rect(33, 75, 93, 71, secondary) + circle(80, 111, 13, paper) + arrow(127, 111, 58, brass) +
+  path("M148 131c57 0 67-68 126-68s68 68 125 68", teal);
+const pk = rect(33, 75, 93, 71, secondary) + circle(80, 111, 13, paper) + arrow(127, 111, 58, teal) +
   path("M215 35v145h220", muted) + path("M223 51c38 78 99 111 190 117", navy);
 const methodsPlate = [recon, blend, screen, pk].map((diagram, index) => {
   const x = (index % 2) * 220;
@@ -74,8 +98,8 @@ const methodsAlt = "Four diagrams illustrate liquid measurement, combined inputs
 const erratum = rect(47, 20, 91, 108, paper) + path("M62 44h56m-56 19h45m-45 19h49m-49 19h37", line) +
   path("M127 61h20v25h-20m20-12h28", crimson) + circle(181, 74, 4, crimson, "none");
 const empty = rect(59, 23, 79, 101, paper) + lines(3, (i) => path(`M73 ${51 + i * 18}h50`, line));
-const icon = rect(0, 0, 32, 32, deep, "none", 6) +
-  `<path fill="${paper}" fill-rule="evenodd" d="M4 24 10 8h12a6 6 0 0 1 0 12h-3l1.5 4h-4.25l-1.5-4h-5L8.25 24ZM11.25 16h2l-1-2.75ZM16 12l1.5 4H22a2 2 0 0 0 0-4Z"/>`;
+const mark = await readFile(new URL("../public/favicon.svg", import.meta.url), "utf8");
+const icon = mark.slice(mark.indexOf(">") + 1, mark.indexOf("</svg>")).replace("currentColor", paper);
 const marker = (color) => rect(25, 22, 200, 77, secondary, "none") + rect(41, 36, 168, 49, paper, color) +
   path("M59 49v23m-8-11h16m114-12v23m-8-11h16", color) + rect(90, 54, 70, 14, color, "none");
 
@@ -96,14 +120,16 @@ async function raster(name, markup, width, height, page, { alt = "", release = n
 }
 
 async function social(name, title, subtitle, body, page, release = null) {
-  const titleLines = title === "Evidence Tier Schema" ? ["Evidence Tier", "Schema"] : [title];
+  const titleLines = title === "Evidence Tier Schema" ? ["Evidence Tier", "Schema"] :
+    title === "Calculator methods" ? ["Calculator", "methods"] : [title];
   const artwork = titleLines.map((line, index) =>
-    text(69, 267 + index * 66, line, { size: 59, fill: deep, family: "serif" })).join("");
+    text(69, 264 + index * 74, line, { size: 61, fill: deep, family: "serif" })).join("");
   const markup = svg(1200, 630, rect(0, 0, 1200, 9, deep, "none") +
-    path("M70 518h1060", line) + text(72, 169, "AMERICAN PEPTIDE", { size: 31, fill: crimson }) +
+    path("M70 518h1060", line) + group(72, 70, 2, icon) +
+    text(158, 114, "AMERICAN PEPTIDE", { size: 27, fill: teal }) +
     artwork +
     text(72, titleLines.length === 2 ? 410 : 350, subtitle, { size: 33, fill: navy }) +
-    text(72, 566, "americanpeptide.org", { size: 27, fill: muted }) + group(650, 173, .98, body));
+    text(72, 566, "americanpeptide.org", { size: 27, fill: muted }) + group(690, 163, 1.04, body));
   await save(`${name}.svg`, markup, page, release, 1200, 630, `${title}. ${subtitle}.`);
   await raster(name, markup, 1200, 630, page, { release, alt: `${title}. ${subtitle}.`, formats: ["png"], densities: [1] });
 }
@@ -113,6 +139,7 @@ async function releaseAssets(version, token) {
   const pages = [`/changelog#evidence-tier-${version}`, `/standards/evidence-tier/${version}`];
   const motif = marker(color);
   const name = `release-${version}`;
+  await save(`${name}.svg`, adaptive(svg(250, 120, motif)), pages, version, 250, 120, "");
   await raster(name, svg(250, 120, motif), 250, 120, pages, { release: version });
   await social(`og-${name}`, "Evidence Tier Schema", `Release ${version}`, group(8, 28, 1.65, motif), pages, version);
   for (const entry of Object.values(files)) if (entry.release === version && entry.page === pages) entry.accent = token;
@@ -124,7 +151,9 @@ if (!release) {
     ["methods", "Calculator methods", methodsPlate, "/methods", null, methodsAlt],
     ["data", "Dataset exports", grid, "/data", "2026-11-18"],
   ]) {
-    await raster(`hero-${id}`, svg(1200, 630, group(205, 70, 1.85, body)), 1200, 630, page, { release: releaseVersion, alt });
+    const markup = svg(1200, 630, group(151, 36, 2.1, body), undefined, undefined, true);
+    await save(`hero-${id}.svg`, adaptive(markup), page, releaseVersion, 1200, 630, alt ?? "");
+    await raster(`hero-${id}`, markup, 1200, 630, page, { release: releaseVersion, alt });
     await social(`og-${id}`, title, "Public methods and standards", body, page, releaseVersion);
   }
   for (const [id, body, alt] of [
@@ -133,7 +162,10 @@ if (!release) {
     ["blend-screen", screen, "Two schematic profiles overlap a shaded screening window, illustrating a comparison of blend properties."],
     ["pharmacokinetics", pk, "A single compartment points to an unnumbered plot with a falling curve that flattens over time."],
   ]) {
-    await raster(`method-${id}`, svg(480, 220, body), 480, 220, ["/methods", `/methods/${id}`], { alt });
+    const pages = ["/methods", `/methods/${id}`];
+    const markup = svg(480, 220, body, undefined, undefined, true);
+    await save(`method-${id}.svg`, adaptive(markup), pages, null, 480, 220, alt);
+    await raster(`method-${id}`, markup, 480, 220, pages, { alt });
   }
 
   const flowAlt = "Four connected stages show the evidence pipeline in order: claim, source, tier, and citation.";
@@ -144,21 +176,23 @@ if (!release) {
       const y = vertical ? 16 + i * 142 : 34;
       if (vertical) return group(x, y, 1,
         rect(0, 0, 230, 112, secondary, navy, 5) + group(24, 28, 1, glyphs[i]) + text(105, 66, label, { size: 25 }) +
-        (i === 3 ? "" : path("M115 112v25m-7-8 7 8 7-8", brass)));
+        (i === 3 ? "" : path("M115 112v25m-7-8 7 8 7-8", teal)));
       return group(x, y, 1,
         rect(0, 0, 200, 141, secondary, navy, 5) + group(70, 16, 1, glyphs[i]) +
-        text(100, 110, label, { size: 24, align: "middle" }) + (i === 3 ? "" : arrow(204, 70, 28, brass)));
+        text(100, 110, label, { size: 24, align: "middle" }) + (i === 3 ? "" : arrow(204, 70, 28, teal)));
     }).join("");
     const markup = svg(width, height, nodes, "Evidence Tier Schema pipeline", flowAlt);
-    await save(`schema-flow${suffix}.svg`, markup, flowPage, "0.1.1", width, height, flowAlt);
+    await save(`schema-flow${suffix}.svg`, adaptive(markup), flowPage, "0.1.1", width, height, flowAlt);
     await raster(`schema-flow${suffix}`, markup, width, height, flowPage, { alt: flowAlt, release: "0.1.1", formats: ["png"], densities: [2] });
   }
+  await save("erratum-marker.svg", adaptive(svg(220, 148, erratum)), "/errata#e-001", "0.1.1", 220, 148, "");
   await raster("erratum-marker", svg(220, 148, erratum), 220, 148, "/errata#e-001", { release: "0.1.1" });
   await raster("empty-record", svg(200, 148, empty), 200, 148, "/standards/evidence-tier/validate");
-  for (const size of [16, 32, 180, 512]) {
+  for (const size of [16, 32, 180, 192, 512]) {
     await raster(`icon-${size}`, svg(size, size, group(0, 0, size / 32, icon), undefined, undefined, true),
       size, size, "*", { formats: ["png"], densities: [1] });
   }
+  await writeFile(new URL("../apple-touch-icon.png", output), await readFile(new URL("icon-180.png", output)));
   await social("og-site", "American Peptide", "Standards, methods and research data", tier, "*");
   for (const version of (await readFile(new URL("../lib/releases.ts", import.meta.url), "utf8")).matchAll(/version: "([0-9.]+)"/g)) {
     const previousAccent = previous.files[`release-${version[1]}.png`]?.accent;

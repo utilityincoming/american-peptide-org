@@ -21,7 +21,7 @@ function inline(text: string, keyPrefix: string): ReactNode[] {
       const m = token.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
       if (m) {
         const [, label, href] = m;
-        if (href.startsWith("/")) {
+        if (href.startsWith("/") && !href.endsWith(".json")) {
           nodes.push(
             <Link key={key} href={href}>
               {label}

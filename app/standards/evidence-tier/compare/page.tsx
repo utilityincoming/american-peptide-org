@@ -1,3 +1,4 @@
+import styles from "@/components/ResearchTools.module.css";
 import fs from "node:fs/promises";
 import SchemaDiff from "@/components/SchemaDiff";
 import { releases, releasePath } from "@/lib/releases";
@@ -8,7 +9,7 @@ export default async function ComparePage() {
   const schemas = Object.fromEntries(await Promise.all(releases.map(async ({ version }) => [
     version, JSON.parse(await fs.readFile(`public${releasePath(version)}/schema.json`, "utf8")),
   ])));
-  return <article>
+  return <article className={styles.tools}>
     <p className="kicker">Evidence Tier Schema</p>
     <h1 className="page-title">Compare releases</h1>
     <p className="lede">Compare published JSON Schema terms and follow changelog entries to the wording of record.</p>

@@ -1,5 +1,7 @@
 "use client";
 
+import { useState } from "react";
+import styles from "./ResearchTools.module.css";
 import { selectSchema, useSchemaSelection } from "./useSchemaSelection";
 import { citationReference, citationFile } from "@/lib/citation-links";
 import { releases, releasePath } from "@/lib/releases";
@@ -36,6 +38,7 @@ function terms(schema: Schema) {
 
 export default function SchemaDiff({ schemas }: { schemas: Record<string, Schema> }) {
   const { from: left, to: right } = useSchemaSelection();
+  const [changesOnly, setChangesOnly] = useState(false);
   const before = terms(schemas[left]);
   const after = terms(schemas[right]);
   const versions: string[] = releases.map(({ version }) => version);
@@ -48,36 +51,70 @@ export default function SchemaDiff({ schemas }: { schemas: Record<string, Schema
     Object.entries(release.terms).map(([name, note]) => [name, { ...note, release }] as const)));
   const names = [...new Set([...before.keys(), ...after.keys(), ...notes.keys()])].sort();
   const record = citationReference("/standards/evidence-tier/compare", { from: left, to: right })!;
+  const rows = names.map(name => {
+    const a = before.get(name);
+    const b = after.get(name);
+    const note = notes.get(name);
+    const sameJSON = JSON.stringify(a) === JSON.stringify(b);
+    const status = !a && b ? "Added" : a && !b ? "Removed" : note?.status === "deprecated" ? "Deprecated" :
+      note || !sameJSON ? "Changed" : "";
+    return { name, a, b, note, status, sameJSON };
+  });
+  const changed = rows.filter(row => row.status);
+  const visible = changesOnly ? changed : rows;
+
   return <>
-    <div className="tool-controls">
-      <label>Left release <select value={left} onChange={(event) => selectSchema({ from: event.target.value, to: right })}>
-        {versions.map((version) => <option key={version}>{version}</option>)}
-      </select></label>
-      <label>Right release <select value={right} onChange={(event) => selectSchema({ from: left, to: event.target.value })}>
-        {versions.map((version) => <option key={version}>{version}</option>)}
-      </select></label>
+    <div className={styles.comparison}>
+      <div className={styles.selectors}>
+        <label>Left release <select value={left} onChange={(event) => selectSchema({ from: event.target.value, to: right })}>
+          {versions.map((version) => <option key={version}>{version}</option>)}
+        </select></label>
+        <button className={styles.secondary} type="button" aria-label="Swap releases" title="Swap releases"
+          onClick={() => selectSchema({ from: right, to: left })}>
+          <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 7h17l-4-4m5 14H4l4 4" />
+          </svg>
+        </button>
+        <label>Right release <select value={right} onChange={(event) => selectSchema({ from: left, to: event.target.value })}>
+          {versions.map((version) => <option key={version}>{version}</option>)}
+        </select></label>
+      </div>
+      <div className={styles.segment} role="group" aria-label="Terms to display">
+        <button type="button" aria-pressed={!changesOnly} onClick={() => setChangesOnly(false)}>All terms ({rows.length})</button>
+        <button type="button" aria-pressed={changesOnly} onClick={() => setChangesOnly(true)}>Differences ({changed.length})</button>
+      </div>
     </div>
-    <p><a href={citationFile(record.key, "bib")} download>Cite this comparison (BibTeX)</a>{" · "}<a href={citationFile(record.key, "json")}>DataCite metadata</a></p>
-    <div className="table-scroll" tabIndex={0} role="region" aria-label="Schema release comparison"><table className="diff-table">
-      <thead><tr><th>Term</th><th><a href={releasePath(left)}>{left}</a></th><th><a href={releasePath(right)}>{right}</a></th></tr></thead>
-      <tbody>{names.map((name) => {
-        const a = before.get(name);
-        const b = after.get(name);
-        const note = notes.get(name);
-        const status = !a && b ? "Added" : a && !b ? "Removed" : note?.status === "deprecated" ? "Deprecated" :
-          note || JSON.stringify(a) !== JSON.stringify(b) ? "Changed" : "";
-        const id = `term-${encodeURIComponent(name)}`;
-        return <tr key={name} id={id} data-status={status}>
-          <th scope="row"><a href={`#${id}`}><code>{name}</code></a>{status && <span className="term-status">{status}</span>}
-            {note && <small><a href={`${releasePath(note.release.version)}#${note.anchor}`}>Spec</a>{" · "}
-              <a href={`/changelog#${note.release.notes}`}>Log</a>
-              {note.erratum && <>{" · "}<a href={`/errata#${note.erratum}`}>Erratum</a></>}
-            </small>}
-          </th>
-          <td>{a ? <pre>{JSON.stringify(a, null, 2)}</pre> : "—"}</td>
-          <td>{b ? <pre>{JSON.stringify(b, null, 2)}</pre> : "—"}</td>
-        </tr>;
-      })}</tbody>
-    </table></div>
+    <div className={styles.links}>
+      <a href={citationFile(record.key, "bib")} download>Cite this comparison (BibTeX)</a>
+      <a href={citationFile(record.key, "json")}>DataCite metadata</a>
+    </div>
+    <div role="status">{!visible.length && <p className={styles.empty}>No differences between these releases.</p>}</div>
+    <div className={`table-scroll ${styles.diff}`} hidden={!visible.length} tabIndex={0} role="region" aria-label="Schema release comparison">
+      <table className="diff-table" role="table">
+        <thead role="rowgroup">
+          <tr role="row">
+            <th role="columnheader" scope="col">Term</th>
+            <th role="columnheader" scope="col"><a href={releasePath(left)}>{left}</a></th>
+            <th role="columnheader" scope="col"><a href={releasePath(right)}>{right}</a></th>
+          </tr>
+        </thead>
+        <tbody role="rowgroup">{visible.map(({ name, a, b, note, status, sameJSON }) => {
+          const id = `term-${encodeURIComponent(name)}`;
+          return <tr role="row" key={name} id={id} data-status={status}>
+            <th role="rowheader" scope="row">
+              <a href={`#${id}`}><code>{name}</code></a>
+              {status && <span className="term-status">{status}</span>}
+              {note && sameJSON && <small>Same JSON. See the release log.</small>}
+              {note && <small><a href={`${releasePath(note.release.version)}#${note.anchor}`}>Spec</a>{" · "}
+                <a href={`/changelog#${note.release.notes}`}>Log</a>
+                {note.erratum && <>{" · "}<a href={`/errata#${note.erratum}`}>Erratum</a></>}
+              </small>}
+            </th>
+            <td role="cell"><span aria-hidden="true">{left}</span>{a ? <pre>{JSON.stringify(a, null, 2)}</pre> : "—"}</td>
+            <td role="cell"><span aria-hidden="true">{right}</span>{b ? <pre>{JSON.stringify(b, null, 2)}</pre> : "—"}</td>
+          </tr>;
+        })}</tbody>
+      </table>
+    </div>
   </>;
 }

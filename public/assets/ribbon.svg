@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 600 450" color="#087674">
+  <style>
+    @media(prefers-color-scheme:dark){svg{color:#73dfcf}.deep{stop-color:#72a1cf}}
+  </style>
+  <defs>
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M30 0H0V30" fill="none" stroke="currentColor" stroke-opacity=".21"/>
+      <circle r="2" fill="currentColor" opacity=".45"/>
+    </pattern>
+    <radialGradient id="fade"><stop offset=".43" stop-color="white"/><stop offset="1"/></radialGradient>
+    <mask id="edge"><ellipse cx="300" cy="225" rx="300" ry="225" fill="url(#fade)"/></mask>
+    <linearGradient id="strand" x2="1" y2=".2">
+      <stop class="deep" stop-color="#102e51"/>
+      <stop offset=".48" stop-color="currentColor"/>
+      <stop offset="1" stop-color="#42c5b5"/>
+    </linearGradient>
+    <linearGradient id="turn" x2="0" y2="1">
+      <stop stop-color="#42c5b5"/>
+      <stop offset=".48" stop-color="currentColor"/>
+      <stop offset="1" class="deep" stop-color="#102e51"/>
+    </linearGradient>
+    <path id="front" d="M0 88C68 88 152-88 220-88"/>
+    <path id="back" d="M220-88C152-88 82 88 150 88"/>
+    <g id="pair">
+      <use xlink:href="#front" stroke="url(#strand)"/>
+      <use xlink:href="#back" stroke="url(#turn)"/>
+    </g>
+    <g id="band">
+      <use xlink:href="#pair"/>
+      <use xlink:href="#pair" x="3"/>
+      <use xlink:href="#pair" x="6"/>
+      <use xlink:href="#pair" x="9"/>
+      <use xlink:href="#pair" x="12"/>
+    </g>
+    <g id="loop">
+      <use xlink:href="#band"/>
+      <use xlink:href="#band" x="15"/>
+      <use xlink:href="#band" x="30"/>
+      <use xlink:href="#band" x="45"/>
+    </g>
+    <g id="node" fill="currentColor">
+      <circle r="5"/><circle r="10" fill="none" stroke="currentColor" opacity=".55"/>
+    </g>
+    <path id="cross" d="M-6 0H6M0-6V6" stroke="currentColor" stroke-width="1.5"/>
+  </defs>
+  <path fill="url(#grid)" mask="url(#edge)" d="M0 0h600v450H0z"/>
+  <g fill="none" stroke="currentColor" opacity=".45">
+    <circle cx="300" cy="225" r="183" stroke-dasharray="2 5"/>
+    <path d="M40 245 90 164 165 164 210 87 300 87M325 355 393 355 437 279 526 279 566 210"/>
+    <path stroke-dasharray="4 5" d="M30 355H560M30 87H560M90 42V408M526 42V408"/>
+  </g>
+  <use xlink:href="#cross" x="90" y="87"/><use xlink:href="#cross" x="526" y="355"/>
+  <use xlink:href="#node" x="90" y="164"/><use xlink:href="#node" x="210" y="87"/>
+  <use xlink:href="#node" x="393" y="355"/><use xlink:href="#node" x="526" y="279"/>
+  <g fill="currentColor">
+    <circle cx="165" cy="164" r="4"/><circle cx="437" cy="279" r="4"/>
+    <circle cx="40" cy="245" r="3"/><circle cx="566" cy="210" r="3"/>
+  </g>
+  <g transform="translate(300 225) rotate(-22) translate(-285 0)" fill="none" stroke-width="1.8" stroke-linecap="round">
+    <use xlink:href="#loop"/>
+    <use xlink:href="#loop" x="150"/>
+    <use xlink:href="#loop" x="300"/>
+  </g>
+</svg>

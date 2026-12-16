@@ -1,15 +1,18 @@
 {
   "license": "https://creativecommons.org/licenses/by/4.0/",
-  "sourceRevision": "archival-plates-v1",
+  "sourceRevision": "publication-plates-v2",
   "palette": {
-    "paper": "#f4efe4",
-    "ink": "#1a2744",
-    "muted": "#5a6270",
-    "line": "#d4cbb8",
-    "navy": "#1b3a5f",
+    "paper": "#f6f9fa",
+    "paper-2": "#d4f0ee",
+    "ink": "#122941",
+    "muted": "#43586b",
+    "line": "#a6beca",
+    "navy": "#154872",
     "navy-deep": "#101e36",
     "crimson": "#8e2f34",
-    "brass": "#8a6840"
+    "brass": "#8a6840",
+    "teal": "#066e6b",
+    "teal-deep": "#084b54"
   },
   "files": {
     "empty-record.png": {
@@ -20,7 +23,7 @@
       "alt": "",
       "source": "scripts/generate-assets.mjs",
       "brief": "assets/STYLE.md#artwork-brief",
-      "sourceRevision": "archival-plates-v1",
+      "sourceRevision": "publication-plates-v2",
       "license": "https://creativecommons.org/licenses/by/4.0/"
     },
     "empty-record.webp": {
@@ -31,7 +34,7 @@
       "alt": "",
       "source": "scripts/generate-assets.mjs",
       "brief": "assets/STYLE.md#artwork-brief",
-      "sourceRevision": "archival-plates-v1",
+      "sourceRevision": "publication-plates-v2",
       "license": "https://creativecommons.org/licenses/by/4.0/"
     },
     "empty-record@2x.png": {
@@ -42,7 +45,7 @@
       "alt": "",
       "source": "scripts/generate-assets.mjs",
       "brief": "assets/STYLE.md#artwork-brief",
-      "sourceRevision": "archival-plates-v1",
+      "sourceRevision": "publication-plates-v2",
       "license": "https://creativecommons.org/licenses/by/4.0/"
     },
     "empty-record@2x.webp": {
@@ -53,7 +56,7 @@
       "alt": "",
       "source": "scripts/generate-assets.mjs",
       "brief": "assets/STYLE.md#artwork-brief",
-      "sourceRevision": "archival-plates-v1",
+      "sourceRevision": "publication-plates-v2",
       "license": "https://creativecommons.org/licenses/by/4.0/"
     },
     "erratum-marker.png": {
@@ -64,7 +67,18 @@
       "alt": "",
       "source": "scripts/generate-assets.mjs",
       "brief": "assets/STYLE.md#artwork-brief",
-      "sourceRevision": "archival-plates-v1",
+      "sourceRevision": "publication-plates-v2",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "erratum-marker.svg": {
+      "page": "/errata#e-001",
+      "release": "0.1.1",
+      "width": 220,
+      "height": 148,
+      "alt": "",
+      "source": "scripts/generate-assets.mjs",
+      "brief": "assets/STYLE.md#artwork-brief",
+      "sourceRevision": "publication-plates-v2",
       "license": "https://creativecommons.org/licenses/by/4.0/"
     },
     "erratum-marker.webp": {
@@ -75,7 +89,7 @@
       "alt": "",
       "source": "scripts/generate-assets.mjs",
       "brief": "assets/STYLE.md#artwork-brief",
-      "sourceRevision": "archival-plates-v1",
+      "sourceRevision": "publication-plates-v2",
       "license": "https://creativecommons.org/licenses/by/4.0/"
     },
     "erratum-marker@2x.png": {
@@ -86,7 +100,7 @@
       "alt": "",
       "source": "scripts/generate-assets.mjs",
       "brief": "assets/STYLE.md#artwork-brief",
-      "sourceRevision": "archival-plates-v1",
+      "sourceRevision": "publication-plates-v2",
       "license": "https://creativecommons.org/licenses/by/4.0/"
     },
     "erratum-marker@2x.webp": {
@@ -97,7 +111,7 @@
       "alt": "",
       "source": "scripts/generate-assets.mjs",
       "brief": "assets/STYLE.md#artwork-brief",
-      "sourceRevision": "archival-plates-v1",
+      "sourceRevision": "publication-plates-v2",
       "license": "https://creativecommons.org/licenses/by/4.0/"
     },
     "hero-data.png": {
@@ -108,7 +122,18 @@
       "alt": "",
       "source": "scripts/generate-assets.mjs",
       "brief": "assets/STYLE.md#artwork-brief",
-      "sourceRevision": "archival-plates-v1",
+      "sourceRevision": "publication-plates-v2",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "hero-data.svg": {
+      "page": "/data",
+      "release": "2026-11-18",
+      "width": 1200,
+      "height": 630,
+      "alt": "",
+      "source": "scripts/generate-assets.mjs",
+      "brief": "assets/STYLE.md#artwork-brief",
+      "sourceRevision": "publication-plates-v2",
       "license": "https://creativecommons.org/licenses/by/4.0/"
     },
     "hero-data.webp": {
@@ -119,7 +144,7 @@
       "alt": "",
       "source": "scripts/generate-assets.mjs",
       "brief": "assets/STYLE.md#artwork-brief",
-      "sourceRevision": "archival-plates-v1",
+      "sourceRevision": "publication-plates-v2",
       "license": "https://creativecommons.org/licenses/by/4.0/"
     },
     "hero-data@2x.png": {
@@ -130,7 +155,7 @@
       "alt": "",
       "source": "scripts/generate-assets.mjs",
       "brief": "assets/STYLE.md#artwork-brief",
-      "sourceRevision": "archival-plates-v1",
+      "sourceRevision": "publication-plates-v2",
       "license": "https://creativecommons.org/licenses/by/4.0/"
     },
     "hero-data@2x.webp": {
@@ -141,7 +166,7 @@
       "alt": "",
       "source": "scripts/generate-assets.mjs",
       "brief": "assets/STYLE.md#artwork-brief",
-      "sourceRevision": "archival-plates-v1",
+      "sourceRevision": "publication-plates-v2",
       "license": "https://creativecommons.org/licenses/by/4.0/"
     },
     "hero-evidence.png": {
@@ -152,7 +177,18 @@
       "alt": "",
       "source": "scripts/generate-assets.mjs",
       "brief": "assets/STYLE.md#artwork-brief",
-      "sourceRevision": "archival-plates-v1",
+      "sourceRevision": "publication-plates-v2",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "hero-evidence.svg": {
+      "page": "/standards/evidence-tier",
+      "release": "0.1.1",
+      "width": 1200,
+      "height": 630,
+      "alt": "",
+      "source": "scripts/generate-assets.mjs",
+      "brief": "assets/STYLE.md#artwork-brief",
+      "sourceRevision": "publication-plates-v2",
       "license": "https://creativecommons.org/licenses/by/4.0/"
     },
     "hero-evidence.webp": {
@@ -163,7 +199,7 @@
       "alt": "",
       "source": "scripts/generate-assets.mjs",
       "brief": "assets/STYLE.md#artwork-brief",
-      "sourceRevision": "archival-plates-v1",
+      "sourceRevision": "publication-plates-v2",
       "license": "https://creativecommons.org/licenses/by/4.0/"
     },
     "hero-evidence@2x.png": {
@@ -174,7 +210,7 @@
       "alt": "",
       "source": "scripts/generate-assets.mjs",
       "brief": "assets/STYLE.md#artwork-brief",
-      "sourceRevision": "archival-plates-v1",
+      "sourceRevision": "publication-plates-v2",
       "license": "https://creativecommons.org/licenses/by/4.0/"
     },
     "hero-evidence@2x.webp": {
@@ -185,7 +221,7 @@
       "alt": "",
       "source": "scripts/generate-assets.mjs",
       "brief": "assets/STYLE.md#artwork-brief",
-      "sourceRevision": "archival-plates-v1",
+      "sourceRevision": "publication-plates-v2",
       "license": "https://creativecommons.org/licenses/by/4.0/"
     },
     "hero-methods.png": {
@@ -196,7 +232,18 @@
       "alt": "Four diagrams illustrate liquid measurement, combined inputs, a screening window, and a decay curve.",
       "source": "scripts/generate-assets.mjs",
       "brief": "assets/STYLE.md#artwork-brief",
-      "sourceRevision": "archival-plates-v1",
+      "sourceRevision": "publication-plates-v2",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "hero-methods.svg": {
+      "page": "/methods",
+      "release": null,
+      "width": 1200,
+      "height": 630,
+      "alt": "Four diagrams illustrate liquid measurement, combined inputs, a screening window, and a decay curve.",
+      "source": "scripts/generate-assets.mjs",
+      "brief": "assets/STYLE.md#artwork-brief",
+      "sourceRevision": "publication-plates-v2",
       "license": "https://creativecommons.org/licenses/by/4.0/"
     },
     "hero-methods.webp": {
@@ -207,7 +254,7 @@
       "alt": "Four diagrams illustrate liquid measurement, combined inputs, a screening window, and a decay curve.",
       "source": "scripts/generate-assets.mjs",
       "brief": "assets/STYLE.md#artwork-brief",
-      "sourceRevision": "archival-plates-v1",
+      "sourceRevision": "publication-plates-v2",
       "license": "https://creativecommons.org/licenses/by/4.0/"
     },
     "hero-methods@2x.png": {
@@ -218,7 +265,7 @@
       "alt": "Four diagrams illustrate liquid measurement, combined inputs, a screening window, and a decay curve.",
       "source": "scripts/generate-assets.mjs",
       "brief": "assets/STYLE.md#artwork-brief",
-      "sourceRevision": "archival-plates-v1",
+      "sourceRevision": "publication-plates-v2",
       "license": "https://creativecommons.org/licenses/by/4.0/"
     },
     "hero-methods@2x.webp": {
@@ -229,7 +276,7 @@
       "alt": "Four diagrams illustrate liquid measurement, combined inputs, a screening window, and a decay curve.",
       "source": "scripts/generate-assets.mjs",
       "brief": "assets/STYLE.md#artwork-brief",
-      "sourceRevision": "archival-plates-v1",
+      "sourceRevision": "publication-plates-v2",
       "license": "https://creativecommons.org/licenses/by/4.0/"
     },
     "icon-16.png": {
@@ -240,7 +287,7 @@
       "alt": "",
       "source": "scripts/generate-assets.mjs",
       "brief": "assets/STYLE.md#artwork-brief",
-      "sourceRevision": "archival-plates-v1",
+      "sourceRevision": "publication-plates-v2",
       "license": "https://creativecommons.org/licenses/by/4.0/"
     },
     "icon-180.png": {
@@ -251,7 +298,18 @@
       "alt": "",
       "source": "scripts/generate-assets.mjs",
       "brief": "assets/STYLE.md#artwork-brief",
-      "sourceRevision": "archival-plates-v1",
+      "sourceRevision": "publication-plates-v2",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "icon-192.png": {
+      "page": "*",
+      "release": null,
+      "width": 192,
+      "height": 192,
+      "alt": "",
+      "source": "scripts/generate-assets.mjs",
+      "brief": "assets/STYLE.md#artwork-brief",
+      "sourceRevision": "publication-plates-v2",
       "license": "https://creativecommons.org/licenses/by/4.0/"
     },
     "icon-32.png": {
@@ -262,7 +320,7 @@
       "alt": "",
       "source": "scripts/generate-assets.mjs",
       "brief": "assets/STYLE.md#artwork-brief",
-      "sourceRevision": "archival-plates-v1",
+      "sourceRevision": "publication-plates-v2",
       "license": "https://creativecommons.org/licenses/by/4.0/"
     },
     "icon-512.png": {
@@ -273,7 +331,7 @@
       "alt": "",
       "source": "scripts/generate-assets.mjs",
       "brief": "assets/STYLE.md#artwork-brief",
-      "sourceRevision": "archival-plates-v1",
+      "sourceRevision": "publication-plates-v2",
       "license": "https://creativecommons.org/licenses/by/4.0/"
     },
     "method-blend-screen.png": {
@@ -287,7 +345,21 @@
       "alt": "Two schematic profiles overlap a shaded screening window, illustrating a comparison of blend properties.",
       "source": "scripts/generate-assets.mjs",
       "brief": "assets/STYLE.md#artwork-brief",
-      "sourceRevision": "archival-plates-v1",
+      "sourceRevision": "publication-plates-v2",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "method-blend-screen.svg": {
+      "page": [
+        "/methods",
+        "/methods/blend-screen"
+      ],
+      "release": null,
+      "width": 480,
+      "height": 220,
+      "alt": "Two schematic profiles overlap a shaded screening window, illustrating a comparison of blend properties.",
+      "source": "scripts/generate-assets.mjs",
+      "brief": "assets/STYLE.md#artwork-brief",
+      "sourceRevision": "publication-plates-v2",
       "license": "https://creativecommons.org/licenses/by/4.0/"
     },
     "method-blend-screen.webp": {
@@ -301,7 +373,7 @@
       "alt": "Two schematic profiles overlap a shaded screening window, illustrating a comparison of blend properties.",
       "source": "scripts/generate-assets.mjs",
       "brief": "assets/STYLE.md#artwork-brief",
-      "sourceRevision": "archival-plates-v1",
+      "sourceRevision": "publication-plates-v2",
       "license": "https://creativecommons.org/licenses/by/4.0/"
     },
     "method-blend-screen@2x.png": {
@@ -315,7 +387,7 @@
       "alt": "Two schematic profiles overlap a shaded screening window, illustrating a comparison of blend properties.",
       "source": "scripts/generate-assets.mjs",
       "brief": "assets/STYLE.md#artwork-brief",
-      "sourceRevision": "archival-plates-v1",
+      "sourceRevision": "publication-plates-v2",
       "license": "https://creativecommons.org/licenses/by/4.0/"
     },
     "method-blend-screen@2x.webp": {
@@ -329,7 +401,7 @@
       "alt": "Two schematic profiles overlap a shaded screening window, illustrating a comparison of blend properties.",
       "source": "scripts/generate-assets.mjs",
       "brief": "assets/STYLE.md#artwork-brief",
-      "sourceRevision": "archival-plates-v1",
+      "sourceRevision": "publication-plates-v2",
       "license": "https://creativecommons.org/licenses/by/4.0/"
     },
     "method-blend.png": {
@@ -343,7 +415,21 @@
       "alt": "Two sample paths converge and feed a single graduated chamber, illustrating a shared draw.",
       "source": "scripts/generate-assets.mjs",
       "brief": "assets/STYLE.md#artwork-brief",
-      "sourceRevision": "archival-plates-v1",
+      "sourceRevision": "publication-plates-v2",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "method-blend.svg": {
+      "page": [
+        "/methods",
+        "/methods/blend"
+      ],
+      "release": null,
+      "width": 480,
+      "height": 220,
+      "alt": "Two sample paths converge and feed a single graduated chamber, illustrating a shared draw.",
+      "source": "scripts/generate-assets.mjs",
+      "brief": "assets/STYLE.md#artwork-brief",
+      "sourceRevision": "publication-plates-v2",
       "license": "https://creativecommons.org/licenses/by/4.0/"
     },
     "method-blend.webp": {
@@ -357,7 +443,7 @@
       "alt": "Two sample paths converge and feed a single graduated chamber, illustrating a shared draw.",
       "source": "scripts/generate-assets.mjs",
       "brief": "assets/STYLE.md#artwork-brief",
-      "sourceRevision": "archival-plates-v1",
+      "sourceRevision": "publication-plates-v2",
       "license": "https://creativecommons.org/licenses/by/4.0/"
     },
     "method-blend@2x.png": {
@@ -371,7 +457,7 @@
       "alt": "Two sample paths converge and feed a single graduated chamber, illustrating a shared draw.",
       "source": "scripts/generate-assets.mjs",
       "brief": "assets/STYLE.md#artwork-brief",
-      "sourceRevision": "archival-plates-v1",
+      "sourceRevision": "publication-plates-v2",
       "license": "https://creativecommons.org/licenses/by/4.0/"
     },
     "method-blend@2x.webp": {
@@ -385,7 +471,7 @@
       "alt": "Two sample paths converge and feed a single graduated chamber, illustrating a shared draw.",
       "source": "scripts/generate-assets.mjs",
       "brief": "assets/STYLE.md#artwork-brief",
-      "sourceRevision": "archival-plates-v1",
+      "sourceRevision": "publication-plates-v2",
       "license": "https://creativecommons.org/licenses/by/4.0/"
     },
     "method-pharmacokinetics.png": {
@@ -399,7 +485,21 @@
       "alt": "A single compartment points to an unnumbered plot with a falling curve that flattens over time.",
       "source": "scripts/generate-assets.mjs",
       "brief": "assets/STYLE.md#artwork-brief",
-      "sourceRevision": "archival-plates-v1",
+      "sourceRevision": "publication-plates-v2",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "method-pharmacokinetics.svg": {
+      "page": [
+        "/methods",
+        "/methods/pharmacokinetics"
+      ],
+      "release": null,
+      "width": 480,
+      "height": 220,
+      "alt": "A single compartment points to an unnumbered plot with a falling curve that flattens over time.",
+      "source": "scripts/generate-assets.mjs",
+      "brief": "assets/STYLE.md#artwork-brief",
+      "sourceRevision": "publication-plates-v2",
       "license": "https://creativecommons.org/licenses/by/4.0/"
     },
     "method-pharmacokinetics.webp": {
@@ -413,7 +513,7 @@
       "alt": "A single compartment points to an unnumbered plot with a falling curve that flattens over time.",
       "source": "scripts/generate-assets.mjs",
       "brief": "assets/STYLE.md#artwork-brief",
-      "sourceRevision": "archival-plates-v1",
+      "sourceRevision": "publication-plates-v2",
       "license": "https://creativecommons.org/licenses/by/4.0/"
     },
     "method-pharmacokinetics@2x.png": {
@@ -427,7 +527,7 @@
       "alt": "A single compartment points to an unnumbered plot with a falling curve that flattens over time.",
       "source": "scripts/generate-assets.mjs",
       "brief": "assets/STYLE.md#artwork-brief",
-      "sourceRevision": "archival-plates-v1",
+      "sourceRevision": "publication-plates-v2",
       "license": "https://creativecommons.org/licenses/by/4.0/"
     },
     "method-pharmacokinetics@2x.webp": {
@@ -441,7 +541,7 @@
       "alt": "A single compartment points to an unnumbered plot with a falling curve that flattens over time.",
       "source": "scripts/generate-assets.mjs",
       "brief": "assets/STYLE.md#artwork-brief",
-      "sourceRevision": "archival-plates-v1",
+      "sourceRevision": "publication-plates-v2",
       "license": "https://creativecommons.org/licenses/by/4.0/"
     },
     "method-reconstitution.png": {
@@ -455,7 +555,21 @@
       "alt": "A graduated vessel connects to a separate measurement chamber, illustrating concentration and volume.",
       "source": "scripts/generate-assets.mjs",
       "brief": "assets/STYLE.md#artwork-brief",
-      "sourceRevision": "archival-plates-v1",
+      "sourceRevision": "publication-plates-v2",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "method-reconstitution.svg": {
+      "page": [
+        "/methods",
+        "/methods/reconstitution"
+      ],
+      "release": null,
+      "width": 480,
+      "height": 220,
+      "alt": "A graduated vessel connects to a separate measurement chamber, illustrating concentration and volume.",
+      "source": "scripts/generate-assets.mjs",
+      "brief": "assets/STYLE.md#artwork-brief",
+      "sourceRevision": "publication-plates-v2",
       "license": "https://creativecommons.org/licenses/by/4.0/"
     },
     "method-reconstitution.webp": {
@@ -469,7 +583,7 @@
       "alt": "A graduated vessel connects to a separate measurement chamber, illustrating concentration and volume.",
       "source": "scripts/generate-assets.mjs",
       "brief": "assets/STYLE.md#artwork-brief",
-      "sourceRevision": "archival-plates-v1",
+      "sourceRevision": "publication-plates-v2",
       "license": "https://creativecommons.org/licenses/by/4.0/"
     },
     "method-reconstitution@2x.png": {
@@ -483,7 +597,7 @@
       "alt": "A graduated vessel connects to a separate measurement chamber, illustrating concentration and volume.",
       "source": "scripts/generate-assets.mjs",
       "brief": "assets/STYLE.md#artwork-brief",
-      "sourceRevision": "archival-plates-v1",
+      "sourceRevision": "publication-plates-v2",
       "license": "https://creativecommons.org/licenses/by/4.0/"
     },
     "method-reconstitution@2x.webp": {
@@ -497,7 +611,7 @@
       "alt": "A graduated vessel connects to a separate measurement chamber, illustrating concentration and volume.",
       "source": "scripts/generate-assets.mjs",
       "brief": "assets/STYLE.md#artwork-brief",
-      "sourceRevision": "archival-plates-v1",
+      "sourceRevision": "publication-plates-v2",
       "license": "https://creativecommons.org/licenses/by/4.0/"
     },
     "og-data.png": {
@@ -508,7 +622,7 @@
       "alt": "Dataset exports. Public methods and standards.",
       "source": "scripts/generate-assets.mjs",
       "brief": "assets/STYLE.md#artwork-brief",
-      "sourceRevision": "archival-plates-v1",
+      "sourceRevision": "publication-plates-v2",
       "license": "https://creativecommons.org/licenses/by/4.0/"
     },
     "og-data.svg": {
@@ -519,7 +633,7 @@
       "alt": "Dataset exports. Public methods and standards.",
       "source": "scripts/generate-assets.mjs",
       "brief": "assets/STYLE.md#artwork-brief",
-      "sourceRevision": "archival-plates-v1",
+      "sourceRevision": "publication-plates-v2",
       "license": "https://creativecommons.org/licenses/by/4.0/"
     },
     "og-evidence.png": {
@@ -530,7 +644,7 @@
       "alt": "Evidence Tier Schema. Public methods and standards.",
       "source": "scripts/generate-assets.mjs",
       "brief": "assets/STYLE.md#artwork-brief",
-      "sourceRevision": "archival-plates-v1",
+      "sourceRevision": "publication-plates-v2",
       "license": "https://creativecommons.org/licenses/by/4.0/"
     },
     "og-evidence.svg": {
@@ -541,7 +655,7 @@
       "alt": "Evidence Tier Schema. Public methods and standards.",
       "source": "scripts/generate-assets.mjs",
       "brief": "assets/STYLE.md#artwork-brief",
-      "sourceRevision": "archival-plates-v1",
+      "sourceRevision": "publication-plates-v2",
       "license": "https://creativecommons.org/licenses/by/4.0/"
     },
     "og-methods.png": {
@@ -552,7 +666,7 @@
       "alt": "Calculator methods. Public methods and standards.",
       "source": "scripts/generate-assets.mjs",
       "brief": "assets/STYLE.md#artwork-brief",
-      "sourceRevision": "archival-plates-v1",
+      "sourceRevision": "publication-plates-v2",
       "license": "https://creativecommons.org/licenses/by/4.0/"
     },
     "og-methods.svg": {
@@ -563,7 +677,7 @@
       "alt": "Calculator methods. Public methods and standards.",
       "source": "scripts/generate-assets.mjs",
       "brief": "assets/STYLE.md#artwork-brief",
-      "sourceRevision": "archival-plates-v1",
+      "sourceRevision": "publication-plates-v2",
       "license": "https://creativecommons.org/licenses/by/4.0/"
     },
     "og-release-0.1.0.png": {
@@ -577,7 +691,7 @@
       "alt": "Evidence Tier Schema. Release 0.1.0.",
       "source": "scripts/generate-assets.mjs",
       "brief": "assets/STYLE.md#artwork-brief",
-      "sourceRevision": "archival-plates-v1",
+      "sourceRevision": "publication-plates-v2",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "accent": "muted"
     },
@@ -592,7 +706,7 @@
       "alt": "Evidence Tier Schema. Release 0.1.0.",
       "source": "scripts/generate-assets.mjs",
       "brief": "assets/STYLE.md#artwork-brief",
-      "sourceRevision": "archival-plates-v1",
+      "sourceRevision": "publication-plates-v2",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "accent": "muted"
     },
@@ -607,7 +721,7 @@
       "alt": "Evidence Tier Schema. Release 0.1.1.",
       "source": "scripts/generate-assets.mjs",
       "brief": "assets/STYLE.md#artwork-brief",
-      "sourceRevision": "archival-plates-v1",
+      "sourceRevision": "publication-plates-v2",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "accent": "navy"
     },
@@ -622,7 +736,7 @@
       "alt": "Evidence Tier Schema. Release 0.1.1.",
       "source": "scripts/generate-assets.mjs",
       "brief": "assets/STYLE.md#artwork-brief",
-      "sourceRevision": "archival-plates-v1",
+      "sourceRevision": "publication-plates-v2",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "accent": "navy"
     },
@@ -634,7 +748,7 @@
       "alt": "American Peptide. Standards, methods and research data.",
       "source": "scripts/generate-assets.mjs",
       "brief": "assets/STYLE.md#artwork-brief",
-      "sourceRevision": "archival-plates-v1",
+      "sourceRevision": "publication-plates-v2",
       "license": "https://creativecommons.org/licenses/by/4.0/"
     },
     "og-site.svg": {
@@ -645,7 +759,7 @@
       "alt": "American Peptide. Standards, methods and research data.",
       "source": "scripts/generate-assets.mjs",
       "brief": "assets/STYLE.md#artwork-brief",
-      "sourceRevision": "archival-plates-v1",
+      "sourceRevision": "publication-plates-v2",
       "license": "https://creativecommons.org/licenses/by/4.0/"
     },
     "release-0.1.0.png": {
@@ -659,7 +773,22 @@
       "alt": "",
       "source": "scripts/generate-assets.mjs",
       "brief": "assets/STYLE.md#artwork-brief",
-      "sourceRevision": "archival-plates-v1",
+      "sourceRevision": "publication-plates-v2",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "accent": "muted"
+    },
+    "release-0.1.0.svg": {
+      "page": [
+        "/changelog#evidence-tier-0.1.0",
+        "/standards/evidence-tier/0.1.0"
+      ],
+      "release": "0.1.0",
+      "width": 250,
+      "height": 120,
+      "alt": "",
+      "source": "scripts/generate-assets.mjs",
+      "brief": "assets/STYLE.md#artwork-brief",
+      "sourceRevision": "publication-plates-v2",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "accent": "muted"
     },
@@ -674,7 +803,7 @@
       "alt": "",
       "source": "scripts/generate-assets.mjs",
       "brief": "assets/STYLE.md#artwork-brief",
-      "sourceRevision": "archival-plates-v1",
+      "sourceRevision": "publication-plates-v2",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "accent": "muted"
     },
@@ -689,7 +818,7 @@
       "alt": "",
       "source": "scripts/generate-assets.mjs",
       "brief": "assets/STYLE.md#artwork-brief",
-      "sourceRevision": "archival-plates-v1",
+      "sourceRevision": "publication-plates-v2",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "accent": "muted"
     },
@@ -704,7 +833,7 @@
       "alt": "",
       "source": "scripts/generate-assets.mjs",
       "brief": "assets/STYLE.md#artwork-brief",
-      "sourceRevision": "archival-plates-v1",
+      "sourceRevision": "publication-plates-v2",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "accent": "muted"
     },
@@ -719,7 +848,22 @@
       "alt": "",
       "source": "scripts/generate-assets.mjs",
       "brief": "assets/STYLE.md#artwork-brief",
-      "sourceRevision": "archival-plates-v1",
+      "sourceRevision": "publication-plates-v2",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "accent": "navy"
+    },
+    "release-0.1.1.svg": {
+      "page": [
+        "/changelog#evidence-tier-0.1.1",
+        "/standards/evidence-tier/0.1.1"
+      ],
+      "release": "0.1.1",
+      "width": 250,
+      "height": 120,
+      "alt": "",
+      "source": "scripts/generate-assets.mjs",
+      "brief": "assets/STYLE.md#artwork-brief",
+      "sourceRevision": "publication-plates-v2",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "accent": "navy"
     },
@@ -734,7 +878,7 @@
       "alt": "",
       "source": "scripts/generate-assets.mjs",
       "brief": "assets/STYLE.md#artwork-brief",
-      "sourceRevision": "archival-plates-v1",
+      "sourceRevision": "publication-plates-v2",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "accent": "navy"
     },
@@ -749,7 +893,7 @@
       "alt": "",
       "source": "scripts/generate-assets.mjs",
       "brief": "assets/STYLE.md#artwork-brief",
-      "sourceRevision": "archival-plates-v1",
+      "sourceRevision": "publication-plates-v2",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "accent": "navy"
     },
@@ -764,7 +908,7 @@
       "alt": "",
       "source": "scripts/generate-assets.mjs",
       "brief": "assets/STYLE.md#artwork-brief",
-      "sourceRevision": "archival-plates-v1",
+      "sourceRevision": "publication-plates-v2",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "accent": "navy"
     },
@@ -776,7 +920,7 @@
       "alt": "Four connected stages show the evidence pipeline in order: claim, source, tier, and citation.",
       "source": "scripts/generate-assets.mjs",
       "brief": "assets/STYLE.md#artwork-brief",
-      "sourceRevision": "archival-plates-v1",
+      "sourceRevision": "publication-plates-v2",
       "license": "https://creativecommons.org/licenses/by/4.0/"
     },
     "schema-flow-stacked@2x.png": {
@@ -787,7 +931,7 @@
       "alt": "Four connected stages show the evidence pipeline in order: claim, source, tier, and citation.",
       "source": "scripts/generate-assets.mjs",
       "brief": "assets/STYLE.md#artwork-brief",
-      "sourceRevision": "archival-plates-v1",
+      "sourceRevision": "publication-plates-v2",
       "license": "https://creativecommons.org/licenses/by/4.0/"
     },
     "schema-flow.svg": {
@@ -798,7 +942,7 @@
       "alt": "Four connected stages show the evidence pipeline in order: claim, source, tier, and citation.",
       "source": "scripts/generate-assets.mjs",
       "brief": "assets/STYLE.md#artwork-brief",
-      "sourceRevision": "archival-plates-v1",
+      "sourceRevision": "publication-plates-v2",
       "license": "https://creativecommons.org/licenses/by/4.0/"
     },
     "schema-flow@2x.png": {
@@ -809,7 +953,7 @@
       "alt": "Four connected stages show the evidence pipeline in order: claim, source, tier, and citation.",
       "source": "scripts/generate-assets.mjs",
       "brief": "assets/STYLE.md#artwork-brief",
-      "sourceRevision": "archival-plates-v1",
+      "sourceRevision": "publication-plates-v2",
       "license": "https://creativecommons.org/licenses/by/4.0/"
     }
   }

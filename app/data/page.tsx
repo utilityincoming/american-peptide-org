@@ -7,7 +7,9 @@ import { SectionHero } from "@/components/AssetPicture";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { citation, citationFile } from "@/lib/citations";
-import { DATASET_SNAPSHOT } from "@/lib/releases";
+import { DatasetBrowser } from "@/components/DatasetBrowser";
+import browserStyles from "@/components/DatasetBrowser.module.css";
+import { DATASET_SNAPSHOT, datasetSnapshots } from "@/lib/releases";
 import { publisher, SITE, website } from "@/lib/site";
 import { readManifest } from "@/lib/datasets";
 
@@ -19,6 +21,10 @@ export const metadata: Metadata = {
 
 export default function DataPage() {
   const datasets = readManifest();
+  const files = [...datasetSnapshots].reverse().flatMap(({ date }) =>
+    readManifest(date).map(({ id, title, snapshot, rowCount, rowKey, files }) => ({
+      id, title, snapshot, rowCount, rowKey, ...files.json,
+    })));
   const formats: Record<string, string> = {
     json: "application/json",
     csv: "text/csv",
@@ -44,12 +50,56 @@ export default function DataPage() {
     })),
   };
 
-  return <article className="prose">
+  return <article className="library">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
-    <p className="kicker">Data · CC BY 4.0</p>
-    <h1>Dataset exports</h1>
+    <header className="library-intro">
+      <div>
+        <p className="kicker">Data · CC BY 4.0</p>
+        <h1 id="data-title" className="page-title">Dataset exports</h1>
+        <p className="lede">Attribute the American Peptide Project and link to the snapshot you used. PubChem and ClinicalTrials.gov remain the upstream records.</p>
+        <div className={`hero-links ${browserStyles.entry}`}>
+          <a href="#records">
+            <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M10 10v10" />
+            </svg>
+            Browse records
+          </a>
+          <a href="#downloads">Downloads <svg className="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 20h16" /></svg></a>
+        </div>
+      </div>
       <SectionHero name="data" />
-    <p>Attribute the American Peptide Project and link to the snapshot you used. PubChem and ClinicalTrials.gov remain the upstream records.</p>
+    </header>
+    <DatasetBrowser files={files} />
+    <div id="downloads" className="library-pair">
+      <section className={`${visualStyles.panel} table-scroll`} tabIndex={0} aria-label="Snapshot comparison">
+        <table className={visualStyles.snapshotTable}>
+          <caption>Compare dataset snapshots</caption>
+          <thead>
+            <tr><th scope="col">Dataset</th><th scope="col">Snapshot</th><th scope="col">Downloads</th></tr>
+          </thead>
+          <tbody>
+            {datasets.map(({ id, title, rowCount, snapshot, files }) => (
+              <tr key={id}>
+                <th scope="row"><a href={`#${id}`}>{title}</a><br />{rowCount} rows</th>
+                <td><time dateTime={snapshot}>{snapshot}</time></td>
+                <td>
+                  <ul className={visualStyles.formats}>
+                    {Object.entries(files).map(([format, file]) => (
+                      <li key={format}>
+                        <a href={file.url} download aria-label={`Download ${title} as ${format.toUpperCase()}`}>
+                          {format.toUpperCase()}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+      <PublicationDiagram name="dataset-architecture" />
+    </div>
     <ReleasePanel
       title="Cite and reuse this dataset snapshot"
       version={<>Snapshot <time dateTime={DATASET_SNAPSHOT}>{DATASET_SNAPSHOT}</time></>}
@@ -74,35 +124,7 @@ export default function DataPage() {
         })}
       </dl>
     </ReleasePanel>
-    <PublicationDiagram name="dataset-architecture" />
-    <section className={`${visualStyles.panel} table-scroll`} tabIndex={0} aria-label="Snapshot comparison">
-      <table className={visualStyles.snapshotTable}>
-        <caption>Compare dataset snapshots</caption>
-        <thead>
-          <tr><th scope="col">Dataset</th><th scope="col">Snapshot</th><th scope="col">Downloads</th></tr>
-        </thead>
-        <tbody>
-          {datasets.map(({ id, title, rowCount, snapshot, files }) => (
-            <tr key={id}>
-              <th scope="row"><a href={`#${id}`}>{title}</a><br />{rowCount} rows</th>
-              <td><time dateTime={snapshot}>{snapshot}</time></td>
-              <td>
-                <ul className={visualStyles.formats}>
-                  {Object.entries(files).map(([format, file]) => (
-                    <li key={format}>
-                      <a href={file.url} download aria-label={`Download ${title} as ${format.toUpperCase()}`}>
-                        {format.toUpperCase()}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </section>
-    {datasets.map((dataset) => <section key={dataset.id} id={dataset.id}>
+    {datasets.map((dataset) => <section key={dataset.id} id={dataset.id} className="dataset prose">
       <h2>{dataset.title}</h2>
       {dataset.id === "compounds" && <p><Link className="action" href={compoundHistoryPath}>Compound identity release history</Link></p>}
       <p>{dataset.rowCount} rows · Snapshot <time dateTime={dataset.snapshot}>{dataset.snapshot}</time> · <a href={dataset.license}>CC BY 4.0</a></p>

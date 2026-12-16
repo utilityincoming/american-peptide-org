@@ -1,6 +1,8 @@
 "use client";
 
 import { AssetPicture } from "./AssetPicture";
+import example from "@/public/standards/evidence-tier/0.1.1/examples/vendor-price.json";
+import styles from "./ResearchTools.module.css";
 
 import { useEffect, useRef, useState } from "react";
 import type { ErrorObject, ValidateFunction } from "ajv";
@@ -50,9 +52,11 @@ export default function SchemaValidator() {
   const [provenanceOnly, setProvenanceOnly] = useState(false);
   const [input, setInput] = useState("");
   const [message, setMessage] = useState("");
-  const [invalid, setInvalid] = useState(false);
+  const [result, setResult] = useState<"valid" | "invalid" | "error" | null>(null);
   const [errors, setErrors] = useState<ErrorObject[]>([]);
   const request = useRef(0);
+  const editor = useRef<HTMLTextAreaElement>(null);
+  const sample = JSON.stringify(provenanceOnly ? example.provenance : example, null, 2);
 
   // Changing the release, including via Back/Forward, invalidates pending
   // checks and earlier results without discarding the locally entered record.
@@ -60,7 +64,7 @@ export default function SchemaValidator() {
 
   function reset() {
     request.current++;
-    setInvalid(false);
+    setResult(null);
     setErrors([]);
     setMessage("");
   }
@@ -73,7 +77,10 @@ export default function SchemaValidator() {
       const content = await file.text();
       if (id === request.current) setInput(content);
     } catch {
-      if (id === request.current) setMessage("The selected file could not be read.");
+      if (id === request.current) {
+        setResult("error");
+        setMessage("The selected file could not be read.");
+      }
     }
   }
 
@@ -85,7 +92,7 @@ export default function SchemaValidator() {
     try {
       record = JSON.parse(input);
     } catch (error) {
-      setInvalid(true);
+      setResult("invalid");
       setMessage(`Invalid JSON. ${error instanceof Error ? error.message : ""}`);
       return;
     }
@@ -94,17 +101,20 @@ export default function SchemaValidator() {
       const check = await getValidator(version, provenanceOnly);
       if (id !== request.current) return;
       const valid = check(record);
-      setInvalid(!valid);
+      setResult(valid ? "valid" : "invalid");
       setErrors(check.errors ?? []);
       setMessage(valid ? `Valid under JSON Schema ${version}.` : `Invalid under JSON Schema ${version}.`);
     } catch {
-      if (id === request.current) setMessage("The selected schema could not be loaded. Try again.");
+      if (id === request.current) {
+        setResult("error");
+        setMessage("The selected schema could not be loaded. Try again.");
+      }
     }
   }
 
   const record = citationReference("/standards/evidence-tier/validate", { to: version })!;
-  return <form className="validator" onSubmit={validate}>
-    <div className="tool-controls">
+  return <form className={styles.validator} onSubmit={validate}>
+    <div className={styles.settings}>
       <label>Schema release <select value={version} onChange={(event) => selectSchema({ version: event.target.value })}>
         {releases.map(({ version }) => <option key={version}>{version}</option>)}
       </select></label>
@@ -113,29 +123,54 @@ export default function SchemaValidator() {
       }}>
         <option value="claim">Claim</option><option value="provenance">Provenance</option>
       </select></label>
-      <label>Open JSON file <input type="file" accept=".json,application/json" onChange={(event) => {
-        void read(event.target.files?.[0]);
-        event.target.value = "";
-      }} /></label>
+      <label className={styles.file}>
+        <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5" />
+        </svg>
+        Open JSON file
+        <input type="file" accept=".json,application/json" onChange={(event) => {
+          void read(event.target.files?.[0]);
+          event.target.value = "";
+        }} />
+      </label>
+      {version === example.provenance.schema_version && (!input.trim() || input === sample) && (
+        <button type="button" className={styles.secondary} onClick={() => {
+          reset();
+          setInput(input === sample ? "" : sample);
+          editor.current?.focus();
+        }}>{input === sample ? "Clear example" : "Load example"}</button>
+      )}
     </div>
-    <label htmlFor="claim-json">Paste a JSON record or drop a JSON file here.</label>
-    <div className="validator-input">
-      <textarea id="claim-json" rows={14} value={input} spellCheck={false}
-        aria-invalid={invalid} aria-describedby="validation-status"
-        onChange={(event) => { reset(); setInput(event.target.value); }}
-        onDragOver={(event) => { if (event.dataTransfer.types.includes("Files")) event.preventDefault(); }}
-        onDrop={(event) => { if (event.dataTransfer.files.length) { event.preventDefault(); void read(event.dataTransfer.files[0]); } }} />
-      {!input.trim() && <div className="validator-empty">
-        <AssetPicture name="empty-record" width={200} height={148} alt="" />
-      </div>}
+    <div className={styles.editor}>
+      <label htmlFor="claim-json">Paste a JSON record or drop a JSON file here.</label>
+      <div className={styles.inputArea}>
+        <textarea id="claim-json" ref={editor} rows={12} value={input} spellCheck={false}
+          aria-invalid={result === "invalid"} aria-describedby="validation-status"
+          onChange={(event) => { reset(); setInput(event.target.value); }}
+          onDragOver={(event) => { if (event.dataTransfer.types.includes("Files")) event.preventDefault(); }}
+          onDrop={(event) => { if (event.dataTransfer.files.length) { event.preventDefault(); void read(event.dataTransfer.files[0]); } }} />
+        {!input && <AssetPicture name="empty-record" width={200} height={148} alt="" />}
+      </div>
     </div>
-    <p><a href={citationFile(record.key, "bib")} download>Cite schema selection (BibTeX)</a>{" · "}<a href={citationFile(record.key, "json")}>DataCite metadata</a></p>
-    <button type="submit" disabled={!input.trim()}>Validate JSON</button>
-    <p id="validation-status" role="status">{message}</p>
-    {errors.length > 0 && <ul>{errors.map((error, index) =>
-      <li key={index}><code>{error.instancePath || "/"}</code> {error.message}{" · "}
-        <a href={`${releasePath(version)}#${section(error, version, provenanceOnly)}`}>Spec section</a>{" · "}
+    <div className={styles.submit}>
+      <button type="submit" disabled={!input.trim()}>Validate JSON</button>
+      <p id="validation-status" role="status" data-result={result}>
+        {result && <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <path d={result === "valid" ? "m8 12 3 3 5-6" : "M12 7v6m0 3v.2"} />
+        </svg>}
+        {message}
+      </p>
+    </div>
+    {errors.length > 0 && <ul className={styles.errors}>{errors.map((error, index) =>
+      <li key={index}>
+        <div><code>{error.instancePath || "/"}</code> {error.message}</div>
         <code>{error.schemaPath}</code>
+        <a href={`${releasePath(version)}#${section(error, version, provenanceOnly)}`}>Spec section</a>
       </li>)}</ul>}
+    <div className={styles.links}>
+      <a href={citationFile(record.key, "bib")} download>Cite schema selection (BibTeX)</a>
+      <a href={citationFile(record.key, "json")}>DataCite metadata</a>
+    </div>
   </form>;
 }

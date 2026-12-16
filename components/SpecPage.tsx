@@ -1,3 +1,7 @@
+import { CitationCard } from "./CitationTools";
+import { citationFile, citationReference } from "@/lib/citation-links";
+import { EVIDENCE_ROOT, releasePath } from "@/lib/releases";
+import styles from "./SpecPage.module.css";
 import { SectionNav } from "./SectionNav";
 import fs from "node:fs";
 import path from "node:path";
@@ -14,6 +18,10 @@ export function SpecPage({
   canonical: string;
 }) {
   const source = fs.readFileSync(path.join(process.cwd(), "content", file), "utf8");
+  const heading = source.match(/^# (.+)\r?\n/);
+  if (!heading) throw new Error(`Missing title in ${file}`);
+  const archived = version === "0.1.0";
+  const record = citationReference(releasePath(version))!;
   const sections = source
     .split("\n")
     .filter((line) => line.startsWith("## "))
@@ -39,23 +47,34 @@ export function SpecPage({
     citation: `American Peptide Project. Evidence Tier Schema, version ${version}. 18 November 2026. ${SITE}${canonical}`,
   };
   return (
-    <article>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
-      <p className="meta actions">
-        Canonical URL <a href={canonical}>{canonical}</a>
-        {" · "}
-        <a href={`/standards/evidence-tier/${version === "0.1.0" ? "0.1.0" : "v0.1"}/schema.json`}>JSON Schema</a>
-        {" · "}
-        <a href="/cite">How to cite</a>
-      </p>
-      <div className="cite">
-        <p>
-          American Peptide Project. Evidence Tier Schema, version {version}. 18 November 2026. {SITE}
-          {canonical}
+    <article className={`reader ${styles.spec}`} data-archived={archived}>
+      <header className="prose">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+        <p className="breadcrumb kicker">
+          <a href={EVIDENCE_ROOT}>Standards</a>
+          <span aria-hidden="true">/</span>
+          <span className="pill">{archived ? "Archived" : "Version " + version}</span>
         </p>
-      </div>
-      <SectionNav items={sections} />
-      <Markdown source={source} />
+        <h1>{heading[1]}</h1>
+        <div className={styles.tools}>
+          <details>
+            <summary>{archived ? "Archived record" : "Cite this release"}</summary>
+            <p className="meta actions">Canonical URL <a href={canonical}>{canonical}</a></p>
+            {archived ? <div className="cite"><p>{ld.citation}</p></div> :
+              <CitationCard text={ld.citation}>
+                <a href={citationFile(record.key, "bib")} download>BibTeX</a>
+                <a href={citationFile(record.key, "json")}>DataCite metadata</a>
+              </CitationCard>}
+          </details>
+          <div className={styles.links}>
+            <a href={`${EVIDENCE_ROOT}/${archived ? version : "v0.1"}/schema.json`}>JSON Schema</a>
+            <a href="/cite">How to cite</a>
+            <a href={`${EVIDENCE_ROOT}/compare`}>Compare releases</a>
+          </div>
+        </div>
+      </header>
+      <SectionNav items={sections} linkPath={releasePath(version)} />
+      <Markdown source={source.slice(heading[0].length)} />
     </article>
   );
 }

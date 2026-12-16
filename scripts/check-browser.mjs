@@ -14,7 +14,7 @@ const browser = await chromium.launch(executablePath ? { executablePath } : { ch
 try {
   const page = await browser.newPage({ reducedMotion: "reduce" });
   const errors = [];
-  page.on("pageerror", error => errors.push(error.message));
+  page.on("pageerror", error => errors.push(page.url() + " " + error.message));
   page.on("console", message => {
     if (message.type() === "error") errors.push(message.text());
   });
@@ -80,6 +80,12 @@ try {
     }
   }
 
+  // The enlarged-text pass left the navigation disclosure open over the 404.
+  const menu = page.locator(".nav summary");
+  await menu.focus();
+  await page.keyboard.press("Escape");
+  assert.equal(await page.locator(".nav details[open]").count(), 0);
+  assert.ok(await menu.evaluate(el => el === document.activeElement));
   await page.getByRole("link", { name: "American Peptide home", exact: true }).click();
   await page.waitForURL(origin + "/", { timeout: 5000 });
   await page.locator(".hero h1").waitFor({ timeout: 5000 });
@@ -103,11 +109,15 @@ try {
   await page.keyboard.press("Enter");
   await page.locator("main:focus").waitFor({ timeout: 3000 });
 
-  await page.goto(origin + "/data");
+  await menu.click();
+  await page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Data" }).click();
+  await page.waitForURL(origin + "/data");
+  await page.locator('.nav a[aria-current="page"][href="/data"]').first().waitFor({ state: "attached" });
+  assert.equal(await page.locator(".nav details[open]").count(), 0);
   const comparison = page.getByRole("region", { name: "Snapshot comparison" });
   assert.ok(await comparison.evaluate(el => el.scrollWidth <= el.clientWidth),
     "Snapshot downloads should fit at 375px");
-  const summary = page.locator("summary").first();
+  const summary = page.locator("main summary").first();
   await summary.focus();
   await page.keyboard.press("Enter");
   assert.ok(await page.locator("details[open]").count(), "Field schema should open from the keyboard");
@@ -116,12 +126,58 @@ try {
 
   await page.setViewportSize({ width: 768, height: 850 });
   await page.goto(origin + "/methods/blend");
+  await page.locator(".toc button[aria-expanded]").click();
   await page.locator('.toc a[href="#edge-cases"]').click();
   await page.waitForURL("**/methods/blend#edge-cases");
   const heading = await page.locator(":target").boundingBox();
   const header = await page.locator(".top").boundingBox();
   assert.ok(heading.y >= header.y + header.height && heading.y < 850, "Section heading must be visible");
 
+  await page.setViewportSize({ width: 1440, height: 850 });
+  await page.locator('.toc a[href="#formulas"]').click();
+  await page.locator('.toc a[href="#formulas"][aria-current="location"]').waitFor({ timeout: 3000 });
+  const contents = await page.locator(".toc").boundingBox();
+  assert.ok(contents.y >= header.height && contents.y < 200, "Section links should stay visible beside the article");
+  // An alias should share the frozen release, without unrelated query parameters.
+  await page.setViewportSize({ width: 320, height: 850 });
+  await page.goto(origin + "/standards/evidence-tier/v0.1?source=example");
+  const reader = page.getByRole("navigation", { name: "Sections" });
+  const toggle = reader.locator("button[aria-expanded]");
+  await toggle.click();
+  await page.keyboard.press("Escape");
+  assert.equal(await toggle.getAttribute("aria-expanded"), "false");
+  assert.ok(await toggle.evaluate(el => el === document.activeElement));
+  await toggle.press("Enter");
+  const fragment = "#4-freshness-and-revalidation";
+  await reader.locator(`a[href="${fragment}"]`).click();
+  await reader.locator(`a[href="${fragment}"][aria-current]`).waitFor({ state: "attached", timeout: 3000 });
+  assert.equal(await toggle.getAttribute("aria-expanded"), "false");
+  const sectionBox = await page.locator(":target").boundingBox();
+  const bar = await reader.boundingBox();
+  assert.ok(sectionBox.y >= bar.y + bar.height && sectionBox.y < 850);
+  const share = reader.getByRole("button", { name: /Copy section link/ });
+  const pinned = origin + "/standards/evidence-tier/0.1.1" + fragment;
+  await page.evaluate(() => Object.defineProperty(navigator, "clipboard", {
+    configurable: true, value: { writeText: async text => { window.copied = text; } },
+  }));
+  await share.click();
+  await reader.getByText("Link copied", { exact: true }).waitFor({ timeout: 3000 });
+  assert.equal(await page.evaluate(() => window.copied), pinned);
+  assert.equal((await page.locator(":target").boundingBox()).y, sectionBox.y);
+  await page.evaluate(() => Object.defineProperty(navigator, "clipboard", { value: undefined }));
+  await share.click();
+  const manual = reader.getByRole("textbox");
+  assert.equal(await manual.inputValue(), pinned);
+  assert.ok(await manual.evaluate(el => el.selectionStart === 0 && el.selectionEnd === el.value.length));
+  await manual.press("Escape");
+  await reader.getByRole("link", { name: "Back to top" }).click();
+  await page.waitForURL("**/v0.1?source=example#main");
+  assert.equal(await page.evaluate(() => scrollY), 0);
+  await page.getByText("Cite this release", { exact: true }).click();
+  const releaseCitation = page.locator("main details[open]");
+  assert.match(await releaseCitation.getByRole("link", { name: "BibTeX" }).getAttribute("href"), /0\.1\.1.*\.bib$/);
+
+  await page.setViewportSize({ width: 768, height: 850 });
   await page.goto(origin + "/open-source");
   const forms = page.locator("main form");
   assert.ok(await forms.count(), "Expected interactive examples");
@@ -135,7 +191,22 @@ try {
   const input = page.locator("#claim-json");
   const validate = page.getByRole("button", { name: "Validate JSON" });
   const status = page.locator('form [role="status"]');
+  const loadExample = page.getByRole("button", { name: "Load example" });
+  const clearExample = page.getByRole("button", { name: "Clear example" });
+  const fixture = JSON.parse(readFileSync("out/standards/evidence-tier/0.1.1/examples/vendor-price.json", "utf8"));
+  const type = page.getByLabel("Record type");
+  for (const kind of ["provenance", "claim"]) {
+    await type.selectOption(kind);
+    await loadExample.click();
+    assert.deepEqual(JSON.parse(await input.inputValue()), kind === "claim" ? fixture : fixture.provenance);
+    await validate.click();
+    await status.filter({ hasText: /^Valid under JSON Schema/ }).waitFor({ timeout: 5000 });
+    await clearExample.click();
+    assert.equal(await input.inputValue(), "");
+    assert.ok(await validate.isDisabled());
+  }
   await input.fill("{");
+  assert.equal(await loadExample.count(), 0);
   await validate.click();
   await status.filter({ hasText: "Invalid JSON" }).waitFor({ timeout: 5000 });
   assert.equal(await input.getAttribute("aria-invalid"), "true");
@@ -143,7 +214,8 @@ try {
   await validate.click();
   await status.filter({ hasText: "Invalid under JSON Schema" }).waitFor({ timeout: 5000 });
   assert.equal(await input.getAttribute("aria-invalid"), "true");
-  await input.fill(readFileSync("out/standards/evidence-tier/0.1.1/examples/vendor-price.json", "utf8"));
+  await page.getByLabel("Open JSON file").setInputFiles("out/standards/evidence-tier/0.1.1/examples/vendor-price.json");
+  await page.waitForFunction(() => document.querySelector("#claim-json").value.includes("example.vendor-price"));
   await validate.click();
   await status.filter({ hasText: /^Valid under JSON Schema/ }).waitFor({ timeout: 5000 });
 
@@ -195,8 +267,186 @@ try {
   await checkSelection("compare", { from: "0.1.0", to: "0.1.1" });
   await page.goBack();
   await checkSelection("compare", { from: "0.1.0", to: "0.1.0" });
+  await page.setViewportSize({ width: 375, height: 850 });
+  const table = page.locator(".diff-table");
+  await page.getByRole("button", { name: /Differences/ }).click();
+  await page.getByText("No differences between these releases.").waitFor({ timeout: 3000 });
+  await left.selectOption("0.1.1");
+  await table.locator("#term-scope[data-status=Removed]").waitFor({ timeout: 3000 });
+  await page.getByRole("button", { name: "Swap releases" }).click();
+  await table.locator("#term-scope[data-status=Added]").waitFor({ timeout: 3000 });
+  await checkSelection("compare", { from: "0.1.0", to: "0.1.1" });
+  assert.equal(await table.locator('tbody tr[data-status=""]').count(), 0);
+  assert.ok(await table.evaluate(el => el.offsetWidth <= el.parentElement.clientWidth));
+  assert.ok(await table.locator('[id="term-estimate_kind.commercial"]').getByText("Same JSON. See the release log.").isVisible());
+  const filteredRows = await table.locator("tbody tr").count();
+  await page.getByRole("button", { name: /All terms/ }).click();
+  const allRows = await table.locator("tbody tr").count();
+  assert.ok(allRows > filteredRows);
+  assert.equal(await page.getByRole("button", { name: /All terms/ }).textContent(), `All terms (${allRows})`);
+
+  await page.goto(origin + "/cite");
+  await page.getByRole("link", { name: "Find a page citation" }).click();
+  const search = page.getByRole("searchbox");
+  await search.fill("SCHEMA validator");
+  const results = page.locator("main li[id]");
+  await results.first().waitFor({ timeout: 3000 });
+  assert.equal(await results.count(), 1);
+  assert.match(await results.getByRole("link", { name: "Open page" }).getAttribute("href"),
+    /^\/standards\/evidence-tier\/validate\?version=/);
+  const citation = await results.locator("p").textContent();
+  const copy = results.getByRole("button", { name: "Copy citation" });
+  // Exercise success and permission denial without touching the system clipboard.
+  await page.evaluate(() => Object.defineProperty(navigator, "clipboard", {
+    configurable: true, value: { writeText: async value => { window.copied = value; } },
+  }));
+  await copy.click();
+  await results.getByText("Copied", { exact: true }).waitFor({ timeout: 3000 });
+  assert.equal(await page.evaluate(() => window.copied), citation);
+  await page.evaluate(() => Object.defineProperty(navigator, "clipboard", { value: undefined }));
+  await copy.click();
+  await results.getByText(/Copy command/).waitFor({ timeout: 3000 });
+  assert.equal(await page.evaluate(() => window.getSelection().toString()), citation);
+  await search.fill("unmatched citation query");
+  assert.equal(await results.count(), 0);
+  await page.getByRole("button", { name: "Clear search" }).click();
+  assert.ok(await results.count() > 1);
+
+  const historyPath = "/data/compound-history";
+  const latest = JSON.parse(readFileSync("out/data/snapshots.json", "utf8")).snapshots.at(-1).date;
+  await page.locator(`footer a[href="${historyPath}"]`).click();
+  await page.locator(`main a[href="${historyPath}/${latest}"]`).click();
+  await page.waitForURL(origin + historyPath + "/" + latest);
+  await page.waitForLoadState("networkidle");
+  const verifyFile = page.getByLabel("Check a downloaded file");
+  const published = `out/data/${latest}/compounds.json`;
+  const altered = readFileSync(published);
+  altered[0] ^= 1; // Same length, different checksum.
+  const requests = [];
+  const track = request => requests.push(request.url());
+  page.on("request", track);
+  await verifyFile.setInputFiles({ name: "altered.json", mimeType: "application/json", buffer: altered });
+  await page.locator('main [role="status"][data-state="mismatch"]').waitFor({ timeout: 5000 });
+  await verifyFile.setInputFiles(published);
+  await page.locator('main [role="status"][data-state="match"]').waitFor({ timeout: 5000 });
+  page.off("request", track);
+  assert.deepEqual(requests, [], "Checking a file should stay entirely local");
+
+  await page.locator(`main a[href="/changelog#dataset-${latest}"]`).click();
+  await page.locator(`#dataset-${latest}:target`).waitFor({ timeout: 5000 });
+  await page.waitForLoadState("networkidle");
+  const note = await page.locator(":target").boundingBox();
+  assert.ok(note.y >= (await page.locator(".top").boundingBox()).height && note.y < 850);
+  const sections = page.locator(".toc button[aria-expanded]");
+  await sections.focus();
+  await page.keyboard.press("Enter");
+  await page.locator('.toc a[href="#schema-releases"]').click();
+  await page.locator("#schema-releases:target").waitFor({ timeout: 5000 });
+  // The search directory should cover every public page without sending queries.
+  const trigger = page.getByRole("button", { name: "Search publications" });
+  await trigger.click();
+  const dialog = page.getByRole("dialog", { name: "Find a publication" });
+  const query = dialog.getByRole("searchbox");
+  await dialog.waitFor({ timeout: 3000 });
+  const entries = await dialog.locator("a").evaluateAll(links => links.map(a => a.href));
+  assert.deepEqual(entries.filter(href => !href.includes("#")).sort(), [...urls].sort());
+  await page.waitForLoadState("networkidle");
+  page.on("request", track);
+  await dialog.getByRole("button", { name: "Data", exact: true }).click();
+  await query.fill(latest);
+  const hit = dialog.getByRole("link");
+  assert.equal(await hit.count(), 1);
+  assert.equal(await hit.getAttribute("href"), historyPath + "/" + latest);
+  await query.press("ArrowDown");
+  assert.ok(await hit.evaluate(el => el === document.activeElement));
+  await hit.press("ArrowUp");
+  assert.ok(await query.evaluate(el => el === document.activeElement));
+  await query.fill("unmatched publication query");
+  await dialog.getByRole("button", { name: "Clear filters" }).click();
+  assert.equal(await hit.count(), entries.length);
+  await page.keyboard.press("Escape");
+  await dialog.waitFor({ state: "hidden" });
+  assert.ok(await trigger.evaluate(el => el === document.activeElement));
+  await page.keyboard.press("Control+k");
+  await query.fill("comparison schema");
+  page.off("request", track);
+  assert.deepEqual(requests, []);
+  await query.press("Enter");
+  await page.waitForURL(origin + "/standards/evidence-tier/compare", { timeout: 5000 });
+
+  // The two queries in this frozen snapshot have one trial in common.
+  // A shared record must reopen the exact source row, even after filtering.
+  await page.goto(origin + "/data", { waitUntil: "networkidle" });
+  await page.getByRole("link", { name: "Browse records" }).click();
+  const preview = page.locator("#records");
+  const recordSearch = preview.getByRole("searchbox");
+  const details = preview.getByRole("region", { name: "Record details" });
+  await preview.getByRole("button", { name: "Next records" }).click();
+  await preview.getByText(/^6–10 of /).waitFor({ timeout: 3000 });
+  await recordSearch.fill("no such identifier");
+  await preview.getByText("No matching records").waitFor({ timeout: 3000 });
+  await preview.getByRole("button", { name: "Clear search" }).click();
+  await preview.getByRole("combobox", { name: "Snapshot" }).selectOption("2026-12-13");
+  await preview.getByRole("button", { name: /^Trials/ }).click();
+  await recordSearch.waitFor({ timeout: 5000 });
+  await page.waitForLoadState("networkidle");
+  page.on("request", track);
+  await recordSearch.fill("nct06803888");
+  const trials = preview.locator("li a");
+  await trials.nth(1).waitFor({ timeout: 3000 });
+  assert.equal(await trials.count(), 2);
+  const rowHash = "#record-2026-12-13-trials-index-6";
+  assert.equal(await trials.nth(1).getAttribute("href"), rowHash);
+  await trials.nth(1).click();
+  await details.getByText("tirzepatide", { exact: true }).waitFor({ timeout: 3000 });
+  await page.evaluate(() => Object.defineProperty(navigator, "clipboard", {
+    value: { writeText: async text => { window.copied = text; } },
+  }));
+  await details.getByRole("button", { name: "Copy record link" }).click();
+  await details.getByText("Link copied").waitFor({ timeout: 3000 });
+  page.off("request", track);
+  // Filtering can bring the lazy footer logo into view.
+  assert.deepEqual(requests.filter(url => url !== origin + "/favicon.svg"), []);
+  assert.equal(await page.evaluate(() => window.copied), origin + "/data" + rowHash);
+  await page.reload({ waitUntil: "networkidle" });
+  await details.getByText("tirzepatide", { exact: true }).waitFor({ timeout: 3000 });
+  const recordTitle = await details.getByRole("heading").boundingBox();
+  assert.ok(recordTitle.y >= (await page.locator(".top").boundingBox()).height && recordTitle.y < 850);
+  await details.getByRole("button", { name: "Back to results" }).click();
+  await preview.getByRole("combobox", { name: "Snapshot" }).selectOption("2026-11-18");
+  await details.getByText("2026-11-18").waitFor({ timeout: 3000 });
+  assert.equal(await details.getByText("Snapshot JSON").getAttribute("href"), "/data/2026-11-18/trials-index.json");
+
+  // Valid JSON with an extra space should fail verification. Retry uses the unmodified file.
+  const halfLifeFile = "/data/2026-11-18/pk-half-lives.json";
+  await page.route(origin + halfLifeFile, route => route.fulfill({
+    contentType: "application/json", body: readFileSync("out" + halfLifeFile, "utf8") + " ",
+  }), { times: 1 });
+  await preview.getByRole("button", { name: /^Half-life inputs/ }).click();
+  await preview.getByRole("alert").waitFor({ timeout: 3000 });
+  assert.equal(await details.count(), 0);
+  await preview.getByRole("button", { name: "Retry" }).click();
+  await details.getByText("Erratum E-002").waitFor({ timeout: 3000 });
+  await page.goto(origin + "/data#record-2026-11-18-compounds-999999");
+  await preview.getByText("This link does not match a published record.").waitFor({ timeout: 3000 });
+  await preview.getByRole("button", { name: "Browse all records" }).click();
+  await recordSearch.waitFor({ timeout: 3000 });
+  await preview.getByRole("link", { name: "Close record browser" }).click();
+  await preview.waitFor({ state: "hidden", timeout: 3000 });
+
+  await page.setViewportSize({ width: 675, height: 975 });
+  await page.emulateMedia({ media: "print" });
+  for (const path of ["/standards/evidence-tier/compare?from=0.1.1&to=0.1.0", "/data/claims/pk-half-lives"]) {
+    await page.goto(origin + path);
+    await page.locator(".print-source").getByText(origin + path, { exact: true }).waitFor({ timeout: 3000 });
+    assert.ok(!await page.locator(".skip-link").isVisible());
+    assert.ok(await page.locator("main table").count());
+    assert.ok(await page.locator("main table").evaluateAll(tables =>
+      tables.every(table => table.scrollWidth <= table.parentElement.clientWidth + 1)));
+  }
+
   assert.deepEqual(errors, []);
-  console.log(`Checked ${urls.length} pages and the 404 at four widths and 200% text size, light and dark axe scans, font swap, skip navigation, calculators, schema history and citation downloads`);
+  console.log(`Checked ${urls.length} pages and the 404 at four widths and 200% text size, light and dark axe scans, font swap, skip navigation, calculators, schema history, citation downloads, snapshot verification, release navigation, publication search, print layout, pinned section links and dataset browsing`);
 } finally {
   await browser.close();
 }

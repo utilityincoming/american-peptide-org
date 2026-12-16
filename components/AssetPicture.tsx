@@ -11,6 +11,7 @@ type AssetPictureProps = {
 export function AssetPicture({ name, width, height, alt, eager }: AssetPictureProps) {
   const asset = `/assets/${name}`;
   return <picture>
+    {(`${name}.svg` in assets.files) && <source type="image/svg+xml" srcSet={`${asset}.svg`} />}
     <source type="image/webp" srcSet={`${asset}.webp 1x, ${asset}@2x.webp 2x`} />
     <img src={`${asset}.png`} srcSet={`${asset}.png 1x, ${asset}@2x.png 2x`}
       width={width} height={height} alt={alt} fetchPriority={eager ? "high" : undefined} loading={eager ? "eager" : "lazy"} decoding="async" />
