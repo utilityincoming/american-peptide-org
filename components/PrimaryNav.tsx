@@ -9,7 +9,7 @@ export function PrimaryNav() {
   return (
     <nav className="nav" aria-label="Primary">
       {NAV.map(({ href, label }) => (
-        <Link key={href} href={href} aria-current={
+        <Link prefetch={false} key={href} href={href} aria-current={
           pathname === href ? "page" : pathname?.startsWith(`${href}/`) ? "location" : undefined
         }>
           {label}

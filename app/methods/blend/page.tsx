@@ -1,4 +1,6 @@
+import { publicationMetadata } from "@/lib/publication-metadata";
 import { PublicationDiagram } from "@/components/PublicationDiagram";
+import { MethodSchema } from "@/components/MethodSchema";
 import MethodIllustration from "@/components/MethodIllustration";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -9,12 +11,13 @@ export const metadata: Metadata = {
   title: "Blend calculator method",
   description:
     "Shared-draw math for the American Peptide blend calculator, including the scarcest-component rule and overage.",
-  alternates: { canonical: "/methods/blend" },
+  ...publicationMetadata("/methods/blend", "og-methods.png", "article"),
 };
 
 export default function Page() {
   return (
     <article className="prose">
+      <MethodSchema id="blend" />
       <p className="breadcrumb kicker"><Link href="/methods">Methods</Link> <span aria-hidden="true">/</span> <span className="pill">Reference tier</span></p>
       <h1>Blend draws</h1>
       <MethodIllustration id="blend" />
@@ -86,7 +89,7 @@ over fraction              (delivered − D_i) / D_i`}</pre>
         handling decision this method does not endorse: it removes a per-peptide check against a certificate of
         analysis, and it says nothing about whether the peptides remain intact in one solution.
       </p>
-      <p>
+      <p className="actions">
         <Link href="/methods">All methods</Link>
       </p>
     </article>

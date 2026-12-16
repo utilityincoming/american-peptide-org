@@ -1,4 +1,6 @@
+import { publicationMetadata } from "@/lib/publication-metadata";
 import { PublicationDiagram } from "@/components/PublicationDiagram";
+import { MethodSchema } from "@/components/MethodSchema";
 import MethodIllustration from "@/components/MethodIllustration";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -9,12 +11,13 @@ export const metadata: Metadata = {
   title: "Reconstitution method",
   description:
     "Dilution math for the American Peptide reconstitution calculator: formulas, U-100 units, assumptions, and edge cases.",
-  alternates: { canonical: "/methods/reconstitution" },
+  ...publicationMetadata("/methods/reconstitution", "og-methods.png", "article"),
 };
 
 export default function Page() {
   return (
     <article className="prose">
+      <MethodSchema id="reconstitution" />
       <p className="breadcrumb kicker"><Link href="/methods">Methods</Link> <span aria-hidden="true">/</span> <span className="pill">Reference tier</span></p>
       <h1>Reconstitution</h1>
       <MethodIllustration id="reconstitution" />
@@ -76,7 +79,7 @@ whole doses                floor(A / D)`}</pre>
         sterility, solvent choice, stability after reconstitution, or whether the mass on the label matches the mass
         in the vial.
       </p>
-      <p>
+      <p className="actions">
         <Link href="/methods">All methods</Link>
       </p>
     </article>

@@ -46,7 +46,7 @@
 .node { padding: 0.7rem; border: 1px solid var(--visual-line); background: var(--visual-surface); overflow-wrap: anywhere; }
 .node ul { padding-inline-start: 1.25rem; margin-block-end: 0; }
 
-.snapshotTable { width: 100%; table-layout: fixed; margin-bottom: 0.7rem; }
+.snapshotTable { width: 100%; min-width: 18rem; table-layout: fixed; margin-bottom: 0.7rem; }
 .snapshotTable caption { text-align: start; font-weight: 650; padding-bottom: 0.4rem; }
 .snapshotTable :is(th, td) {
   border-color: var(--visual-line);
@@ -59,7 +59,7 @@
 .snapshotTable time { font-variant-numeric: tabular-nums; }
 .formats { display: flex; flex-wrap: wrap; gap: 0.25rem 0.5rem; list-style: none; padding: 0; margin: 0; }
 
-@media (max-width: 36rem) {
+@container (max-width: 36rem) {
   .relationship { grid-template-columns: minmax(0, 1fr); }
   .relationship svg { width: 1.65rem; justify-self: center; transform: rotate(90deg); }
   .snapshotTable :is(th, td) { padding: 0.3rem; font-size: 0.85rem; }
@@ -119,8 +119,8 @@
   font-variant-numeric: tabular-nums;
 }
 
-@media (max-width: 36rem) {
-  .changeValues { grid-template-columns: minmax(0, 1fr); }
+@container (max-width: 36rem) {
+  .snapshotFacts, .changeValues { grid-template-columns: minmax(0, 1fr); }
 }
 
 .methodOverview {
@@ -138,6 +138,6 @@
 }
 .methodOverview dl > div:last-child { border-block-end: 1px solid var(--border); }
 
-@media (max-width: 36rem) {
+@container (max-width: 36rem) {
   .methodOverview { grid-template-columns: minmax(0, 1fr); }
 }

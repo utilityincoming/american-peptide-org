@@ -18,11 +18,11 @@ export function ClaimSourceTrace() {
             <div><dt>Compound</dt><dd>Glutathione</dd></div>
             <div>
               <dt>Registry identifier</dt>
-              <dd><a href={provenance.source_url}>{provenance.source_name} CID {provenance.source_id}</a></dd>
+              <dd><a className="action" href={provenance.source_url}>{provenance.source_name} CID {provenance.source_id}</a></dd>
             </div>
             <div><dt>Reported formula</dt><dd><code>{claim.value}</code></dd></div>
           </dl>
-          <p><a href={sourceData}>View the PubChem property response</a></p>
+          <p><a className="action" href={sourceData}>View the PubChem property response</a></p>
         </section>
         <svg viewBox="0 0 40 24" fill="none" aria-hidden="true" focusable="false">
           <path d="M3 12h32m-8-7 8 7-8 7" stroke="currentColor" strokeWidth="2" />

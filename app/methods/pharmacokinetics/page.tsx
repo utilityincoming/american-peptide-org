@@ -1,4 +1,6 @@
+import { publicationMetadata } from "@/lib/publication-metadata";
 import { PublicationDiagram } from "@/components/PublicationDiagram";
+import { MethodSchema } from "@/components/MethodSchema";
 import MethodIllustration from "@/components/MethodIllustration";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -8,12 +10,13 @@ export const metadata: Metadata = {
   title: "Pharmacokinetic calculator method",
   description:
     "Single-compartment half-life math used by American Peptide: remaining fraction, steady state, accumulation, and what the model leaves out.",
-  alternates: { canonical: "/methods/pharmacokinetics" },
+  ...publicationMetadata("/methods/pharmacokinetics", "og-methods.png", "article"),
 };
 
 export default function Page() {
   return (
     <article className="prose">
+      <MethodSchema id="pharmacokinetics" />
       <p className="breadcrumb kicker"><Link href="/methods">Methods</Link></p>
       <h1>Pharmacokinetics</h1>
       <MethodIllustration id="pharmacokinetics" />
@@ -79,7 +82,7 @@ clearance time              time to fraction 0.03`}</pre>
         A preclinical half-life stays preclinical. “Non-human data. Interspecies scaling of this parameter is
         unreliable and no human equivalent has been published.” None of these curves is a dosing recommendation.
       </p>
-      <p>
+      <p className="actions">
         <Link href="/methods">All methods</Link>
       </p>
     </article>

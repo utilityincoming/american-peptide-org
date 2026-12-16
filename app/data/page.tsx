@@ -1,3 +1,4 @@
+import { publicationMetadata } from "@/lib/publication-metadata";
 import { PublicationDiagram } from "@/components/PublicationDiagram";
 import { compoundHistoryPath } from "@/lib/compound-history";
 import { ReleasePanel } from "@/components/ReleasePanel";
@@ -7,15 +8,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { citation, citationFile } from "@/lib/citations";
 import { DATASET_SNAPSHOT } from "@/lib/releases";
-import { publisher, SITE, SITE_NAME, website } from "@/lib/site";
+import { publisher, SITE, website } from "@/lib/site";
 import { readManifest } from "@/lib/datasets";
 
 export const metadata: Metadata = {
   title: "Open data",
   description: "Versioned CC BY 4.0 exports with checksums and field schemas.",
-  openGraph: { type: "website", siteName: SITE_NAME, url: "/data", images: [{ url: "/assets/og-data.png", width: 1200, height: 630, alt: "Dataset exports. Public methods and standards." }] },
-  twitter: { card: "summary_large_image", images: ["/assets/og-data.png"] },
-  alternates: { canonical: "/data" },
+  ...publicationMetadata("/data", "og-data.png"),
 };
 
 export default function DataPage() {
@@ -76,7 +75,7 @@ export default function DataPage() {
       </dl>
     </ReleasePanel>
     <PublicationDiagram name="dataset-architecture" />
-    <section className={visualStyles.panel} aria-label="Snapshot comparison">
+    <section className={`${visualStyles.panel} table-scroll`} tabIndex={0} aria-label="Snapshot comparison">
       <table className={visualStyles.snapshotTable}>
         <caption>Compare dataset snapshots</caption>
         <thead>
@@ -105,17 +104,17 @@ export default function DataPage() {
     </section>
     {datasets.map((dataset) => <section key={dataset.id} id={dataset.id}>
       <h2>{dataset.title}</h2>
-      {dataset.id === "compounds" && <p><Link href={compoundHistoryPath}>Compound identity release history</Link></p>}
+      {dataset.id === "compounds" && <p><Link className="action" href={compoundHistoryPath}>Compound identity release history</Link></p>}
       <p>{dataset.rowCount} rows · Snapshot <time dateTime={dataset.snapshot}>{dataset.snapshot}</time> · <a href={dataset.license}>CC BY 4.0</a></p>
       {dataset.id === "pk-half-lives" && <p><Link href="/data/claims/pk-half-lives">These rows as Evidence Tier claims</Link>, with FDA label sources and a table cross-check</p>}
       {dataset.id === "trials-index" && <p>A fixed set of studies, five per query term when first chosen, re-queried by NCT ID at each snapshot. Not a complete trials database. Re-query <a href="https://clinicaltrials.gov/">ClinicalTrials.gov</a> before citing a status.</p>}
-      <div className="table-scroll"><table className="file-table">
+      <div className="table-scroll" tabIndex={0} role="region" aria-label={`${dataset.title} downloads`}><table className="file-table">
         <thead><tr><th scope="col">Download</th><th scope="col">SHA-256</th></tr></thead>
         <tbody>{Object.entries(dataset.files).map(([format, file]) =>
           <tr key={format}><th scope="row"><a href={file.url} download>{format.toUpperCase()}</a></th><td><code>{file.sha256}</code></td></tr>)}</tbody>
       </table></div>
       <details>
-        <summary>Field schema</summary>
+        <summary aria-label={`Field schema for ${dataset.title}`}>Field schema</summary>
         <p>JSON rows are in <code>{dataset.rowKey}</code>. CSV uses JSON arrays for list cells and empty cells for nulls. Parquet preserves native types.</p>
         <dl>{Object.entries(dataset.rowSchema.properties).map(([field, definition]) =>
           <div key={field}><dt><code>{field}</code></dt><dd><pre className="formula">{JSON.stringify(definition, null, 2)}</pre></dd></div>)}</dl>

@@ -48,15 +48,14 @@ export default function HomePage() {
           evidence standards, scientific methods, and versioned datasets at no cost, with open-source code
           you can inspect and reuse.
         </p>
-        <p>
-          <Link href="/standards/evidence-tier">Read the evidence standard</Link>
-          {" · "}
-          <Link href="/open-source">Explore the open-source code</Link>
+        <p className="hero-links">
+          <Link prefetch={false} href="/standards/evidence-tier">Read the evidence standard</Link>
+          <Link prefetch={false} href="/open-source">Explore the open-source code</Link>
         </p>
       </section>
       <div className="grid">
         {CARDS.map((card) => (
-          <Link key={card.href} href={card.href} className="card">
+          <Link prefetch={false} key={card.href} href={card.href} className="card">
             <p className="kicker">{card.kicker}</p>
             <h2>{card.title}</h2>
             <p>{card.body}</p>
@@ -67,16 +66,16 @@ export default function HomePage() {
         <h2 className="kicker">Current public versions</h2>
         <ul>
           <li>
-            <Link href="/standards/evidence-tier/v0.1">Evidence Tier Schema v0.1</Link> — frozen to patch 0.1.1
-            (18 November 2026). <Link href="/standards/evidence-tier/0.1.0">0.1.0 is archived</Link>.
+            <Link prefetch={false} href="/standards/evidence-tier/v0.1">Evidence Tier Schema v0.1</Link> — frozen to patch 0.1.1
+            (18 November 2026). <Link prefetch={false} href="/standards/evidence-tier/0.1.0">0.1.0 is archived</Link>.
           </li>
           <li>
-            Erratum <Link href="/errata#e-001">E-001</Link> records the 0.1.0 freshness ambiguity and the
-            correction. <Link href="/errata#e-002">E-002</Link> corrects the tesamorelin half-life.
+            Erratum <Link prefetch={false} href="/errata#e-001">E-001</Link> records the 0.1.0 freshness ambiguity and the
+            correction. <Link prefetch={false} href="/errata#e-002">E-002</Link> corrects the tesamorelin half-life.
           </li>
           <li>
             Dataset snapshot <time dateTime={DATASET_SNAPSHOT}>{longDate(DATASET_SNAPSHOT)}</time>. See the{" "}
-            <Link href="/changelog">changelog</Link> and the <Link href="/cite">citation forms</Link>.
+            <Link prefetch={false} href="/changelog">changelog</Link> and the <Link prefetch={false} href="/cite">citation forms</Link>.
           </li>
         </ul>
       </section>

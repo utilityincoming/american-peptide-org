@@ -7,8 +7,7 @@ export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const publications: MetadataRoute.Sitemap = paths.map((path) => ({
-    url: `${SITE}${path === "/" ? "/" : path}`,
-    lastModified: "2026-11-18",
+    url: `${SITE}${path}`,
     changeFrequency: path.includes("0.1") ? "yearly" : "monthly",
     priority: path === "/" || path.endsWith("v0.1") ? 1 : 0.6,
   }));

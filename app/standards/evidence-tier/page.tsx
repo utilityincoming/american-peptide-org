@@ -1,10 +1,10 @@
+import { publicationMetadata } from "@/lib/publication-metadata";
 import { PublicationDiagram } from "@/components/PublicationDiagram";
 import { ReleasePanel } from "@/components/ReleasePanel";
 import styles from "@/components/PublicationVisuals.module.css";
 import { citation, citationFile, citationLicense } from "@/lib/citations";
 import { releases, releasePath } from "@/lib/releases";
 import { EvidenceTierDiagram } from "@/components/EvidenceTierDiagram";
-import { SITE_NAME } from "@/lib/site";
 import { SectionHero, SchemaFlow } from "@/components/AssetPicture";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -12,9 +12,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Evidence Tier Schema",
   description: "Version index for the American Peptide Evidence Tier Schema.",
-  openGraph: { type: "website", siteName: SITE_NAME, url: "/standards/evidence-tier", images: [{ url: "/assets/og-evidence.png", width: 1200, height: 630, alt: "Evidence Tier Schema. Public methods and standards." }] },
-  twitter: { card: "summary_large_image", images: ["/assets/og-evidence.png"] },
-  alternates: { canonical: "/standards/evidence-tier" },
+  ...publicationMetadata("/standards/evidence-tier", "og-evidence.png"),
 };
 
 export default function StandardsIndex() {

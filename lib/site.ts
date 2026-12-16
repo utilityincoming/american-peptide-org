@@ -8,7 +8,7 @@ export const HOME_TITLE = "American Peptide | Open Standards, Methods & Research
 export const HOME_DESCRIPTION =
   "Explore the American Peptide Project’s public evidence standards, scientific methodology, reference implementations, and versioned open research datasets.";
 
-export const publisher = { "@type": "Organization", "@id": `${SITE}/#project`, name: PROJECT_NAME };
+export const publisher = { "@type": "Organization", "@id": `${SITE}/#project`, name: PROJECT_NAME, url: SITE, logo: `${SITE}/assets/icon-512.png` };
 export const website = { "@type": "WebSite", "@id": `${SITE}/#website`, name: SITE_NAME, url: `${SITE}/` };
 
 export const NAV = [

@@ -19,7 +19,7 @@ export default function ChangelogPage() {
         recorded under <Link href="/errata">errata</Link> and do not rewrite the old page.
       </p>
       <h2>Evidence Tier Schema releases</h2>
-      <p><Link href="/standards/evidence-tier/compare">Compare released versions</Link></p>
+      <p><Link className="action" href="/standards/evidence-tier/compare">Compare released versions</Link></p>
       <div className="release-covers">{releases.map((release) => <figure key={release.version} id={release.notes}>
         <AssetPicture name={`release-${release.version}`} width={250} height={120} alt="" />
         <figcaption><Link href={releasePath(release.version)}>Evidence Tier Schema {release.version}</Link>
@@ -29,7 +29,7 @@ export default function ChangelogPage() {
           </li>)}</ul>
         </figcaption>
       </figure>)}</div>
-      <p className="meta"><a href="/assets/LICENSE.md">Release art · CC BY 4.0</a></p>
+      <p className="meta"><a className="action" href="/assets/LICENSE.md">Release art · CC BY 4.0</a></p>
       <h2 id="versioning">Versioning policy</h2>
       <p>
         Versions follow <code>MAJOR.MINOR.PATCH</code>. The rule is about what a citation can rely on, not about how

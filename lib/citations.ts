@@ -1,51 +1,21 @@
+import { citationReference, datasetTitles, paths, type SchemaSelection } from "./citation-links";
 import { CURRENT_SCHEMA, DATASET_SNAPSHOT, releases, releasePath } from "./releases";
 import { REPO, SITE } from "./site";
 
-const titles = {
-  "/": "American Peptide public methods",
-  "/standards/evidence-tier": "Evidence Tier Schema release index",
-  "/standards/evidence-tier/v0.1": "Evidence Tier Schema",
-  "/standards/evidence-tier/0.1.0": "Evidence Tier Schema",
-  "/standards/evidence-tier/0.1.1": "Evidence Tier Schema",
-  "/standards/evidence-tier/examples": "Evidence Tier Schema example claims",
-  "/standards/evidence-tier/compare": "Evidence Tier Schema release comparison",
-  "/standards/evidence-tier/validate": "Evidence Tier Schema validator",
-  "/standards/evidence-tier/feedback": "Evidence Tier Schema feedback and open questions",
-  "/methods": "Calculator methods",
-  "/methods/reconstitution": "Reconstitution",
-  "/methods/blend": "Blend draws",
-  "/methods/blend-screen": "Beta blend screen",
-  "/methods/pharmacokinetics": "Single-compartment pharmacokinetics",
-  "/data": "Dataset exports",
-  "/cite": "How to cite this record",
-  "/changelog": "Public changelog",
-  "/errata": "Errata",
-  "/open-source": "Open-source reference modules",
-};
+export { citationFile, paths } from "./citation-links";
 
-const datasetTitles: Record<string, string> = {
-  compounds: "Compound identity table",
-  "pk-half-lives": "Half-life inputs",
-  "trials-index": "ClinicalTrials.gov snapshot",
-};
-
-export const paths = Object.keys(titles);
 const revision = process.env.NEXT_PUBLIC_SOURCE_REVISION;
 const author = "American Peptide Project";
 export const citationLicense = "https://creativecommons.org/licenses/by/4.0/";
 
-export function citation(path: string, selected?: { from?: string; to: string }) {
-  const dataset = path.startsWith("/data#") ? path.slice("/data#".length) : "";
-  if (!Object.hasOwn(titles, path) && !Object.hasOwn(datasetTitles, dataset)) return null;
-  const patch = releases.find(({ version }) => path === releasePath(version));
-  const version = selected?.to ?? patch?.version ?? CURRENT_SCHEMA;
+export function citation(path: string, selected?: SchemaSelection) {
+  const reference = citationReference(path, selected);
+  if (!reference) return null;
+  const { version, versions, title, dataset } = reference;
   const pinnedPath = path.endsWith("/v0.1") ? releasePath(version) : path;
-  const title = dataset ? datasetTitles[dataset] : titles[path as keyof typeof titles];
   const query = new URLSearchParams();
   if (selected?.from) query.set("from", selected.from);
   if (selected) query.set(selected.from ? "to" : "version", selected.to);
-  const key = [path === "/" ? "home" : path.slice(1).replace(/[\/#]/g, "-"),
-    selected?.from, version, DATASET_SNAPSHOT].filter(Boolean).join("--");
   const frozenSpec = /^\/standards\/evidence-tier\/\d+\.\d+\.\d+$/.test(pinnedPath);
   const renderedUrl = dataset
     ? `${SITE}/data/${DATASET_SNAPSHOT}/${dataset}.json`
@@ -53,9 +23,8 @@ export function citation(path: string, selected?: { from?: string; to: string })
   const source = revision && `${REPO}/blob/${revision}/app${path === "/" ? "" : path.split("#")[0]}/page.tsx`;
   const url = frozenSpec || dataset ? renderedUrl : source || renderedUrl;
   const versionNote = revision && !frozenSpec && !dataset ? `; source revision ${revision}` : "";
-  const versions = selected?.from ? `${selected.from} and ${version}` : version;
   const text = `${author}. ${title}. Evidence Tier Schema ${versions}; dataset snapshot ${DATASET_SNAPSHOT}${versionNote}. ${url}`;
-  return { key, title, version, versions, from: selected?.from, url, text, path, source, renderedUrl, versionNote, dataset };
+  return { ...reference, from: selected?.from, url, text, path, source, renderedUrl, versionNote };
 }
 
 const compare = "/standards/evidence-tier/compare";
@@ -107,5 +76,3 @@ export function dataCite(record: NonNullable<ReturnType<typeof citation>>) {
     rightsList: [{ rights: "Creative Commons Attribution 4.0 International", rightsUri: citationLicense, rightsIdentifier: "CC-BY-4.0" }],
   };
 }
-
-export const citationFile = (key: string, ext: "bib" | "json") => `/cite/records/${key}.${ext}`;

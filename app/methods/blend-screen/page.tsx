@@ -1,4 +1,6 @@
+import { publicationMetadata } from "@/lib/publication-metadata";
 import { PublicationDiagram } from "@/components/PublicationDiagram";
+import { MethodSchema } from "@/components/MethodSchema";
 import MethodIllustration from "@/components/MethodIllustration";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -9,12 +11,13 @@ export const metadata: Metadata = {
   title: "Blend screen method",
   description:
     "Post-reconstitution flags for the American Peptide blend calculator: charge, pI, GRAVY, cysteines, and labeled syringe incompatibilities.",
-  alternates: { canonical: "/methods/blend-screen" },
+  ...publicationMetadata("/methods/blend-screen", "og-methods.png", "article"),
 };
 
 export default function Page() {
   return (
     <article className="prose">
+      <MethodSchema id="blend-screen" />
       <p className="breadcrumb kicker"><Link href="/methods">Methods</Link> <span aria-hidden="true">/</span> <span className="pill">Reference tier</span> <span className="pill">Beta</span></p>
       <h1>Blend screen</h1>
       <MethodIllustration id="blend-screen" />
@@ -97,7 +100,7 @@ copper–thiol              copper flag on one row, cysteine on the other`}</pre
         Sequence arithmetic and a short list of labeled incompatibilities. This is a hypothesis, not a formulation
         study and not a dosing recommendation. A clear screen does not mean the peptides can share a vial.
       </p>
-      <p>
+      <p className="actions">
         <Link href="/methods/blend">Blend draws</Link>
         {" · "}
         <Link href="/methods">All methods</Link>

@@ -1,9 +1,8 @@
 import CalculatorExample from "@/components/CalculatorExample";
 import { calculatorSource, methods, METHODS_REVISION } from "@/lib/calculator-methods";
-import { SITE } from "@/lib/site";
+import { REPO, SITE } from "@/lib/site";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { REPO } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Open source",
@@ -46,7 +45,7 @@ export default function OpenSourcePage() {
       <h2>Evidence tier schema</h2>
       <p>Use this badge after checking a record against the <Link href="/standards/evidence-tier/0.1.1">0.1.1 release</Link>.
         The badge refers to JSON Schema validation.</p>
-      <img src="/badges/evidence-tier-0.1.1.svg" width="346" height="30" alt="Validated against americanpeptide.org v0.1.1" />
+      <img loading="lazy" decoding="async" src="/badges/evidence-tier-0.1.1.svg" width="346" height="30" alt="Validated against americanpeptide.org v0.1.1" />
       <pre className="formula">{`<a href="${SITE}/standards/evidence-tier/0.1.1"><img src="${SITE}/badges/evidence-tier-0.1.1.svg" alt="Validated against americanpeptide.org v0.1.1"></a>`}</pre>
       <p>
         <code>packages/evidence-tier</code> holds JSON Schema draft 2020-12 for a claim.{" "}

@@ -1,3 +1,4 @@
+import { SectionNav } from "./SectionNav";
 import fs from "node:fs";
 import path from "node:path";
 import { headingSlug, Markdown } from "@/lib/markdown";
@@ -18,13 +19,14 @@ export function SpecPage({
     .filter((line) => line.startsWith("## "))
     .map((line) => {
       const title = line.slice(3);
-      return { title, id: headingSlug(title) };
+      return { label: title.replace(/[`*]/g, ""), id: headingSlug(title) };
     });
   const ld = {
     "@context": "https://schema.org",
     "@type": "TechArticle",
     headline: `American Peptide Evidence Tier Schema ${version}`,
     version,
+    image: `${SITE}/assets/og-release-${version}.png`,
     datePublished: "2026-11-18",
     inLanguage: "en",
     url: `${SITE}${canonical}`,
@@ -39,7 +41,7 @@ export function SpecPage({
   return (
     <article>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
-      <p className="meta">
+      <p className="meta actions">
         Canonical URL <a href={canonical}>{canonical}</a>
         {" · "}
         <a href={`/standards/evidence-tier/${version === "0.1.0" ? "0.1.0" : "v0.1"}/schema.json`}>JSON Schema</a>
@@ -52,16 +54,7 @@ export function SpecPage({
           {canonical}
         </p>
       </div>
-      <nav className="toc" aria-label="Sections">
-        <p className="kicker">Sections</p>
-        <ol>
-          {sections.map((section) => (
-            <li key={section.id}>
-              <a href={`#${section.id}`}>{section.title.replace(/[`*]/g, "")}</a>
-            </li>
-          ))}
-        </ol>
-      </nav>
+      <SectionNav items={sections} />
       <Markdown source={source} />
     </article>
   );

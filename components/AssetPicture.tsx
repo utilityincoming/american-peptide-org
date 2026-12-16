@@ -13,7 +13,7 @@ export function AssetPicture({ name, width, height, alt, eager }: AssetPicturePr
   return <picture>
     <source type="image/webp" srcSet={`${asset}.webp 1x, ${asset}@2x.webp 2x`} />
     <img src={`${asset}.png`} srcSet={`${asset}.png 1x, ${asset}@2x.png 2x`}
-      width={width} height={height} alt={alt} loading={eager ? "eager" : "lazy"} decoding="async" />
+      width={width} height={height} alt={alt} fetchPriority={eager ? "high" : undefined} loading={eager ? "eager" : "lazy"} decoding="async" />
   </picture>;
 }
 
@@ -28,7 +28,7 @@ export function SchemaFlow() {
     <source media="(max-width: 40rem)" type="image/svg+xml" srcSet="/assets/schema-flow-stacked.svg" width={320} height={570} />
     <source media="(max-width: 40rem)" type="image/png" srcSet="/assets/schema-flow-stacked@2x.png 2x" width={320} height={570} />
     <source type="image/svg+xml" srcSet="/assets/schema-flow.svg" />
-    <img src="/assets/schema-flow@2x.png" width={960} height={210}
+    <img loading="lazy" decoding="async" src="/assets/schema-flow@2x.png" width={960} height={210}
       alt="Four connected stages show the evidence pipeline in order: claim, source, tier, and citation." />
   </picture>;
 }

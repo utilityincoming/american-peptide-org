@@ -108,13 +108,13 @@ export function Markdown({ source }: { source: string }) {
       }
       const [head, ...body] = rows;
       blocks.push(
-        <div key={k++} className="table-wrap">
+        <div key={k++} className="table-wrap" tabIndex={0} role="region" aria-label={head.join(", ")}>
           <table>
             {head && (
               <thead>
                 <tr>
                   {head.map((cell, idx) => (
-                    <th key={idx}>{inline(cell, `th-${k}-${idx}`)}</th>
+                    <th scope="col" key={idx}>{inline(cell, `th-${k}-${idx}`)}</th>
                   ))}
                 </tr>
               </thead>
