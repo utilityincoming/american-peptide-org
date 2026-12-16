@@ -35,7 +35,7 @@ try {
     return route.fulfill({ path });
   });
 
-  for (const url of urls) {
+  for (const url of [...urls, origin + "/404"]) {
     await page.goto(url);
     await page.evaluate(() => document.fonts.ready);
     await page.addScriptTag({ path: fileURLToPath(import.meta.resolve("axe-core/axe.min.js")) });
@@ -79,6 +79,10 @@ try {
       assert.deepEqual(overflow, [], `${url} at ${width}px with enlarged text: ${overflow}`);
     }
   }
+
+  await page.getByRole("link", { name: "American Peptide home", exact: true }).click();
+  await page.waitForURL(origin + "/", { timeout: 5000 });
+  await page.locator(".hero h1").waitFor({ timeout: 5000 });
 
   // Reproduce the narrow-screen fallback font swap without a timing threshold.
   await page.setViewportSize({ width: 375, height: 812 });
@@ -138,7 +142,7 @@ try {
   await validate.click();
   await status.filter({ hasText: /^Valid under JSON Schema/ }).waitFor({ timeout: 5000 });
   assert.deepEqual(errors, []);
-  console.log(`Checked ${urls.length} pages at four widths and 200% text size, light and dark axe scans, font swap, skip navigation, calculators and validation`);
+  console.log(`Checked ${urls.length} pages and the 404 at four widths and 200% text size, light and dark axe scans, font swap, skip navigation, calculators and validation`);
 } finally {
   await browser.close();
 }

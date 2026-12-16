@@ -23,7 +23,9 @@ npm run dev
 Run `npm run build` from a clean checkout for the static production export.
 The build mirrors `out/` into `public/`, including generated `public/_next/`.
 Run `python3 scripts/check-export.py` after the build to verify sitemap coverage,
-page metadata, heading order, image attributes, and internal links.
+page metadata, heading order, image attributes, and internal links. The check
+also verifies social preview image dimensions and alt text, article metadata,
+and the indexing directives on the exported error pages.
 Use Python 3.9 or newer. No additional Python packages are needed for this check.
 
 Run `npm run test:browser` against the same export with Chrome or Chromium installed.
