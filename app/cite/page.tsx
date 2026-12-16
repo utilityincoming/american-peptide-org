@@ -1,6 +1,6 @@
 import { CitationCard, CitationList } from "@/components/CitationTools";
 import styles from "@/components/ResearchTools.module.css";
-import { citation, citations, citationFile } from "@/lib/citations";
+import { citation, citationDownloads, citationFile } from "@/lib/citations";
 import { SITE } from "@/lib/site";
 import { DATASET_SNAPSHOT, longDate } from "@/lib/releases";
 import type { Metadata } from "next";
@@ -9,8 +9,8 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "How to cite",
   description:
-    `Suggested citations and BibTeX for the Evidence Tier Schema, calculator methods, and the ${longDate(DATASET_SNAPSHOT)} dataset snapshot.`,
-  alternates: { canonical: "/cite" },
+    `Citations, RIS and BibTeX for the Evidence Tier Schema, calculator methods, and the ${longDate(DATASET_SNAPSHOT)} dataset snapshot.`,
+  alternates: { canonical: "/cite", types: { "application/atom+xml": "/cite/records/releases.xml" } },
 };
 
 const SPEC = `American Peptide Project. Evidence Tier Schema, version 0.1.1. 18 November 2026. https://americanpeptide.org/standards/evidence-tier/0.1.1`;
@@ -81,8 +81,17 @@ export default function CitePage() {
           </p>
         </section>
       </div>
-      <h2>Page citations</h2>
-      <CitationList records={citations.map(({ key, text, path, renderedUrl }) => ({ key, text, path, href: renderedUrl.slice(SITE.length) }))} />
+      <h2>Download the citation library</h2>
+      <p>Import all {citationDownloads.length} references into Zotero or EndNote with RIS, or use BibTeX for LaTeX.
+        The library includes dated datasets, pages and schema comparisons.</p>
+      <div className={styles.actions}>
+        <a href="/cite/records/library.ris" download>Download RIS</a>
+        <a href="/cite/records/library.bib" download>Download BibTeX</a>
+        <a href="/cite/records/catalog.json">Dataset catalog (JSON-LD)</a>
+        <a href="/cite/records/releases.xml">Release feed (Atom)</a>
+      </div>
+      <h2>Page and dataset citations</h2>
+      <CitationList records={citationDownloads.map(({ key, text, path, renderedUrl, dataset }) => ({ key, text, path, dataset, href: renderedUrl.slice(SITE.length) }))} />
     </article>
   );
 }

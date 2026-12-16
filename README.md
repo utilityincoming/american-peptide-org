@@ -135,3 +135,26 @@ matched by slug, and list order is compared as stored.
 Use the corresponding `changeId` as a release note key when a change has a
 documented reason and source URL. The dated release page renders a permanent
 link for each added record, removed record, or changed field.
+
+## Citation library and dataset distribution
+
+The static build writes individual BibTeX, RIS and DataCite metadata files under
+`/cite/records/`. The same directory contains the complete `library.ris` and
+`library.bib`, the Schema.org `catalog.json`, the Atom feed `releases.xml` and
+a `coverage-YYYY-MM-DD.svg` figure for each snapshot. The snapshot index and
+dated manifests drive these exports. Run `python3 scripts/check-export.py`
+after building to check links, checksums and reference consistency.
+
+For a dataset-only deposit, run the following after a clean build.
+
+```sh
+python3 scripts/prepare-deposit.py --date 2026-12-13 --output ../deposit-2026-12-13
+```
+
+Omit the date to use the latest snapshot. The output directory must be new.
+The script verifies the nine data files against their published checksums and
+writes a ZIP with the manifest, citations, figure and attribution, plus a separate
+Zenodo metadata draft. It makes no network requests. Review the draft and reuse
+rights, check for an existing deposit, and use Zenodo's new-version workflow for
+subsequent snapshots. Only cite a version DOI after checking the published record
+and its files. A repository release DOI applies to the full archive.

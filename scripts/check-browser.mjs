@@ -228,12 +228,13 @@ try {
     await page.locator(".footer-citation span").filter({ hasText: `Schema ${versions} ·` })
       .waitFor({ timeout: 5000 });
     const files = {};
-    for (const ext of ["bib", "json"]) {
+    for (const ext of ["bib", "ris", "json"]) {
       const selector = `a[href^="/cite/records/"][href$=".${ext}"]`;
       const href = await page.locator("main " + selector).getAttribute("href");
       assert.equal(await page.locator("footer " + selector).getAttribute("href"), href);
       files[ext] = readFileSync("out" + href, "utf8");
     }
+    assert.ok(files.ris.includes(`ET  - ${versions}\r\n`));
     assert.ok(files.bib.includes(`version = {${versions}}`));
     const metadata = JSON.parse(files.json);
     assert.equal(metadata.version, versions);
@@ -291,6 +292,9 @@ try {
   await search.fill("SCHEMA validator");
   const results = page.locator("main li[id]");
   await results.first().waitFor({ timeout: 3000 });
+  assert.equal(await results.count(), 2);
+  assert.equal(await results.getByRole("link", { name: "RIS" }).count(), 2);
+  await search.fill("Schema validator. Evidence Tier Schema 0.1.0");
   assert.equal(await results.count(), 1);
   assert.match(await results.getByRole("link", { name: "Open page" }).getAttribute("href"),
     /^\/standards\/evidence-tier\/validate\?version=/);
@@ -307,6 +311,8 @@ try {
   await copy.click();
   await results.getByText(/Copy command/).waitFor({ timeout: 3000 });
   assert.equal(await page.evaluate(() => window.getSelection().toString()), citation);
+  await search.fill("2026-11-18");
+  assert.equal(await results.getByRole("link", { name: "Open snapshot" }).count(), 3);
   await search.fill("unmatched citation query");
   assert.equal(await results.count(), 0);
   await page.getByRole("button", { name: "Clear search" }).click();

@@ -10,13 +10,14 @@ import { citation, citationFile } from "@/lib/citations";
 import { DatasetBrowser } from "@/components/DatasetBrowser";
 import browserStyles from "@/components/DatasetBrowser.module.css";
 import { DATASET_SNAPSHOT, datasetSnapshots } from "@/lib/releases";
-import { publisher, SITE, website } from "@/lib/site";
+import { datasets as datasetMetadata } from "@/lib/distribution";
 import { readManifest } from "@/lib/datasets";
 
 export const metadata: Metadata = {
   title: "Open data",
   description: "Versioned CC BY 4.0 exports with checksums and field schemas.",
   ...publicationMetadata("/data", "og-data.png"),
+  alternates: { canonical: "/data", types: { "application/atom+xml": "/cite/records/releases.xml" } },
 };
 
 export default function DataPage() {
@@ -25,30 +26,7 @@ export default function DataPage() {
     readManifest(date).map(({ id, title, snapshot, rowCount, rowKey, files }) => ({
       id, title, snapshot, rowCount, rowKey, ...files.json,
     })));
-  const formats: Record<string, string> = {
-    json: "application/json",
-    csv: "text/csv",
-    parquet: "application/vnd.apache.parquet",
-  };
-  const ld = {
-    "@context": "https://schema.org",
-    "@graph": datasets.map((dataset) => ({
-      "@type": "Dataset",
-      "@id": `${SITE}${dataset.files.json.url}#dataset`,
-      url: `${SITE}/data#${dataset.id}`,
-      name: dataset.title,
-      description: `${dataset.title}, a versioned export with ${dataset.rowCount} rows and a published field schema.`,
-      version: dataset.snapshot,
-      license: dataset.license,
-      creator: publisher,
-      isPartOf: website,
-      distribution: Object.entries(dataset.files).map(([format, file]) => ({
-        "@type": "DataDownload",
-        encodingFormat: formats[format],
-        contentUrl: `${SITE}${file.url}`,
-      })),
-    })),
-  };
+  const ld = { "@context": "https://schema.org", "@graph": datasetMetadata(DATASET_SNAPSHOT) };
 
   return <article className="library">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
@@ -107,6 +85,9 @@ export default function DataPage() {
     >
       <ul className={visualStyles.releaseLinks}>
         <li><a href={`/data/${DATASET_SNAPSHOT}/manifest.json`} download>Snapshot manifest</a></li>
+        <li><a href={`/cite/records/coverage-${DATASET_SNAPSHOT}.svg`} download>Rows per dataset (SVG)</a></li>
+        <li><a href="/cite/records/releases.xml">Release feed (Atom)</a></li>
+        <li><a href="/cite/records/catalog.json">Dataset catalog (JSON-LD)</a></li>
         <li><Link href={`/changelog#dataset-${DATASET_SNAPSHOT}`}>Release notes</Link></li>
       </ul>
       <dl className={visualStyles.releaseCitations}>
@@ -117,6 +98,7 @@ export default function DataPage() {
               <dt>{title}</dt>
               <dd className={visualStyles.releaseLinks}>
                 <a href={citationFile(record.key, "bib")} download aria-label={`BibTeX for ${title}`}>BibTeX</a>
+                <a href={citationFile(record.key, "ris")} download aria-label={`RIS for ${title}`}>RIS</a>
                 <a href={citationFile(record.key, "json")} aria-label={`DataCite metadata for ${title}`}>DataCite metadata</a>
               </dd>
             </div>

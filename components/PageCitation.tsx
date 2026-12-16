@@ -31,6 +31,7 @@ export default function PageCitation() {
   return (
     <p className="footer-citation">
       <a href={citationFile(record.key, "bib")} download>Cite this page (BibTeX)</a>
+      <a href={citationFile(record.key, "ris")} download>RIS</a>
       <a href={citationFile(record.key, "json")}>DataCite metadata</a>
       <span>Schema {record.versions} · Snapshot {DATASET_SNAPSHOT}</span>
     </p>

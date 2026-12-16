@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { citationReference } from "@/lib/citation-links";
 import { DATASET_SNAPSHOT } from "@/lib/releases";
 import { SITE } from "@/lib/site";
 import { Arrow } from "./Arrow";
@@ -75,6 +76,7 @@ function RecordDetail({ row, number, file, note }: { row: Row; number: number; f
         </svg>
         Copy record link
       </button>
+      <a href={`/cite#${citationReference(`/data#${file.id}`, undefined, file.snapshot)!.key}`}>Cite snapshot</a>
       <a href={file.url}>Snapshot JSON</a>
       {file.id === "pk-half-lives" && <a href="/errata#e-002">Erratum E-002</a>}
       {row.pubchem_cid && <a href={`https://pubchem.ncbi.nlm.nih.gov/compound/${row.pubchem_cid}`}>PubChem</a>}

@@ -41,7 +41,7 @@ export function CitationCard({ text, children }: { text: string; children: React
   </div>;
 }
 
-type RecordEntry = { key: string; text: string; path: string; href: string };
+type RecordEntry = { key: string; text: string; path: string; dataset: string; href: string };
 
 export function CitationList({ records }: { records: RecordEntry[] }) {
   const [query, setQuery] = useState("");
@@ -55,7 +55,7 @@ export function CitationList({ records }: { records: RecordEntry[] }) {
         <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="10" cy="10" r="6.5" /><path d="m15 15 6 6" />
         </svg>
-        <input id="page-citations" ref={input} type="search" aria-label="Search page citations" placeholder="Search page citations"
+        <input id="page-citations" ref={input} type="search" aria-label="Search page citations" placeholder="Search by title, version or date"
           value={query} onChange={event => setQuery(event.target.value)} />
       </label>
       <span role="status">{matches.length} of {records.length} citations</span>
@@ -63,10 +63,11 @@ export function CitationList({ records }: { records: RecordEntry[] }) {
     </div>
     {!matches.length && <p className={styles.empty}>No citations found. Try a different title or version.</p>}
     <ul className={styles.results}>
-      {matches.map(({ key, text, href }) => <li key={key} id={key}>
+      {matches.map(({ key, text, href, dataset }) => <li key={key} id={key}>
         <CitationCard text={text}>
-          <a href={href}>Open page</a>
+          <a href={href}>{dataset ? "Open snapshot" : "Open page"}</a>
           <a href={citationFile(key, "bib")} download>BibTeX</a>
+          <a href={citationFile(key, "ris")} download>RIS</a>
           <a href={citationFile(key, "json")}>DataCite metadata</a>
         </CitationCard>
       </li>)}

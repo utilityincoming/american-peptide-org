@@ -86,6 +86,7 @@ export default function SchemaDiff({ schemas }: { schemas: Record<string, Schema
     </div>
     <div className={styles.links}>
       <a href={citationFile(record.key, "bib")} download>Cite this comparison (BibTeX)</a>
+      <a href={citationFile(record.key, "ris")} download>RIS</a>
       <a href={citationFile(record.key, "json")}>DataCite metadata</a>
     </div>
     <div role="status">{!visible.length && <p className={styles.empty}>No differences between these releases.</p>}</div>

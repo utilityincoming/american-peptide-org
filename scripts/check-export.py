@@ -1,5 +1,6 @@
 """Check the static Next.js publication with only the Python standard library."""
 
+import hashlib
 import json
 import struct
 import xml.etree.ElementTree as ET
@@ -116,6 +117,52 @@ class Page(HTMLParser):
                 assert (ROOT / target[1:]).is_file(), (self.path, href)
 
 
+def check_distribution(pages):
+    records = ROOT / "cite/records"
+    dates = [item["date"] for item in json.loads((ROOT / "data/snapshots.json").read_text())["snapshots"]]
+    feed = ET.parse(records / "releases.xml")
+    entries = feed.findall("{*}entry")
+    assert [e.findtext("{*}id") for e in entries] == [
+        f"{SITE}/data/{date}/manifest.json" for date in reversed(dates)]
+    for entry in entries:
+        link = urlsplit(entry.find("{*}link").attrib["href"])
+        assert link.fragment in pages[link.path].ids
+
+    catalog = json.loads((records / "catalog.json").read_text())["dataset"]
+    datasets = {d["identifier"]: d for d in catalog}
+    assert len(datasets) == len(catalog)
+    for date in dates:
+        figure = ET.parse(records / f"coverage-{date}.svg")
+        assert date in figure.findtext("{*}title")
+        manifest = json.loads((ROOT / f"data/{date}/manifest.json").read_text())
+        for table in manifest:
+            url = SITE + table["files"]["json"]["url"]
+            item = datasets.pop(url)
+            assert item["version"] == table["snapshot"] == date
+            assert item["license"] == table["license"]
+            assert {d["contentUrl"]: d["sha256"] for d in item["distribution"]} == {
+                SITE + f["url"]: f["sha256"] for f in table["files"].values()}
+            for file in table["files"].values():
+                content = (ROOT / file["url"].lstrip("/")).read_bytes()
+                assert hashlib.sha256(content).hexdigest() == file["sha256"], file["url"]
+            reference, = records.glob(f"data-{table['id']}--*--{date}.json")
+            metadata = json.loads(reference.read_text())
+            assert metadata["url"] == url and metadata["version"] == date
+            assert metadata["relatedIdentifiers"][-1]["relatedIdentifier"] == f"{SITE}/data/{date}/manifest.json"
+    assert not datasets
+
+    keys = pages["/cite"].ids & {p.stem for p in records.glob("*.json")}
+    assert keys and keys == {p.stem for p in records.glob("*.json") if p.name != "catalog.json"}
+    for ext in ("ris", "bib"):
+        library = (records / f"library.{ext}").read_text()
+        assert library.count("TY  - " if ext == "ris" else "@") == len(keys)
+        for key in keys:
+            individual = (records / f"{key}.{ext}").read_text()
+            assert library.count(individual) == 1, key
+            assert json.loads((records / f"{key}.json").read_text())["url"] in individual
+    print(f"Checked {len(keys)} citations, {len(catalog)} datasets and {len(entries)} release entries")
+
+
 def main():
     assert f"Sitemap: {SITE}/sitemap.xml" in (ROOT / "robots.txt").read_text()
     manifest = json.loads((ROOT / "site.webmanifest").read_text())
@@ -130,6 +177,7 @@ def main():
     exported = {"/" + file.relative_to(ROOT).with_suffix("").as_posix()
                 for file in ROOT.rglob("*.html") if file.name not in ("404.html", "_not-found.html")}
     assert exported == (pages.keys() - {"/"}) | {"/index"}, exported ^ pages.keys()
+    check_distribution(pages)
     for page in pages.values():
         page.check(pages)
     assert len({page.title for page in pages.values()}) == len(pages), "Duplicate titles"

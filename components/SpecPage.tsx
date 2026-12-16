@@ -63,6 +63,7 @@ export function SpecPage({
             {archived ? <div className="cite"><p>{ld.citation}</p></div> :
               <CitationCard text={ld.citation}>
                 <a href={citationFile(record.key, "bib")} download>BibTeX</a>
+                <a href={citationFile(record.key, "ris")} download>RIS</a>
                 <a href={citationFile(record.key, "json")}>DataCite metadata</a>
               </CitationCard>}
           </details>

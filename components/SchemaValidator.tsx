@@ -170,6 +170,7 @@ export default function SchemaValidator() {
       </li>)}</ul>}
     <div className={styles.links}>
       <a href={citationFile(record.key, "bib")} download>Cite schema selection (BibTeX)</a>
+      <a href={citationFile(record.key, "ris")} download>RIS</a>
       <a href={citationFile(record.key, "json")}>DataCite metadata</a>
     </div>
   </form>;
