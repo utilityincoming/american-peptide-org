@@ -88,7 +88,7 @@ over fraction              (delivered − D_i) / D_i`}</pre>
         handling decision this method does not endorse: it removes a per-peptide check against a certificate of
         analysis, and it says nothing about whether the peptides remain intact in one solution.
       </p>
-      <p>
+      <p className="actions">
         <Link href="/methods">All methods</Link>
       </p>
     </article>

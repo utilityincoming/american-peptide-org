@@ -78,7 +78,7 @@ whole doses                floor(A / D)`}</pre>
         sterility, solvent choice, stability after reconstitution, or whether the mass on the label matches the mass
         in the vial.
       </p>
-      <p>
+      <p className="actions">
         <Link href="/methods">All methods</Link>
       </p>
     </article>

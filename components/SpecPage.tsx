@@ -40,7 +40,7 @@ export function SpecPage({
   return (
     <article>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
-      <p className="meta">
+      <p className="meta actions">
         Canonical URL <a href={canonical}>{canonical}</a>
         {" · "}
         <a href={`/standards/evidence-tier/${version === "0.1.0" ? "0.1.0" : "v0.1"}/schema.json`}>JSON Schema</a>

@@ -22,7 +22,7 @@ export default function CompoundHistory() {
           </li>
         ))}
       </ul>
-      <p><Link href="/data#compounds">Compound identity table and downloads</Link></p>
+      <p><Link className="action" href="/data#compounds">Compound identity table and downloads</Link></p>
     </article>
   );
 }

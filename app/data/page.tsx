@@ -105,7 +105,7 @@ export default function DataPage() {
     </section>
     {datasets.map((dataset) => <section key={dataset.id} id={dataset.id}>
       <h2>{dataset.title}</h2>
-      {dataset.id === "compounds" && <p><Link href={compoundHistoryPath}>Compound identity release history</Link></p>}
+      {dataset.id === "compounds" && <p><Link className="action" href={compoundHistoryPath}>Compound identity release history</Link></p>}
       <p>{dataset.rowCount} rows · Snapshot <time dateTime={dataset.snapshot}>{dataset.snapshot}</time> · <a href={dataset.license}>CC BY 4.0</a></p>
       {dataset.id === "pk-half-lives" && <p><Link href="/data/claims/pk-half-lives">These rows as Evidence Tier claims</Link>, with FDA label sources and a table cross-check</p>}
       {dataset.id === "trials-index" && <p>A fixed set of studies, five per query term when first chosen, re-queried by NCT ID at each snapshot. Not a complete trials database. Re-query <a href="https://clinicaltrials.gov/">ClinicalTrials.gov</a> before citing a status.</p>}

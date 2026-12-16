@@ -81,7 +81,7 @@ clearance time              time to fraction 0.03`}</pre>
         A preclinical half-life stays preclinical. “Non-human data. Interspecies scaling of this parameter is
         unreliable and no human equivalent has been published.” None of these curves is a dosing recommendation.
       </p>
-      <p>
+      <p className="actions">
         <Link href="/methods">All methods</Link>
       </p>
     </article>

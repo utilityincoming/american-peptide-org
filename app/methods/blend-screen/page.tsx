@@ -99,7 +99,7 @@ copper–thiol              copper flag on one row, cysteine on the other`}</pre
         Sequence arithmetic and a short list of labeled incompatibilities. This is a hypothesis, not a formulation
         study and not a dosing recommendation. A clear screen does not mean the peptides can share a vial.
       </p>
-      <p>
+      <p className="actions">
         <Link href="/methods/blend">Blend draws</Link>
         {" · "}
         <Link href="/methods">All methods</Link>
