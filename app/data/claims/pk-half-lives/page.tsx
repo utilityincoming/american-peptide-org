@@ -1,3 +1,4 @@
+import { SectionNav } from "@/components/SectionNav";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { readClaimReleases, readClaims } from "@/lib/datasets";
@@ -73,6 +74,15 @@ export default function HalfLifeClaimsPage() {
         <li><Link href="/standards/evidence-tier/validate">Validate a claim</Link> against the published schema</li>
       </ul>
 
+      <SectionNav items={[
+        { id: "summary", label: "Summary" },
+        ...(disagreements.length ? [{ id: "table-checks", label: "Table checks" }] : []),
+        { id: "corrections", label: "Corrections" },
+        { id: "current", label: "Current claims" },
+        { id: "superseded", label: "Superseded table values" },
+        { id: "not-claimed", label: "Not claimed" },
+        { id: "reproduce", label: "Reproduce" },
+      ]} />
       <h2 id="summary">Summary</h2>
       <dl className="claim-summary">
         <div><dt>Current claims</dt><dd>{summary.current}</dd></div>
@@ -90,7 +100,7 @@ export default function HalfLifeClaimsPage() {
 
       {disagreements.length > 0 && <>
         <h2 id="table-checks">Where the label and the table disagree</h2>
-        <div className="table-scroll"><table className="file-table">
+        <div className="table-scroll" tabIndex={0} role="region" aria-labelledby="table-checks"><table className="file-table">
           <thead><tr><th scope="col">Claim</th><th scope="col">Label</th><th scope="col">Table range</th></tr></thead>
           <tbody>{disagreements.map((check) => <tr key={check.claim}>
             <th scope="row"><a href={`#${check.claim}`}><code>{label(check.claim)}</code></a></th>
@@ -112,7 +122,7 @@ export default function HalfLifeClaimsPage() {
 
       <h2 id="current">Current claims</h2>
       <p className="meta">Sorted by tier weight, then value descending, as in spec §6. Field <code>half_life_elimination</code>, kind <code>pharmacokinetic</code>.</p>
-      <div className="table-scroll"><table className="file-table claim-table">
+      <div className="table-scroll" tabIndex={0} role="region" aria-labelledby="current"><table className="file-table claim-table">
         <thead><tr><th scope="col">Compound</th><th scope="col">Tier</th><th scope="col">Value</th><th scope="col">Scope</th><th scope="col">Source</th></tr></thead>
         <tbody>{current.map((claim) => <ClaimRow key={claim.id} claim={claim} />)}</tbody>
       </table></div>
@@ -122,7 +132,7 @@ export default function HalfLifeClaimsPage() {
         Where a label value exists, the table's own number stays in the file as a superseded <code>community</code>{" "}
         claim. It names the claim that replaced it, so the change can be traced (spec §8).
       </p>
-      <div className="table-scroll"><table className="file-table claim-table">
+      <div className="table-scroll" tabIndex={0} role="region" aria-labelledby="superseded"><table className="file-table claim-table">
         <thead><tr><th scope="col">Compound</th><th scope="col">Tier</th><th scope="col">Value</th><th scope="col">Scope</th><th scope="col">Source</th></tr></thead>
         <tbody>{superseded.map((claim) => <ClaimRow key={claim.id} claim={claim} />)}</tbody>
       </table></div>

@@ -1,3 +1,4 @@
+import { SectionNav } from "./SectionNav";
 import fs from "node:fs";
 import path from "node:path";
 import { headingSlug, Markdown } from "@/lib/markdown";
@@ -18,7 +19,7 @@ export function SpecPage({
     .filter((line) => line.startsWith("## "))
     .map((line) => {
       const title = line.slice(3);
-      return { title, id: headingSlug(title) };
+      return { label: title.replace(/[`*]/g, ""), id: headingSlug(title) };
     });
   const ld = {
     "@context": "https://schema.org",
@@ -52,16 +53,7 @@ export function SpecPage({
           {canonical}
         </p>
       </div>
-      <nav className="toc" aria-label="Sections">
-        <p className="kicker">Sections</p>
-        <ol>
-          {sections.map((section) => (
-            <li key={section.id}>
-              <a href={`#${section.id}`}>{section.title.replace(/[`*]/g, "")}</a>
-            </li>
-          ))}
-        </ol>
-      </nav>
+      <SectionNav items={sections} />
       <Markdown source={source} />
     </article>
   );

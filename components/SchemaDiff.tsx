@@ -80,7 +80,7 @@ export default function SchemaDiff({ schemas }: { schemas: Record<string, Schema
       </select></label>
     </div>
     <p><a href={citationFile(record.key, "bib")} download>Cite this comparison (BibTeX)</a>{" · "}<a href={citationFile(record.key, "json")}>DataCite metadata</a></p>
-    <div className="table-scroll"><table className="diff-table">
+    <div className="table-scroll" tabIndex={0} role="region" aria-label="Schema release comparison"><table className="diff-table">
       <thead><tr><th>Term</th><th><a href={releasePath(left)}>{left}</a></th><th><a href={releasePath(right)}>{right}</a></th></tr></thead>
       <tbody>{names.map((name) => {
         const a = before.get(name);

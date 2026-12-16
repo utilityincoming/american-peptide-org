@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     ],
     apple: [{ url: "/assets/icon-180.png", sizes: "180x180", type: "image/png" }],
   },
-  openGraph: { type: "website", siteName: SITE_NAME },
+  openGraph: { type: "website", url: "./", siteName: SITE_NAME },
   twitter: { card: "summary_large_image" },
 };
 
@@ -31,6 +31,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${sans.variable} ${serif.variable}`}>
       <body>
+        <a className="skip-link" href="#main">Skip to content</a>
         <div className="shell">
           <div className="ribbon" aria-hidden="true" />
           <header className="top">
@@ -40,30 +41,30 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </Link>
             <PrimaryNav />
           </header>
-          <main>
+          <main id="main" tabIndex={-1}>
             <div className="wrap">{children}</div>
           </main>
           <footer className="footer">
             <div className="wrap">
               <div className="footer-groups">
                 <div className="footer-identity">
-                  <Link href="/" className="footer-wordmark">{SITE_NAME}</Link>
+                  <Link prefetch={false} href="/" className="footer-wordmark">{SITE_NAME}</Link>
                   <p>Open standards, methods, and research data.</p>
                 </div>
                 <nav aria-label="Publications">
                   <h2>Publications</h2>
                   <ul>
                     {NAV.filter(({ href }) => href !== "/about").map(({ href, label }) => (
-                      <li key={href}><Link href={href}>{label}</Link></li>
+                      <li key={href}><Link prefetch={false} href={href}>{label}</Link></li>
                     ))}
                   </ul>
                 </nav>
                 <nav aria-label="Project">
                   <h2>Project</h2>
                   <ul>
-                    <li><Link href="/about">About</Link></li>
-                    <li><Link href="/changelog">Changelog</Link></li>
-                    <li><Link href="/errata">Errata</Link></li>
+                    <li><Link prefetch={false} href="/about">About</Link></li>
+                    <li><Link prefetch={false} href="/changelog">Changelog</Link></li>
+                    <li><Link prefetch={false} href="/errata">Errata</Link></li>
                   </ul>
                 </nav>
               </div>
