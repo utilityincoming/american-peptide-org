@@ -42,7 +42,11 @@ function ClaimRow({ claim }: { claim: Claim }) {
       <td>{claim.provenance.source_url.includes("dailymed")
         ? <a href={claim.provenance.source_url}>{claim.provenance.source_name}</a>
         : claim.provenance.source_name}
-        <details><summary>Scope note</summary><p>{claim.scope_note}</p><p className="meta">{claim.provenance.method}</p></details>
+        <details>
+          <summary aria-label={`Scope note for ${label(claim.id)} (${claim.freshness})`}>Scope note</summary>
+          <p>{claim.scope_note}</p>
+          <p className="meta">{claim.provenance.method}</p>
+        </details>
       </td>
     </tr>
   );

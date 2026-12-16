@@ -76,7 +76,7 @@ export default function DataPage() {
       </dl>
     </ReleasePanel>
     <PublicationDiagram name="dataset-architecture" />
-    <section className={visualStyles.panel} aria-label="Snapshot comparison">
+    <section className={`${visualStyles.panel} table-scroll`} tabIndex={0} aria-label="Snapshot comparison">
       <table className={visualStyles.snapshotTable}>
         <caption>Compare dataset snapshots</caption>
         <thead>
@@ -115,7 +115,7 @@ export default function DataPage() {
           <tr key={format}><th scope="row"><a href={file.url} download>{format.toUpperCase()}</a></th><td><code>{file.sha256}</code></td></tr>)}</tbody>
       </table></div>
       <details>
-        <summary>Field schema</summary>
+        <summary aria-label={`Field schema for ${dataset.title}`}>Field schema</summary>
         <p>JSON rows are in <code>{dataset.rowKey}</code>. CSV uses JSON arrays for list cells and empty cells for nulls. Parquet preserves native types.</p>
         <dl>{Object.entries(dataset.rowSchema.properties).map(([field, definition]) =>
           <div key={field}><dt><code>{field}</code></dt><dd><pre className="formula">{JSON.stringify(definition, null, 2)}</pre></dd></div>)}</dl>
