@@ -160,26 +160,39 @@ code {
 @media (max-width: 48rem) {
   .top { padding-inline: 20px; gap: 12px; }
   .nav { display: none; }
-  .nav-toggle { display: inline-flex; align-items: center; justify-content: center; }
+  .nav-toggle { display: inline-flex; align-items: center; justify-content: center; margin-left: auto; }
   .status-chip { font-size: 0.68rem; }
   .nav-sheet {
     display: flex;
     flex-direction: column;
     position: fixed;
-    inset: var(--header) 0 0 0;
+    inset: 0;
     background: var(--bg);
-    z-index: 9;
+    z-index: 20;
     padding: 8px 20px 32px;
     overflow: auto;
   }
+  .nav-sheet-bar { display: flex; align-items: center; justify-content: space-between; min-height: 56px; }
   .nav-sheet-title {
-    margin: 8px 0;
+    margin: 0;
     font-family: var(--font-mono), monospace;
     font-size: 0.75rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--muted);
   }
+  .nav-sheet-bar button {
+    min-height: 44px;
+    min-width: 44px;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    background: var(--raised);
+    color: var(--ink);
+    font: inherit;
+    cursor: pointer;
+  }
+  .top { height: auto; min-height: var(--header); flex-wrap: wrap; padding-block: 8px; }
+  .status-chip { order: 3; flex: 1 0 100%; margin-left: 32px; white-space: normal; }
   .nav-sheet nav { display: flex; flex-direction: column; }
   .nav-sheet a {
     display: flex;
@@ -475,7 +488,7 @@ dl.defs dd { margin: 4px 0 0; color: var(--muted); }
   color: var(--muted);
 }
 .codeblock-bar button {
-  min-height: 32px;
+  min-height: 44px;
   background: transparent;
   color: var(--accent);
   border: 1px solid var(--rule);
@@ -497,7 +510,8 @@ dl.defs dd { margin: 4px 0 0; color: var(--muted); }
   margin-top: 32px;
   padding: 4px 0 4px 16px;
 }
-.erratum-heading img, .release-covers img, .validator-empty { display: none; }
+.erratum-heading img, .release-covers img { display: none; }
+.validator-empty { color: var(--detail); opacity: 0.35; }
 
 .with-rail { max-width: none; }
 .toc {

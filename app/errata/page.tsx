@@ -1,4 +1,3 @@
-import { AssetPicture } from "@/components/AssetPicture";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -19,7 +18,6 @@ export default function ErrataPage() {
       </p>
 
       <div className="erratum-heading note">
-        <AssetPicture name="erratum-marker" width={220} height={148} alt="" />
         <h2 id="e-001">E-001 — Price freshness matched two windows</h2>
       </div>
       <p className="meta">Affects schema 0.1.0 · Corrected in 0.1.1 · Filed 18 November 2026</p>
@@ -45,7 +43,6 @@ export default function ErrataPage() {
       </p>
 
       <div className="erratum-heading note">
-        <AssetPicture name="erratum-marker" width={220} height={148} alt="" />
         <h2 id="e-002">E-002 — Tesamorelin half-life was from a superseded label</h2>
       </div>
       <p className="meta">

@@ -1,7 +1,5 @@
 "use client";
 
-import { AssetPicture } from "./AssetPicture";
-
 import { useEffect, useRef, useState } from "react";
 import type { ErrorObject, ValidateFunction } from "ajv";
 import { citation, citationFile } from "@/lib/citations";
@@ -120,8 +118,11 @@ export default function SchemaValidator() {
         onChange={(event) => { reset(); setInput(event.target.value); }}
         onDragOver={(event) => { if (event.dataTransfer.types.includes("Files")) event.preventDefault(); }}
         onDrop={(event) => { if (event.dataTransfer.files.length) { event.preventDefault(); void read(event.dataTransfer.files[0]); } }} />
-      {!input.trim() && <div className="validator-empty">
-        <AssetPicture name="empty-record" width={200} height={148} alt="" />
+      {!input.trim() && <div className="validator-empty" aria-hidden="true">
+        <svg viewBox="0 0 64 48" width="64" height="48">
+          <rect x="8" y="6" width="48" height="36" fill="none" stroke="currentColor" />
+          <path d="M16 18h32M16 26h24M16 34h16" fill="none" stroke="currentColor" />
+        </svg>
       </div>}
     </div>
     <p><a href={citationFile(record.key, "bib")} download>Cite schema selection (BibTeX)</a>{" · "}<a href={citationFile(record.key, "json")}>DataCite metadata</a></p>

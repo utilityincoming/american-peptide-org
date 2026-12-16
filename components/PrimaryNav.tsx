@@ -72,7 +72,10 @@ export function PrimaryNav() {
       </button>
       {open && (
         <div className="nav-sheet" id="primary-sheet" role="dialog" aria-modal="true" aria-labelledby={titleId} ref={panel}>
-          <p id={titleId} className="nav-sheet-title">Menu</p>
+          <div className="nav-sheet-bar">
+            <p id={titleId} className="nav-sheet-title">Menu</p>
+            <button type="button" onClick={() => { setOpen(false); toggle.current?.focus(); }}>Close</button>
+          </div>
           <nav aria-label="Primary">
             {NAV.map((item) => (
               <Item key={item.href} {...item} pathname={pathname} />
