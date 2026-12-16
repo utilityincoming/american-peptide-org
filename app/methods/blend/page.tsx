@@ -1,3 +1,4 @@
+import { Formula } from "@/components/Formula";
 import { PublicationDiagram } from "@/components/PublicationDiagram";
 import MethodIllustration from "@/components/MethodIllustration";
 import type { Metadata } from "next";
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <article className="prose">
+    <article className="prose with-rail">
       <p className="breadcrumb kicker"><Link href="/methods">Methods</Link> <span aria-hidden="true">/</span> <span className="pill">Reference tier</span></p>
       <h1>Blend draws</h1>
       <MethodIllustration id="blend" />
@@ -42,12 +43,12 @@ export default function Page() {
       <h2 id="formulas">Formulas</h2>
       <PublicationDiagram name="blend-draws" />
       <p>For each component, mass <code>M</code> is in mg and intended dose <code>D</code> is in mcg. The only unit conversion in this method is 1 mg = 1000 mcg.</p>
-      <pre className="formula">{`standalone doses of i     S_i = (M_i × 1000) / D_i
+      <Formula>{`standalone doses of i     S_i = (M_i × 1000) / D_i
 draws in the blend         N = floor(min S_i)     over valid rows
 draw volume                W / N
 U-100 units                (W / N) × 100
 delivered mcg of i         (M_i × 1000) / N
-over fraction              (delivered − D_i) / D_i`}</pre>
+over fraction              (delivered − D_i) / D_i`}</Formula>
       <h2 id="worked-examples">Worked examples</h2>
       <p>
         5 mg at 250 mcg and 10 mg at 500 mcg, in 2 mL. Each component supports 20 doses. The blend makes 20 draws of

@@ -28,7 +28,7 @@ export function EvidenceTierDiagram() {
                   <rect width="60" height="8" rx="4" className={styles.track} />
                   <rect width={weight} height="8" rx="4" fill="currentColor" />
                 </svg>
-                <span>{weight}</span>
+                <span className="tier-pill" data-tier={id}>{weight}</span>
               </summary>
               <p>{note}</p>
             </details>

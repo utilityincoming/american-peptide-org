@@ -1,3 +1,4 @@
+import { Formula } from "@/components/Formula";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { readClaimReleases, readClaims } from "@/lib/datasets";
@@ -132,9 +133,9 @@ export default function HalfLifeClaimsPage() {
       <ul>{claimsFile.not_claimed.map((row) => <li key={row.slug}><strong>{row.label}</strong>. {row.reason}</li>)}</ul>
 
       <h2 id="reproduce">Reproduce</h2>
-      <pre className="formula">{`node scripts/fetch-label-half-lives.mjs   # network: openFDA
+      <Formula lang="shell">{`node scripts/fetch-label-half-lives.mjs   # network: openFDA
 node scripts/build-half-life-claims.mjs   # offline, deterministic
-npm test                                  # schema, conversions, supersession`}</pre>
+npm test                                  # schema, conversions, supersession`}</Formula>
       <p>
         <a href={claimsFile.license}>CC BY 4.0</a>. Cite as: {claimsFile.citation}
       </p>

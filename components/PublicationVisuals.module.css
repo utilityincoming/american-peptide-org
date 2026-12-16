@@ -24,7 +24,7 @@
 .teal { --tier-color: var(--visual-teal); }
 .slate { --tier-color: var(--visual-slate); }
 .amber { --tier-color: var(--visual-amber); }
-.tiers { padding: 0; list-style: none; }
+.tiers { padding: 0; list-style: decimal inside; }
 .tiers li { border-block-start: 1px solid var(--visual-line); }
 .tiers li:last-child { border-block-end: 1px solid var(--visual-line); }
 .tiers summary { padding: 0.5rem 0.25rem; cursor: pointer; color: var(--tier-color); }

@@ -1,3 +1,4 @@
+import { Formula } from "@/components/Formula";
 import { PublicationDiagram } from "@/components/PublicationDiagram";
 import MethodIllustration from "@/components/MethodIllustration";
 import type { Metadata } from "next";
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <article className="prose">
+    <article className="prose with-rail">
       <p className="breadcrumb kicker"><Link href="/methods">Methods</Link> <span aria-hidden="true">/</span> <span className="pill">Reference tier</span></p>
       <h1>Reconstitution</h1>
       <MethodIllustration id="reconstitution" />
@@ -42,13 +43,13 @@ export default function Page() {
       <h2 id="formulas">Formulas</h2>
       <PublicationDiagram name="reconstitution" />
       <p>Let <code>A</code> be vial amount and <code>D</code> the dose, in the same unit. Let <code>W</code> be diluent in milliliters.</p>
-      <pre className="formula">{`concentration per mL     C = A / W
+      <Formula>{`concentration per mL     C = A / W
 concentration per 0.1 mL   C / 10
 draw volume, mL            V = D / C
 U-100 units                V × 100
-whole doses                floor(A / D)`}</pre>
+whole doses                floor(A / D)`}</Formula>
       <p>The reverse solve picks <code>W</code> so a chosen unit count delivers <code>D</code>:</p>
-      <pre className="formula">{`W = A × (units × 0.01) / D`}</pre>
+      <Formula>{`W = A × (units × 0.01) / D`}</Formula>
       <h2 id="worked-example">Worked example</h2>
       <p>
         A 5 mg vial is 5000 mcg. Dose 250 mcg. Diluent 2 mL. Concentration is 2500 mcg/mL, which is 250 mcg per 0.1 mL.

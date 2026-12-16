@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Formula } from "@/components/Formula";
 import { reconstitute } from "@/packages/calculators/reconstitution";
 import { blend } from "@/packages/calculators/blend";
 import { screenBlend } from "@/packages/calculators/blend-screen";
@@ -63,6 +64,6 @@ export default function CalculatorExample({ id }: { id: keyof typeof examples })
       </label>)}
     </div>
     <button type="submit">Run example</button>
-    <div role="status">{result && <pre className="formula">{result}</pre>}</div>
+    <div role="status">{result && <Formula lang="json">{result}</Formula>}</div>
   </form>;
 }

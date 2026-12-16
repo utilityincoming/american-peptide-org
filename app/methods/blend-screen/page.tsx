@@ -1,3 +1,4 @@
+import { Formula } from "@/components/Formula";
 import { PublicationDiagram } from "@/components/PublicationDiagram";
 import MethodIllustration from "@/components/MethodIllustration";
 import type { Metadata } from "next";
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <article className="prose">
+    <article className="prose with-rail">
       <p className="breadcrumb kicker"><Link href="/methods">Methods</Link> <span aria-hidden="true">/</span> <span className="pill">Reference tier</span> <span className="pill">Beta</span></p>
       <h1>Blend screen</h1>
       <MethodIllustration id="blend-screen" />
@@ -54,12 +55,12 @@ export default function Page() {
         isoelectric point is the bisection zero of that charge on [0, 14]. GRAVY is the mean Kyte–Doolittle
         hydropathy.
       </p>
-      <pre className="formula">{`near the pI               |pI − pH| ≤ 1
+      <Formula>{`near the pI               |pI − pH| ≤ 1
 opposite charge           both |z| ≥ 0.5 and the signs differ
 strongly hydrophobic      GRAVY ≥ 0.5
 fibril slugs              glucagon, amylin, insulin
 labeled pair              pramlintide + insulin
-copper–thiol              copper flag on one row, cysteine on the other`}</pre>
+copper–thiol              copper flag on one row, cysteine on the other`}</Formula>
       <p>
         Levels are <code>warn</code>, then <code>caution</code>, then <code>info</code>. Three standing notes always
         travel with the result: do not co-store a blend, swirl rather than shake, and keep warned pairs in separate

@@ -50,7 +50,7 @@ export default function OpenSourcePage() {
       <p>Use this badge after checking a record against the <Link href="/standards/evidence-tier/0.1.1">0.1.1 release</Link>.
         The badge refers to JSON Schema validation.</p>
       <img src="/badges/evidence-tier-0.1.1.svg" width="346" height="30" alt="Validated against americanpeptide.org v0.1.1" />
-      <pre className="formula">{`<a href="${SITE}/standards/evidence-tier/0.1.1"><img src="${SITE}/badges/evidence-tier-0.1.1.svg" alt="Validated against americanpeptide.org v0.1.1"></a>`}</pre>
+      <Formula lang="html">{`<a href="${SITE}/standards/evidence-tier/0.1.1"><img src="${SITE}/badges/evidence-tier-0.1.1.svg" alt="Validated against americanpeptide.org v0.1.1"></a>`}</Formula>
       <p>
         <code>packages/evidence-tier</code> holds JSON Schema draft 2020-12 for a claim.{" "}
         <code>schema-0.1.1.json</code> is the text of record. <code>schema-0.1.0.json</code> is the archived shape

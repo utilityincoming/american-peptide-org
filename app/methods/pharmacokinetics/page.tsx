@@ -1,3 +1,4 @@
+import { Formula } from "@/components/Formula";
 import { PublicationDiagram } from "@/components/PublicationDiagram";
 import MethodIllustration from "@/components/MethodIllustration";
 import type { Metadata } from "next";
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <article className="prose">
+    <article className="prose with-rail">
       <p className="breadcrumb kicker"><Link href="/methods">Methods</Link></p>
       <h1>Pharmacokinetics</h1>
       <MethodIllustration id="pharmacokinetics" />
@@ -41,12 +42,12 @@ export default function Page() {
       <h2 id="formulas">Formulas</h2>
       <PublicationDiagram name="pharmacokinetics" />
       <p>Time <code>t</code>, interval <code>τ</code>, and half-life <code>t½</code> are hours. Decay uses base 2, which is the same as <code>e^(−ln 2 · t / t½)</code>.</p>
-      <pre className="formula">{`fraction remaining          0.5 ^ (t / t½)
+      <Formula>{`fraction remaining          0.5 ^ (t / t½)
 time to fraction f          t½ × log2(1 / f)          for f in (0, 1)
 time to steady state        time to fraction (1 − 0.97)     default 97%
 accumulation ratio          1 / (1 − 0.5 ^ (τ / t½))
 peak-to-trough              2 ^ (τ / t½)
-clearance time              time to fraction 0.03`}</pre>
+clearance time              time to fraction 0.03`}</Formula>
       <p>
         A reported range is collapsed with the midpoint <code>(low + high) / 2</code> before any of the formulas run.
         The curve is drawn against that single number. The range itself is not a confidence interval.

@@ -1,3 +1,4 @@
+import { Formula } from "@/components/Formula";
 import { PublicationDiagram } from "@/components/PublicationDiagram";
 import { compoundHistoryPath } from "@/lib/compound-history";
 import { ReleasePanel } from "@/components/ReleasePanel";
@@ -120,7 +121,7 @@ export default function DataPage() {
         <summary>Field schema</summary>
         <p>JSON rows are in <code>{dataset.rowKey}</code>. CSV uses JSON arrays for list cells and empty cells for nulls. Parquet preserves native types.</p>
         <dl>{Object.entries(dataset.rowSchema.properties).map(([field, definition]) =>
-          <div key={field}><dt><code>{field}</code></dt><dd><pre className="formula">{JSON.stringify(definition, null, 2)}</pre></dd></div>)}</dl>
+          <div key={field}><dt><code>{field}</code></dt><dd><Formula lang="json">{JSON.stringify(definition, null, 2)}</Formula></dd></div>)}</dl>
       </details>
     </section>)}
     <p><a href="/data/references.json">Structured references</a> · <Link href="/standards/evidence-tier/v0.1">Evidence Tier Schema for claims</Link></p>

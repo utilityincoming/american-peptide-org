@@ -1,3 +1,4 @@
+import { Formula } from "@/components/Formula";
 import { ClaimSourceTrace } from "@/components/ClaimSourceTrace";
 import { WorkedExample } from "@/components/WorkedExample";
 import type { Metadata } from "next";
@@ -29,9 +30,9 @@ export default function ExamplesPage() {
         override is 30 days, and the override wins. Retrieved 18 November 2026, the claim is stale on 18 December
         2026.
       </p>
-      <pre className="formula">{`tier           vendor_reported
+      <Formula>{`tier           vendor_reported
 estimate_kind  commercial
-window         30 days`}</pre>
+window         30 days`}</Formula>
 
       <WorkedExample />
 
