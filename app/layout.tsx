@@ -60,7 +60,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <div className="footer-groups">
                 <div className="footer-identity">
                   <Link prefetch={false} href="/" className="footer-wordmark">
-                    <img src="/favicon.svg" width="44" height="44" alt="" loading="lazy" />
+                    <img src="/favicon.svg" width="32" height="32" alt="" loading="lazy" />
                     {SITE_NAME}
                   </Link>
                   <p>Open standards, methods, and research data.</p>

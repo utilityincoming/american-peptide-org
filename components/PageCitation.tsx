@@ -30,11 +30,16 @@ export default function PageCitation() {
   const record = citationReference(path, selection);
   if (!record) return null;
   return (
-    <p className="footer-citation">
-      <a href={citationFile(record.key, "bib")} download>Cite this page (BibTeX)</a>
-      <a href={citationFile(record.key, "ris")} download>RIS</a>
-      <a href={citationFile(record.key, "json")}>DataCite metadata</a>
-      <span>{path !== cohortPath && path !== reportPath && `Schema ${record.versions} · `}Snapshot {record.snapshot}</span>
-    </p>
+    <div className="footer-citation">
+      <p className="footer-cite-links">
+        <span className="footer-cite-label">Cite this page</span>
+        <a href={citationFile(record.key, "bib")} download>BibTeX</a>
+        <a href={citationFile(record.key, "ris")} download>RIS</a>
+        <a href={citationFile(record.key, "json")}>DataCite</a>
+      </p>
+      <p className="footer-release">
+        <span>{path !== cohortPath && path !== reportPath && `Schema ${record.versions} · `}Snapshot {record.snapshot}</span>
+      </p>
+    </div>
   );
 }
