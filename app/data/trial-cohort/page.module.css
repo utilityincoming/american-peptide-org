@@ -1,0 +1,20 @@
+.chart, .resources { overflow-wrap: anywhere; }
+.chart figcaption { font: 560 var(--h2)/1.2 var(--display); }
+.chart dl > div {
+  position: relative;
+  padding-bottom: 0.7rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.25rem 0.5rem;
+  margin-block: 0.7rem;
+}
+.chart dt { text-transform: capitalize; }
+.chart dd { margin: 0; font-weight: 650; font-variant-numeric: tabular-nums; }
+.bar, .bar span { display: block; height: 0.42rem; border-radius: var(--pill-radius); }
+.bar { position: absolute; inset: auto 0 0; background: var(--inset); }
+.bar span { background: var(--brand-accent); }
+.chart p { font-size: 0.95rem; color: var(--text-secondary); margin: 0; }
+.resources h2:not(:first-child) { margin-block: 1.75rem 0.75rem; }
+.resources ul { padding: 0; list-style: none; }
+.resources li { max-width: 100%; }
+.resources a { display: inline-flex; min-height: 44px; align-items: center; max-width: 100%; }

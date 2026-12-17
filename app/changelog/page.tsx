@@ -17,6 +17,7 @@ const sections = [
   { id: "schema-releases", label: "Schema releases" },
   { id: "versioning", label: "Versioning policy" },
   ...updates.map(({ date }) => ({ id: `snapshot-${date}`, label: longDate(date) })),
+  { id: "benchmark-2026", label: "2026 trial benchmark" },
   { id: "refresh-2026-12-13", label: "13 December 2026" },
   { id: "blend-screen-2026-11-19", label: "19 November 2026" },
   { id: "citations-2026-11-18", label: "18 November 2026" },
@@ -106,6 +107,11 @@ export default function ChangelogPage() {
               {changes!.map((change) => <li key={change}>{change}</li>)}
             </ul>
           </section>)}
+          <h2 id="benchmark-2026">2026 trial benchmark</h2>
+          <p>The <Link href="/reports/peptide-research-2026">research report</Link> compares first postings
+            through December 16 with all interventional postings over matching dates.
+            Its <Link href="/data/trial-cohort">899-study cohort</Link> is separate from the fixed trials index,
+            which retains its original study selection.</p>
           <h2 id="refresh-2026-12-13">2026-12-13 — scheduled dataset refresh</h2>
           <ul>
             <li>

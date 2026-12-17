@@ -1,3 +1,5 @@
+import manifest from "@/public/data/trial-cohort/2026-12-16/manifest.json";
+import { cohortDate, cohortDir, cohortPath, cohortTitle } from "./trial-cohort";
 import { readManifest } from "./datasets";
 import { DATASET_SNAPSHOT, datasetSnapshots } from "./releases";
 import { PROJECT_NAME, publisher, SITE, website } from "./site";
@@ -36,28 +38,55 @@ export function datasets(date: string) {
   }));
 }
 
+export const cohortMetadata = {
+  "@type": "Dataset",
+  "@id": `${SITE}${cohortDir}/cohort.json#dataset`,
+  url: SITE + cohortPath,
+  identifier: `${SITE}${cohortDir}/cohort.json`,
+  name: cohortTitle,
+  description: `${manifest.row_count} distinct interventional studies with named peptide interventions. Includes registry posting dates, phases and conditions.`,
+  version: cohortDate,
+  datePublished: cohortDate,
+  creator: publisher,
+  license: manifest.license,
+  isPartOf: website,
+  isBasedOn: manifest.source,
+  distribution: (Object.keys(formats) as (keyof typeof formats)[]).map(format => ({
+    "@type": "DataDownload",
+    encodingFormat: formats[format],
+    contentUrl: `${SITE}${cohortDir}/cohort.${format}`,
+    sha256: manifest.sha256[`cohort.${format}`],
+  })),
+};
+
 export function catalog() {
   return {
     "@context": "https://schema.org",
     "@type": "DataCatalog",
     name: `${PROJECT_NAME} dataset snapshots`,
     url: `${SITE}/data`,
-    dataset: datasetSnapshots.flatMap(({ date }) => datasets(date)),
+    dataset: [...datasetSnapshots.flatMap(({ date }) => datasets(date)), cohortMetadata],
   };
 }
 
 export function releaseFeed() {
-  const entries = [...datasetSnapshots].reverse().map(({ date }) => {
-    const manifest = `${SITE}/data/${date}/manifest.json`;
-    return `<entry>
-      <id>${manifest}</id>
-      <title>Dataset snapshot · ${date}</title>
+  const releases = [
+    ...datasetSnapshots.map(({ date }) => ({
+      date, title: "Dataset snapshot", url: `/changelog#dataset-${date}`,
+      manifest: `/data/${date}/manifest.json`,
+      summary: `Download the dated datasets, field schemas and SHA-256 checksums for ${date}.`,
+    })),
+    { date: cohortDate, title: cohortTitle, url: cohortPath, manifest: `${cohortDir}/manifest.json`,
+      summary: cohortMetadata.description },
+  ].sort((a, b) => b.date.localeCompare(a.date));
+  const entries = releases.map(({ date, title, url, manifest, summary }) => `<entry>
+      <id>${SITE}${manifest}</id>
+      <title>${title} · ${date}</title>
       <updated>${date}T00:00:00Z</updated>
-      <link href="${SITE}/changelog#dataset-${date}"/>
-      <link rel="enclosure" type="application/json" href="${manifest}"/>
-      <summary>Download the dated datasets, field schemas and SHA-256 checksums for ${date}.</summary>
-    </entry>`;
-  });
+      <link href="${SITE}${url}"/>
+      <link rel="enclosure" type="application/json" href="${SITE}${manifest}"/>
+      <summary>${summary}</summary>
+    </entry>`);
   return `<?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>${PROJECT_NAME} · Dataset releases</title>
@@ -65,7 +94,7 @@ export function releaseFeed() {
   <link rel="self" href="${SITE}/cite/records/releases.xml"/>
   <link href="${SITE}/data"/>
   <author><name>${PROJECT_NAME}</name></author>
-  <updated>${DATASET_SNAPSHOT}T00:00:00Z</updated>
+  <updated>${releases[0].date}T00:00:00Z</updated>
   ${entries.join("\n")}
 </feed>`;
 }

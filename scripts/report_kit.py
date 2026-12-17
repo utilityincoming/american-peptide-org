@@ -1,0 +1,43 @@
+"""Package the checked-in 2026 figures, data and press brief without network access."""
+from pathlib import Path
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+
+FILES = ("press-brief.pdf", "share.png", "years.png", "compounds.png", "phases.png",
+         "conditions.png", "figures.csv", "benchmark.csv", "registry-counts.json")
+NAME = "peptide-research-2026.zip"
+CREDIT = """American Peptide Project | Peptide research 2026
+https://americanpeptide.org/reports/peptide-research-2026
+Study records and methodology: https://americanpeptide.org/data/trial-cohort
+
+Credit the American Peptide Project and ClinicalTrials.gov. The report and
+graphics are available under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+Link to the license, preserve the cutoff and scope, and identify any changes.
+
+ClinicalTrials.gov snapshot retrieved December 16, 2026. We screened five
+generic names: semaglutide, tirzepatide, teriparatide, tesamorelin and
+bremelanotide. Comparators count. Brand-only records can be missed.
+
+Year and share figures cover January 1 through December 16 of each year.
+The share is per 10,000 interventional first postings, including the cohort.
+The change from 42.76 to 43.86 per 10,000 is a 2.6% relative increase.
+First postings measure public disclosure. They cannot establish trial starts,
+clinical benefit or an industry-wide trend.
+
+Other charts cover all 899 studies. Compound and condition groups overlap.
+In benchmark.csv, through is an inclusive month-day cutoff. Each period
+starts January 1. Phase columns use exact single-phase labels. The four
+compound groups are mutually exclusive and split the cohort by whether a
+study names semaglutide, tirzepatide, both or neither.
+"""
+
+
+def contents(directory):
+    return {"README.txt": CREDIT.encode(), **{name: (directory / name).read_bytes() for name in FILES}}
+
+
+if __name__ == "__main__":
+    directory = Path(__file__).resolve().parents[1] / "public/reports/2026"
+    files = contents(directory)
+    with ZipFile(directory / NAME, "w") as archive:
+        for name, payload in files.items():
+            archive.writestr(ZipInfo(name, (2026, 12, 16, 0, 0, 0)), payload, compress_type=ZIP_DEFLATED)

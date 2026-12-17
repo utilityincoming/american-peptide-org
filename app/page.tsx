@@ -86,6 +86,7 @@ export default function HomePage() {
             Erratum <Link prefetch={false} href="/errata#e-001">E-001</Link> records the 0.1.0 freshness ambiguity and the
             correction. <Link prefetch={false} href="/errata#e-002">E-002</Link> corrects the tesamorelin half-life.
           </li>
+          <li><Link prefetch={false} href="/reports/peptide-research-2026">Peptide research 2026</Link> covers 899 registered studies across five interventions.</li>
           <li>
             Dataset snapshot <time dateTime={DATASET_SNAPSHOT}>{longDate(DATASET_SNAPSHOT)}</time>. See the{" "}
             <Link prefetch={false} href="/changelog">changelog</Link> and the <Link prefetch={false} href="/cite">citation forms</Link>.

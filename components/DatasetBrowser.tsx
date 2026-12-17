@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { citationReference } from "@/lib/citation-links";
 import { DATASET_SNAPSHOT } from "@/lib/releases";
+import { cohortPath } from "@/lib/trial-cohort";
 import { SITE } from "@/lib/site";
 import { Arrow } from "./Arrow";
 import styles from "./DatasetBrowser.module.css";
@@ -35,6 +36,10 @@ async function loadPreview(file: Dataset, signal: AbortSignal): Promise<Preview>
   const hash = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, "0")).join("");
   if (hash !== file.sha256) throw new Error("Snapshot checksum mismatch");
   const data = JSON.parse(new TextDecoder().decode(bytes));
+  if (file.id === "trial-cohort") {
+    if (!Array.isArray(data) || data.length !== file.rowCount) throw new Error("Unexpected cohort");
+    return { rows: data, note: "Search by NCT ID, title, compound, condition or first posting date." };
+  }
   const rows = data[file.rowKey];
   if (data.version !== file.snapshot || !Array.isArray(rows) || rows.length !== file.rowCount) {
     throw new Error("Unexpected snapshot");
@@ -44,7 +49,8 @@ async function loadPreview(file: Dataset, signal: AbortSignal): Promise<Preview>
 
 function RecordDetail({ row, number, file, note }: { row: Row; number: number; file: Dataset; note: string }) {
   const [copied, setCopied] = useState<"copied" | "manual" | null>(null);
-  const link = SITE + "/data" + prefix(file) + number;
+  const cohort = file.id === "trial-cohort";
+  const link = SITE + (cohort ? cohortPath : "/data") + prefix(file) + number;
   const field = useRef<HTMLInputElement>(null);
   useEffect(() => {
     if (copied === "manual") field.current?.select();
@@ -63,7 +69,7 @@ function RecordDetail({ row, number, file, note }: { row: Row; number: number; f
   return <>
     <div className={styles.line}>
       <span className={styles.stamp}>Row {number} of {file.rowCount}</span>
-      <span>{file.snapshot !== DATASET_SNAPSHOT && <strong className={styles.archived}>Earlier snapshot · </strong>}
+      <span>{!cohort && file.snapshot !== DATASET_SNAPSHOT && <strong className={styles.archived}>Earlier snapshot · </strong>}
         <time dateTime={file.snapshot}>{file.snapshot}</time>
       </span>
     </div>
@@ -76,7 +82,7 @@ function RecordDetail({ row, number, file, note }: { row: Row; number: number; f
         </svg>
         Copy record link
       </button>
-      <a href={`/cite#${citationReference(`/data#${file.id}`, undefined, file.snapshot)!.key}`}>Cite snapshot</a>
+      <a href={`/cite#${citationReference(cohort ? cohortPath : `/data#${file.id}`, undefined, file.snapshot)!.key}`}>Cite snapshot</a>
       <a href={file.url}>Snapshot JSON</a>
       {file.id === "pk-half-lives" && <a href="/errata#e-002">Erratum E-002</a>}
       {row.pubchem_cid && <a href={`https://pubchem.ncbi.nlm.nih.gov/compound/${row.pubchem_cid}`}>PubChem</a>}
@@ -118,7 +124,7 @@ function Records({ file, selected, onReset }: { file: Dataset; selected: number;
   const terms = query.trim().toLowerCase().split(/\s+/);
   const matches = preview?.rows.flatMap((row, index) => {
     const text = [title(row), row.aliases, row.slug, row.cas, row.pubchem_cid, row.uniprot_id,
-      row.nct_id, row.query, row.sponsor].join(" ").toLowerCase();
+      row.nct_id, row.query, row.sponsor, row.compounds, row.conditions, row.mesh_conditions, row.first_posted].join(" ").toLowerCase();
     return terms.every(term => text.includes(term)) ? [index + 1] : [];
   }) ?? [];
   const index = matches.indexOf(selected);
@@ -159,7 +165,7 @@ function Records({ file, selected, onReset }: { file: Dataset; selected: number;
         <label className={styles.search}>
           <svg className="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5" /><path d="m15 15 6 6" /></svg>
           <input type="search" ref={search} aria-label="Search records" autoComplete="off" spellCheck={false}
-            placeholder={file.id === "trials-index" ? "Study, NCT ID or sponsor" : file.id === "compounds" ? "Name, alias or registry ID" : "Name or slug"}
+            placeholder={file.id === "trial-cohort" ? "Search studies" : file.id === "trials-index" ? "Study, NCT ID or sponsor" : file.id === "compounds" ? "Name, alias or registry ID" : "Name or slug"}
             value={query} onChange={event => filter(event.target.value)} />
         </label>
         <div className={styles.line}>
@@ -177,7 +183,7 @@ function Records({ file, selected, onReset }: { file: Dataset; selected: number;
             return <li key={number}>
               <a href={prefix(file) + number} aria-current={current === number ? "true" : undefined}>
                 <span><strong>{title(row)}</strong>
-                  <small>{row.nct_id ? `${row.nct_id} · ${row.query}` : row.cas ? `CAS ${row.cas}` : row.slug}</small>
+                  <small>{row.nct_id ? `${row.nct_id} · ${row.query ?? (Array.isArray(row.compounds) ? row.compounds.join(", ") : "")}` : row.cas ? `CAS ${row.cas}` : row.slug}</small>
                 </span>
                 <Arrow />
               </a>
@@ -243,23 +249,23 @@ export function DatasetBrowser({ files }: { files: Dataset[] }) {
     {open && <>
       <div className={styles.heading}>
         <h2 id="browser-title">Browse records</h2>
-        <label>Snapshot
+        {dates.length === 1 ? <time dateTime={file.snapshot}>{file.snapshot}</time> : <label>Snapshot
           <select value={file.snapshot} onChange={event => {
             const dated = files.filter(item => item.snapshot === event.target.value);
             reset();
             setFile(dated.find(item => item.id === file.id) ?? dated[0]);
           }}>{dates.map(date => <option key={date}>{date}</option>)}</select>
-        </label>
+        </label>}
         <a href="#data-title" aria-label="Close record browser" title="Close record browser">
           <svg className="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6" /></svg>
         </a>
       </div>
-      <div className={styles.datasets} role="group" aria-label="Choose dataset">
+      {datasets.length > 1 && <div className={styles.datasets} role="group" aria-label="Choose dataset">
         {datasets.map(item => <button key={item.id} type="button" aria-pressed={item.url === file.url}
           onClick={() => { reset(); setFile(item); }}>
           {names[item.id] ?? item.title} <span>{item.rowCount}</span>
         </button>)}
-      </div>
+      </div>}
       {invalid ? <div className={styles.message}>
         <p role="alert">This link does not match a published record.</p>
         <button type="button" onClick={reset}>Browse all records</button>

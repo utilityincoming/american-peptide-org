@@ -158,3 +158,101 @@ Zenodo metadata draft. It makes no network requests. Review the draft and reuse
 rights, check for an existing deposit, and use Zenodo's new-version workflow for
 subsequent snapshots. Only cite a version DOI after checking the published record
 and its files. A repository release DOI applies to the full archive.
+
+## Five-name interventional study cohort
+
+`/data/trial-cohort` has an independent release date. It leaves the fixed
+25-row trials index and its scheduled refresh unchanged. The first release
+uses the same five generic names so the research question stays explicit.
+It is a cross-sectional description of registry records. It cannot measure
+clinical benefit, identify all studies of each drug, or represent the peptide
+industry. Comparators count. Brand-only labels, development codes, spelling
+variants and mixed labels containing a control marker can be missed.
+
+### Reproduce the 16 December 2026 cohort
+
+Run these from the repository root, with the Python dependencies from
+`scripts/requirements.txt` installed. Use a fresh directory outside the site.
+
+```sh
+python3 scripts/test_trial_cohort.py
+python3 scripts/trial_cohort.py --source public/data/trial-cohort/2026-12-16/source.json --output ../cohort-replay
+diff -qr public/data/trial-cohort/2026-12-16 ../cohort-replay
+```
+
+Omit `--source` to fetch a new candidate release in a new directory. The
+collector follows all API v2 page tokens and checks the count and registry
+version. Published files are immutable. Review the resulting files and
+screening changes before linking a new version. The site build is offline.
+After building, `python3 scripts/check-export.py` repeats screening from
+the frozen API fields and verifies the rows, summaries, citations and hashes.
+
+- `source.json` contains the requested fields from all pages, the exact query,
+  page sizes, registry timestamp and retrieval time. On the same registry
+  version, individual searches with each name in `query.intr` and the same
+  study type returned 670 semaglutide, 266 tirzepatide, 10 bremelanotide,
+  21 tesamorelin and 159 teriparatide hits. Their union matched all 1,075 IDs.
+- `screening.json` assigns one decision per NCT ID. An eligible match takes
+  precedence. Otherwise the code records the last successful screening step
+  (no whole generic name, wrong type, or control label). See the manifest for
+  the exact rule. A duplicated NCT ID across API pages fails the build so an
+  unstable query cannot silently drop a study.
+- `cohort.json`, `cohort.csv` and `cohort.parquet` have one row per included
+  NCT ID sorted by ID. List cells in CSV are JSON arrays. Use the matched
+  intervention labels to review individual cases before interpreting drug roles.
+- `summary.json` counts unique studies by first public posting year, combined
+  phase and status. The current year ends at the registry cutoff. First posting
+  differs from study initiation. Compound and MeSH groups overlap. Count each
+  NCT ID once per group. Missing MeSH tags stay separate. Registry statuses
+  and condition coding may change in later releases.
+- `manifest.json` gives field definitions, source terms, version and SHA-256
+  digests. Credit ClinicalTrials.gov and the American Peptide Project and
+  retain the extraction date and upstream record links when reusing this work.
+
+## Peptide research 2026
+
+The report at `/reports/peptide-research-2026` draws on the frozen December 16
+cohort. Its year and share charts use January 1 through December 16 in every year.
+The other charts cover all 899 studies. Condition groups overlap and count
+registry MeSH labels. Combined phases are single categories.
+
+Run `python3 scripts/peptide_report.py` on Linux with ReportLab, Poppler
+(`pdftoppm`) and Liberation fonts installed to regenerate the one-page PDF,
+PNG figures, CSV and chart JSON. Then run `python3 scripts/report_kit.py` to refresh the downloadable ZIP. The site build uses the checked-in files.
+The export check independently verifies chart values against cohort data.
+Treat this report as a dated edition. Preserve the cutoff and denominators
+when reusing the graphics.
+
+
+### Registry benchmark and revision policy
+
+The denominator is the count of all interventional records first posted to
+ClinicalTrials.gov within the same dates, including cohort members. The
+registry API version and data timestamp match the cohort. The denominator
+is contextual. It includes unrelated fields and does not control for changes
+in coverage, registration practices, geography or phase mix. The cohort
+counts studies naming compounds, including comparators. These descriptive
+counts carry selection and classification uncertainty. A sampling confidence
+interval would not capture those errors.
+
+Run `python3 scripts/report_benchmark.py` to replay the frozen query totals
+and study rows offline before rebuilding the figures. See
+`public/reports/2026/registry-counts.json` for the exact API requests and
+counts. The original collection used `--freeze`, which refuses to overwrite
+the file or mix registry versions. To validate each cumulative window in
+2025 and 2026, the collector also queried nonoverlapping July through
+September, October through November, and December 1 through 16 intervals.
+The four windows are sensitivity checks chosen after seeing the year-to-date
+result. They are not independent replications.
+
+Compute share as 10,000 times the cohort count divided by the registry count.
+Compute relative changes from unrounded shares. The study mix columns split
+the numerator into four mutually exclusive groups by the presence of the
+two most common names. The phase columns use exact single phase labels.
+Studies with other or combined phase labels remain in the denominator.
+
+For a full-year edition, freeze both inputs together after December 31.
+Recompute all comparison years through December 31 using the same five names
+and screen. Reconcile any retrospective changes to IDs or classifications
+against the preserved December 16 edition. Publish under a separate dated
+version and document changes before comparing editions.

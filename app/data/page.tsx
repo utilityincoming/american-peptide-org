@@ -42,6 +42,7 @@ export default function DataPage() {
             </svg>
             Browse records
           </a>
+          <Link href="/data/trial-cohort">Trial cohort</Link>
           <a href="#downloads">Downloads <svg className="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 20h16" /></svg></a>
         </div>
       </div>
@@ -111,7 +112,7 @@ export default function DataPage() {
       {dataset.id === "compounds" && <p><Link className="action" href={compoundHistoryPath}>Compound identity release history</Link></p>}
       <p>{dataset.rowCount} rows · Snapshot <time dateTime={dataset.snapshot}>{dataset.snapshot}</time> · <a href={dataset.license}>CC BY 4.0</a></p>
       {dataset.id === "pk-half-lives" && <p><Link href="/data/claims/pk-half-lives">These rows as Evidence Tier claims</Link>, with FDA label sources and a table cross-check</p>}
-      {dataset.id === "trials-index" && <p>A fixed set of studies, five per query term when first chosen, re-queried by NCT ID at each snapshot. Not a complete trials database. Re-query <a href="https://clinicaltrials.gov/">ClinicalTrials.gov</a> before citing a status.</p>}
+      {dataset.id === "trials-index" && <p>A fixed set of studies, five per query term when first chosen, re-queried by NCT ID at each snapshot. Not a complete trials database. Re-query <a href="https://clinicaltrials.gov/">ClinicalTrials.gov</a> before citing a status. For the expanded study set, see the <Link href="/data/trial-cohort">five-compound trial cohort</Link>.</p>}
       <div className="table-scroll" tabIndex={0} role="region" aria-label={`${dataset.title} downloads`}><table className="file-table">
         <thead><tr><th scope="col">Download</th><th scope="col">SHA-256</th></tr></thead>
         <tbody>{Object.entries(dataset.files).map(([format, file]) =>

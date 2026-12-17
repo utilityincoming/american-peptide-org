@@ -1,6 +1,10 @@
 import { CURRENT_SCHEMA, DATASET_SNAPSHOT, releases, releasePath } from "./releases";
 
+import { cohortDate, cohortPath, cohortTitle, reportPath, reportTitle } from "./trial-cohort";
+
 const titles = {
+  [cohortPath]: cohortTitle,
+  [reportPath]: reportTitle,
   "/": "American Peptide public methods",
   "/standards/evidence-tier": "Evidence Tier Schema release index",
   "/standards/evidence-tier/v0.1": "Evidence Tier Schema",
@@ -34,6 +38,14 @@ export type SchemaSelection = { from?: string; to: string };
 
 // The browser needs only the selected record's key and display labels.
 export function citationReference(path: string, selected?: SchemaSelection, snapshot = DATASET_SNAPSHOT) {
+  if (path === reportPath) return {
+    title: reportTitle, key: "peptide-research-2026", version: cohortDate, versions: cohortDate,
+    snapshot: cohortDate, dataset: "",
+  };
+  if (path === cohortPath) return {
+    title: cohortTitle, key: `trial-cohort--${cohortDate}`, version: cohortDate, versions: cohortDate,
+    snapshot: cohortDate, dataset: "trial-cohort",
+  };
   const dataset = path.startsWith("/data#") ? path.slice("/data#".length) : "";
   if (!Object.hasOwn(titles, path) && !Object.hasOwn(datasetTitles, dataset)) return null;
   const patch = releases.find(({ version }) => path === releasePath(version));

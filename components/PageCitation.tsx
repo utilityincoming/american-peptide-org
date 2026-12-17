@@ -5,7 +5,8 @@ import { SITE, SITE_NAME } from "@/lib/site";
 import { usePathname } from "next/navigation";
 import { citationReference, citationFile } from "@/lib/citation-links";
 import { useSchemaSelection } from "./useSchemaSelection";
-import { DATASET_SNAPSHOT, EVIDENCE_ROOT } from "@/lib/releases";
+import { cohortPath, reportPath } from "@/lib/trial-cohort";
+import { EVIDENCE_ROOT } from "@/lib/releases";
 
 // Keep printed comparisons and validator views tied to the selected releases.
 // Only include recognized release parameters, never arbitrary search strings.
@@ -33,7 +34,7 @@ export default function PageCitation() {
       <a href={citationFile(record.key, "bib")} download>Cite this page (BibTeX)</a>
       <a href={citationFile(record.key, "ris")} download>RIS</a>
       <a href={citationFile(record.key, "json")}>DataCite metadata</a>
-      <span>Schema {record.versions} · Snapshot {DATASET_SNAPSHOT}</span>
+      <span>{path !== cohortPath && path !== reportPath && `Schema ${record.versions} · `}Snapshot {record.snapshot}</span>
     </p>
   );
 }

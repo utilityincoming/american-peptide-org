@@ -18,3 +18,5 @@ public/cite/records/
 packages/*/dist
 
 /.export-mirror.json
+
+__pycache__/

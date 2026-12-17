@@ -440,6 +440,31 @@ try {
   await preview.getByRole("link", { name: "Close record browser" }).click();
   await preview.waitFor({ state: "hidden", timeout: 3000 });
 
+  await page.getByRole("link", { name: "Trial cohort", exact: true }).click();
+  await page.getByRole("link", { name: "Browse studies" }).click();
+  await recordSearch.fill("NCT03951753");
+  assert.equal(await trials.count(), 1);
+  await trials.first().click();
+  await details.getByText("semaglutide, tirzepatide", { exact: true }).waitFor({ timeout: 3000 });
+  assert.equal(await details.getByRole("link", { name: "ClinicalTrials.gov", exact: true }).getAttribute("href"),
+    "https://clinicaltrials.gov/study/NCT03951753");
+  assert.ok(page.url().includes("/data/trial-cohort#record-"));
+  await page.reload({ waitUntil: "networkidle" });
+  await details.getByText("NCT03951753", { exact: true }).waitFor({ timeout: 3000 });
+  assert.equal(await details.getByText("Earlier snapshot").count(), 0);
+
+  await page.goto(origin + "/reports/peptide-research-2026", { waitUntil: "networkidle" });
+  const charts = JSON.parse(readFileSync("out/reports/2026/figures.json", "utf8")).charts;
+  for (const chart of charts) {
+    const control = page.getByRole("button", { name: chart.label, exact: true });
+    await control.click();
+    assert.equal(await control.getAttribute("aria-pressed"), "true");
+    assert.deepEqual(await page.locator("[data-series] strong").allTextContents(),
+      chart.bars.map(bar => String(bar.count)));
+    assert.equal(await page.getByText("Download chart (PNG)").getAttribute("href"),
+      `/reports/2026/${chart.key}.png`);
+  }
+
   await page.setViewportSize({ width: 675, height: 975 });
   await page.emulateMedia({ media: "print" });
   for (const path of ["/standards/evidence-tier/compare?from=0.1.1&to=0.1.0", "/data/claims/pk-half-lives"]) {

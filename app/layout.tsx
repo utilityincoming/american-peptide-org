@@ -70,6 +70,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                     {NAV.filter(({ href }) => href !== "/about").map(({ href, label }) => (
                       <li key={href}><Link prefetch={false} href={href}>{label}</Link></li>
                     ))}
+                    <li><Link prefetch={false} href="/reports/peptide-research-2026">2026 research report</Link></li>
                     <li><Link prefetch={false} href="/cite">Citation guide</Link></li>
                   </ul>
                 </nav>
@@ -84,7 +85,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 </nav>
               </div>
               <div className="footer-meta">
-                <p>© 2027 AmericanPeptide.org</p>
+                <p>© {new Date().getUTCFullYear()} AmericanPeptide.org</p>
                 <PageCitation />
               </div>
             </div>

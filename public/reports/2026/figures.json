@@ -1,0 +1,177 @@
+{
+  "sha256": "e5ee696609b03942e5e2da4e192237647aefd3f94cb6d09dbc405ce78595a723",
+  "charts": [
+    {
+      "key": "share",
+      "label": "Share",
+      "title": "Cohort studies per 10,000 postings",
+      "scope": "All interventional first postings · January 1 through December 16 each year",
+      "bars": [
+        {
+          "label": "2020",
+          "count": 12.77
+        },
+        {
+          "label": "2021",
+          "count": 19.71
+        },
+        {
+          "label": "2022",
+          "count": 20.51
+        },
+        {
+          "label": "2023",
+          "count": 27.7
+        },
+        {
+          "label": "2024",
+          "count": 30.23
+        },
+        {
+          "label": "2025",
+          "count": 42.76
+        },
+        {
+          "label": "2026",
+          "count": 43.86
+        }
+      ]
+    },
+    {
+      "key": "years",
+      "label": "Year",
+      "title": "Studies first posted by year",
+      "scope": "January 1 through December 16 each year · Five selected peptide names",
+      "bars": [
+        {
+          "label": "2020",
+          "count": 32
+        },
+        {
+          "label": "2021",
+          "count": 51
+        },
+        {
+          "label": "2022",
+          "count": 56
+        },
+        {
+          "label": "2023",
+          "count": 78
+        },
+        {
+          "label": "2024",
+          "count": 93
+        },
+        {
+          "label": "2025",
+          "count": 130
+        },
+        {
+          "label": "2026",
+          "count": 175
+        }
+      ]
+    },
+    {
+      "key": "compounds",
+      "label": "Compound",
+      "title": "Studies by compound",
+      "scope": "All 899 studies · 24 studies name multiple compounds · Comparators count",
+      "bars": [
+        {
+          "label": "Semaglutide",
+          "count": 554
+        },
+        {
+          "label": "Tirzepatide",
+          "count": 222
+        },
+        {
+          "label": "Teriparatide",
+          "count": 122
+        },
+        {
+          "label": "Tesamorelin",
+          "count": 15
+        },
+        {
+          "label": "Bremelanotide",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "key": "phases",
+      "label": "Phase",
+      "title": "Studies by registered phase",
+      "scope": "All 899 studies · Each combined phase stays in one group",
+      "bars": [
+        {
+          "label": "Phase 3",
+          "count": 232
+        },
+        {
+          "label": "Phase 2",
+          "count": 220
+        },
+        {
+          "label": "Phase 4",
+          "count": 190
+        },
+        {
+          "label": "Phase 1",
+          "count": 150
+        },
+        {
+          "label": "Not applicable",
+          "count": 67
+        },
+        {
+          "label": "Phase 2 / Phase 3",
+          "count": 17
+        },
+        {
+          "label": "Phase 1 / Phase 2",
+          "count": 13
+        },
+        {
+          "label": "Early phase 1",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "key": "conditions",
+      "label": "Condition",
+      "title": "Most frequent condition tags",
+      "scope": "Top six MeSH tags · 828 studies have tags · A study can have several",
+      "bars": [
+        {
+          "label": "Obesity",
+          "count": 319
+        },
+        {
+          "label": "Diabetes Mellitus, Type 2",
+          "count": 245
+        },
+        {
+          "label": "Overweight",
+          "count": 142
+        },
+        {
+          "label": "Diabetes Mellitus",
+          "count": 91
+        },
+        {
+          "label": "Osteoporosis",
+          "count": 64
+        },
+        {
+          "label": "Weight Loss",
+          "count": 42
+        }
+      ]
+    }
+  ]
+}
