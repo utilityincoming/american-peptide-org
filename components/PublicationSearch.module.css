@@ -16,6 +16,14 @@
   padding: 0.3rem 0.8rem;
 }
 .trigger:hover, .panel button:hover { background: var(--accent-soft); border-color: var(--brand-primary); }
+.trigger {
+  color: var(--text-secondary);
+  background: transparent;
+  border-color: transparent;
+  font-size: 0.95rem;
+  padding-inline: 0.45rem;
+}
+.trigger:hover { color: var(--text-primary); background: var(--accent-soft); border-color: transparent; }
 @media (scripting: none) { .trigger { display: none; } }
 @container (max-width: 63rem) {
   .trigger { padding: 0; }

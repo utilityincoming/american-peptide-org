@@ -40,7 +40,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <div className="shell">
           <header className="top">
             <Link href="/" className="brand">
-              <img src="/favicon.svg" width="44" height="44" alt="" />
+              <img src="/favicon.svg" width="32" height="32" alt="" />
               <strong>American Peptide</strong>
               <span>standards &amp; methods</span>
             </Link>
