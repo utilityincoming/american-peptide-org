@@ -38,6 +38,7 @@ const featured = [EVIDENCE_ROOT, "/methods", "/data", "/cite", "/changelog", "/e
 const publications = [
   ...featured.map(publication),
   ...paths.filter(path => !featured.includes(path)).map(publication),
+  entry("/news/2026-trial-benchmark", "More studies, a small shift in registry share", "Project", "news announcement 2026 press"),
   entry("/about", "About the American Peptide Project", "Project", "license licensing reuse"),
   entry("/data/compound-history", "Compound identity release history", "Data", "snapshots checksum"),
   entry("/data/claims/pk-half-lives", "Half-life claims", "Data", "half lives"),

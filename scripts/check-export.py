@@ -96,7 +96,7 @@ class Page(HTMLParser):
         for prefix in ("og", "twitter"):
             self.check_preview(prefix)
         if self.meta["og:type"] == "article":
-            articles = [item for item in self.structured_data if item.get("@type") == "TechArticle"]
+            articles = [item for item in self.structured_data if item.get("@type") in ("TechArticle", "NewsArticle")]
             assert len(articles) == 1, self.path
             article = articles[0]
             assert article["url"] == self.meta["canonical"] and article["headline"], self.path

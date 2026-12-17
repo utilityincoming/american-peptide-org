@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
   return [
     ...publications,
+    { url: `${SITE}/news/2026-trial-benchmark`, lastModified: "2026-12-17" },
     { url: `${SITE}/about` },
     { url: `${SITE}${compoundHistoryPath}` },
     { url: `${SITE}/data/claims/pk-half-lives`, lastModified: "2026-12-13" },

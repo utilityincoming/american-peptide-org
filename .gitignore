@@ -20,3 +20,4 @@ packages/*/dist
 /.export-mirror.json
 
 __pycache__/
+!public/fb50ec45a215d53f7a40ba8c134022ad.txt
