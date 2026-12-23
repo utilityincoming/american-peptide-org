@@ -113,8 +113,8 @@ export default function ChangelogPage() {
           <ul>
             <li id="dataset-2026-12-24">
               Released dataset snapshot 2026-12-24. <code>fda_approved</code> now has a stated meaning: true if the FDA
-              has ever approved a product for the entry, including products since discontinued. Under{" "}
-              <a href="/errata#e-005">E-005</a>, sermorelin and gonadorelin change to <code>true</code>.
+              has ever approved a product containing the entry, alone or in combination, including products since
+              discontinued. Under <a href="/errata#e-005">E-005</a>, sermorelin, gonadorelin and cagrilintide change to <code>true</code>.
             </li>
             <li>
               The <a href="/data/sources/fda-approvals-2026-12-23-r2.json">approval evidence</a> gives the marketing

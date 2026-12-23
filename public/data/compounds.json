@@ -234,8 +234,8 @@
       "cas": "1415456-99-3",
       "pubchem_cid": 171397054,
       "uniprot_id": null,
-      "fda_approved": false,
-      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_approved": true,
+      "fda_approval_source_url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220573",
       "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "Fatty-acid acylation",

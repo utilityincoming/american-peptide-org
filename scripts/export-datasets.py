@@ -26,7 +26,7 @@ DATASETS = [
         ("cas", STRING, "CAS registry identifier"),
         ("pubchem_cid", INTEGER, "PubChem compound identifier"),
         ("uniprot_id", STRING, "UniProt accession"),
-        ("fda_approved", BOOLEAN, "True if the FDA has ever approved a product for this entry, including products since discontinued"),
+        ("fda_approved", BOOLEAN, "True if the FDA has ever approved a product containing this entry, alone or in combination, including products since discontinued"),
         ("fda_approval_source_url", STRING, "Drugs@FDA application behind fda_approved, or the Drugs@FDA data files page if no product is listed"),
         ("fda_checked_at", STRING, "Date the approval flag was checked, YYYY-MM-DD"),
         ("synthetic_features", LIST, "Catalog synthesis feature labels"),

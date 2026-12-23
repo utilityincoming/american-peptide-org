@@ -9,15 +9,15 @@
     "files": {
       "json": {
         "url": "/data/2026-12-24/compounds.json",
-        "sha256": "a1c3cb5984612daaf2b7771d0ef8477adecf5ed39a9506dbbad034fd2b774cb8"
+        "sha256": "37fd41d4e3de91f13c315a28306d4ded0f797089227e4b045e3d086329838d21"
       },
       "csv": {
         "url": "/data/2026-12-24/compounds.csv",
-        "sha256": "7bd478efc5e29b8867548061e901cde1587e97232efc5fbf5827b6c0428b5ad1"
+        "sha256": "98b210a275557503ca26677f2e1d466fe39ef9661f8d1aceb97f2415e419db9f"
       },
       "parquet": {
         "url": "/data/2026-12-24/compounds.parquet",
-        "sha256": "b83be8342de88b247a0dab8c7a6fb99103a83be16b6f3eb37b0ac38ccc9d79fb"
+        "sha256": "3d8f120a133b0649f11c9b212c98e879da04fce84ec3e74fde20351984acdab7"
       }
     },
     "rowSchema": {
@@ -109,7 +109,7 @@
         },
         "fda_approved": {
           "type": "boolean",
-          "description": "True if the FDA has ever approved a product for this entry, including products since discontinued"
+          "description": "True if the FDA has ever approved a product containing this entry, alone or in combination, including products since discontinued"
         },
         "fda_approval_source_url": {
           "type": "string",

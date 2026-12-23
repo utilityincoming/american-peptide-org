@@ -3,7 +3,7 @@
   "checked_at": "2026-12-23",
   "source": "https://www.fda.gov/media/89850/download",
   "source_page": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
-  "note": "Matched on active ingredient. Applications lists NDAs and BLAs; abbreviated applications are counted. fda_approved is true if any product was ever approved, including products since discontinued. Discontinued is the Drugs@FDA marketing status and does not say why a product left the market.",
+  "note": "Matched on active ingredient. Applications lists NDAs and BLAs; abbreviated applications are counted. fda_approved is true if any product containing the entry was ever approved, alone or in combination, including products since discontinued.  Discontinued is the Drugs@FDA marketing status and does not say why a product left the market.",
   "records": [
     {
       "slug": "semaglutide",
@@ -173,12 +173,24 @@
     },
     {
       "slug": "cagrilintide",
-      "fda_approved": false,
-      "drugs_at_fda": "not listed",
-      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
-      "applications": [],
-      "generic_applications": 0,
-      "note": "Approved only in fixed combination with semaglutide (GLEMWAY, NDA 220573), listed here as cagrisema. No cagrilintide-only product."
+      "fda_approved": true,
+      "drugs_at_fda": "marketed",
+      "source_url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220573",
+      "applications": [
+        {
+          "number": "220573",
+          "type": "NDA",
+          "sponsor": "NOVO NORDISK INC",
+          "approved": "2026-12-17",
+          "brands": [
+            "GLEMWAY"
+          ],
+          "marketing_status": [
+            "Prescription"
+          ]
+        }
+      ],
+      "generic_applications": 0
     },
     {
       "slug": "cagrisema",
