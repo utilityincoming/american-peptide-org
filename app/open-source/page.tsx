@@ -5,8 +5,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Open source",
-  description: "Reference modules for the American Peptide calculators and the evidence-tier JSON Schema.",
+  title: "Open-source peptide calculators",
+  description: "Run the peptide calculator examples, download the TypeScript modules and check the Evidence Tier JSON Schema. Each release links to its method and license.",
   alternates: { canonical: "/open-source" },
 };
 
@@ -24,8 +24,8 @@ export default function OpenSourcePage() {
         <code>packages/calculators</code> is dependency-free TypeScript: <code>reconstitution.ts</code>,{" "}
         <code>blend.ts</code>, <code>blend-screen.ts</code>, and <code>pharmacokinetics.ts</code>. The screen module
         records the application source revision it was checked against.
-        License: MIT. The written method, including edge cases the types do not express, is under{" "}
-        <Link href="/methods">/methods</Link>.
+        The modules use the MIT license. See the <Link href="/methods">calculator methods</Link> for assumptions
+        and edge cases.
       </p>
       <pre className="formula">{`node --test packages/calculators/calculators.test.ts`}</pre>
       <p>
@@ -36,7 +36,7 @@ export default function OpenSourcePage() {
       {methods.map((method) => <section key={method.id} id={method.id}>
         <h3>{method.title}</h3>
         <p><a href={calculatorSource(method.id)} download>Download {method.id}.ts</a>{" · "}
-          <Link href={`/methods/${method.id}`}>Method</Link>{" · "}
+          <Link href={`/methods/${method.id}`}>{method.title} method</Link>{" · "}
           <a href={`${REPO}/blob/${METHODS_REVISION}/app/methods/${method.id}/page.tsx`}>Revision <code>{METHODS_REVISION.slice(0, 12)}</code></a>{" · "}
           <a href={`/calculators/${METHODS_REVISION}/LICENSE`}>License</a>
         </p>
@@ -53,9 +53,6 @@ export default function OpenSourcePage() {
         without <code>scope</code>. The same files are served at:
       </p>
       <ul>
-        <li>
-          <a href="/standards/evidence-tier/0.1.1/schema.json">/standards/evidence-tier/0.1.1/schema.json</a>
-        </li>
         <li>
           <a href="/standards/evidence-tier/0.1.1/schema.json">/standards/evidence-tier/0.1.1/schema.json</a>
         </li>

@@ -7,6 +7,7 @@ import tools from "@/components/ResearchTools.module.css";
 import { citation, citationFile } from "@/lib/citations";
 import { cohortMetadata } from "@/lib/distribution";
 import { publicationMetadata } from "@/lib/publication-metadata";
+import { PROJECT_NAME } from "@/lib/site";
 import { longDate } from "@/lib/releases";
 import { cohortDate, cohortDir, cohortPath } from "@/lib/trial-cohort";
 import manifest from "@/public/data/trial-cohort/2026-12-16/manifest.json";
@@ -14,7 +15,7 @@ import summary from "@/public/data/trial-cohort/2026-12-16/summary.json";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
-  title: "Peptide trial cohort",
+  title: "Peptide clinical trial dataset",
   description: cohortMetadata.description,
   ...publicationMetadata(cohortPath, "og-data.png"),
 };
@@ -34,14 +35,15 @@ export default function CohortPage() {
     }) }} />
     <header className="library-intro">
       <div>
-        <p className="kicker">Research data · {longDate(cohortDate)}</p>
-        <h1 id="data-title" className="page-title">Peptide trial cohort</h1>
+        <p className="kicker">{PROJECT_NAME} · <time dateTime={cohortDate}>{longDate(cohortDate)}</time></p>
+        <h1 id="data-title" className="page-title">Peptide clinical trial dataset</h1>
         <p className="lede">Explore {file.rowCount} interventional studies from ClinicalTrials.gov
           across five peptide names. Each study has one row, even when it names several compounds.</p>
         <div className="hero-links">
           <a href="#records">Browse studies</a>
           <a href={`${cohortDir}/cohort.csv`} download>Download CSV</a>
           <a href="#methods">Methods</a>
+          <a href="#cite">Cite the dataset</a>
         </div>
       </div>
       <figure className={`${visual.panel} ${styles.chart}`}>
@@ -72,7 +74,14 @@ export default function CohortPage() {
         </ul>
         <p>This screen misses studies listed only by brand name or development code. A drug can qualify as a comparator.
           Registration counts cannot establish treatment effects or the size of the entire peptide research field.</p>
-        <h2>Reading the data</h2>
+        <h2>How to read a trial record</h2>
+        <p>
+          Look up <code>NCT03951753</code> in the <a href="#records">study browser</a> and compare
+          the <a href="https://clinicaltrials.gov/study/NCT03951753">original registry record</a>.
+          The title names tirzepatide, but the interventions include semaglutide too. Both names count in the chart.
+          See <Link href="/standards/evidence-tier/examples#clinical-trials">how to classify the evidence</Link> before
+          making a claim about results.
+        </p>
         <p>Explore the charts in our <Link href="/reports/peptide-research-2026">2026 research report</Link>.</p>
         <p>Use the NCT ID to count studies. First posting dates measure when records became public.
           The {cohortDate.slice(0, 4)} calendar year is incomplete. Combined phases stay together.</p>
@@ -96,7 +105,7 @@ export default function CohortPage() {
             screening: "Decision for each NCT ID", summary: "Counts by year, phase and condition",
           }).map(([name, label]) => <li key={name}><a href={`${cohortDir}/${name}.json`}>{label}</a></li>)}
         </ul>
-        <h2>Cite this cohort</h2>
+        <h2 id="cite">Cite this cohort</h2>
         <CitationCard text={record.text}>
           <a href={citationFile(record.key, "bib")} download>BibTeX</a>
           <a href={citationFile(record.key, "ris")} download>RIS</a>

@@ -12,13 +12,16 @@ function entry(path: string, title: string, category: Category, keywords = "") {
 }
 
 const aliases: Record<string, string> = {
-  "/reports/peptide-research-2026": "report trials registry charts press research year phase",
+  "/reports/peptide-research-2026": "report peptide trials registry statistics charts press research year phase benchmark",
   "/cite": "citations bibtex datacite metadata",
   "/errata": "corrections e-001 e-002 e-003 e-004",
   "/changelog": "release notes versioning updates",
-  "/data/trial-cohort": "clinicaltrials.gov trials registry interventional studies semaglutide tirzepatide bremelanotide tesamorelin teriparatide",
-  "/data": "downloads snapshots csv json parquet",
-  "/methods/pharmacokinetics": "pk",
+  "/data/trial-cohort": "clinicaltrials.gov clinical trials database registry interventional studies semaglutide tirzepatide bremelanotide tesamorelin teriparatide",
+  "/data": "exports downloads snapshots csv json parquet",
+  "/methods/pharmacokinetics": "pk half life peptide calculator elimination single compartment single-compartment",
+  "/methods/reconstitution": "concentration dilution units",
+  "/methods/averagine": "peptide isotope pattern envelope glutathione molecular formula",
+  [EVIDENCE_ROOT + "/examples"]: "evidence tier schema examples clinical trial classification provenance",
   [EVIDENCE_ROOT + "/validate"]: "validate json",
   [EVIDENCE_ROOT + "/compare"]: "compare changes differences",
 };

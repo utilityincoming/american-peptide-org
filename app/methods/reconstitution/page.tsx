@@ -1,3 +1,4 @@
+import { publicationTitles } from "@/lib/citation-links";
 import { publicationMetadata } from "@/lib/publication-metadata";
 import { PublicationDiagram } from "@/components/PublicationDiagram";
 import { MethodSchema } from "@/components/MethodSchema";
@@ -7,11 +8,14 @@ import Link from "next/link";
 import { SectionNav } from "@/components/SectionNav";
 import { COM } from "@/lib/site";
 
+const path = "/methods/reconstitution";
+const title = publicationTitles[path];
+
 export const metadata: Metadata = {
-  title: "Reconstitution method",
+  title,
   description:
-    "Dilution math for the American Peptide reconstitution calculator: formulas, U-100 units, assumptions, and edge cases.",
-  ...publicationMetadata("/methods/reconstitution", "og-methods.png", "article"),
+    "See how the peptide reconstitution calculator converts mass and volume to concentration. Check the formulas, worked example and limits of the U-100 scale.",
+  ...publicationMetadata(path, "og-methods.png", "article"),
 };
 
 export default function Page() {
@@ -20,13 +24,16 @@ export default function Page() {
       <header className="prose">
         <MethodSchema id="reconstitution" />
         <p className="breadcrumb kicker"><Link href="/methods">Methods</Link> <span aria-hidden="true">/</span> <span className="pill">Reference tier</span></p>
-        <h1>Reconstitution</h1>
-        <MethodIllustration id="reconstitution" />
-        <p className="meta actions">
-          <a href={`${COM}/tools/reconstitution-calculator`}>Open the interactive reconstitution calculator on AmericanPeptide.com</a>
-          {" · "}
-          Module: <code>packages/calculators/reconstitution.ts</code>
+        <h1>{title}</h1>
+        <p className="lede">
+          The calculator divides the stated mass by the solution volume to find concentration.
+          This page explains the arithmetic and its assumptions. It cannot determine a safe dose.
         </p>
+        <div className="hero-links">
+          <a href={`${COM}/tools/reconstitution-calculator`}>Open calculator on AmericanPeptide.com</a>
+          <a href="#worked-example">See the worked example</a>
+        </div>
+        <MethodIllustration id="reconstitution" />
       </header>
       <SectionNav
         items={[
@@ -60,6 +67,11 @@ export default function Page() {
           A 5 mg vial is 5000 mcg. Dose 250 mcg. Diluent 2 mL. Concentration is 2500 mcg/mL, which is 250 mcg per 0.1 mL.
           Draw volume is 0.1 mL, or 10 units. The vial mass holds 20 doses. Solving for a 10-unit draw returns 2 mL.
         </p>
+        <p>
+          To check the concentration step on its own, try the{" "}
+          <Link href="/open-source#reconstitution">open-source example with arbitrary units</Link>.
+          It runs the same calculation in <code>packages/calculators/reconstitution.ts</code>.
+        </p>
         <h2 id="assumptions">Assumptions</h2>
         <ul>
           <li>The powder dissolves completely and the solution is uniform. No adsorption to the vial or stopper.</li>
@@ -83,7 +95,8 @@ export default function Page() {
           in the vial.
         </p>
         <p className="actions">
-          <Link href="/methods">All methods</Link>
+          <Link href="/methods">All methods</Link>{" · "}
+          <Link href="/standards/evidence-tier/examples">How to check a source claim</Link>
         </p>
       </div>
     </article>

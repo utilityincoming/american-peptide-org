@@ -11,7 +11,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Evidence Tier Schema",
-  description: "Version index for the American Peptide Evidence Tier Schema.",
+  description: "Trace peptide research claims to their sources with the Evidence Tier Schema. Compare releases, download the JSON Schema and review worked examples.",
   ...publicationMetadata("/standards/evidence-tier", "og-evidence.png"),
 };
 
@@ -27,8 +27,12 @@ export default function StandardsIndex() {
           <p className="kicker">Standard</p>
           <h1 className="page-title">Evidence Tier Schema</h1>
           <p className="lede">
-            A claim-level provenance standard for peptide reference data. A tier says where a number came from. It does not say how confident the prose
-            sounds, and it is not a study-design ladder.
+            Each tier tells you where a claim came from. Use the standard to record the source, scope
+            and retrieval date of a value, then check whether the source supports the claim.
+          </p>
+          <p className="hero-links">
+            <Link href="/standards/evidence-tier/examples">See worked evidence examples</Link>
+            <Link href="/data/claims/pk-half-lives">Check half-life sources</Link>
           </p>
         </div>
         <SectionHero name="evidence" />
@@ -65,8 +69,8 @@ export default function StandardsIndex() {
         </Link>
         <Link href="/standards/evidence-tier/examples" className="card">
           <p className="kicker">Worked records</p>
-          <h2>Example claims</h2>
-          <p>A vendor price, where the 30-day kind override wins, and a rodent half-life that a human figure cannot supersede.</p>
+          <h2>Evaluate a research claim</h2>
+          <p>Distinguish trial registration from human outcomes and check the scope and freshness of a source.</p>
         </Link>
         <Link href="/standards/evidence-tier/feedback" className="card">
           <p className="kicker">Public draft</p>

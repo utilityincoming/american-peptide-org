@@ -2,17 +2,18 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CitationCard } from "@/components/CitationTools";
 import tools from "@/components/ResearchTools.module.css";
-import { citation, citationFile } from "@/lib/citations";
-import { cohortDir, cohortPath, reportPath, reportTitle } from "@/lib/trial-cohort";
-import { SITE, publisher } from "@/lib/site";
+import { citation, citationFile, citationLicense } from "@/lib/citations";
+import { cohortDate, cohortDir, cohortPath, reportPath, reportTitle } from "@/lib/trial-cohort";
+import { PROJECT_NAME, SITE, publisher } from "@/lib/site";
 import periods from "@/public/reports/2026/benchmark.json";
 import { Figures } from "./Figures";
 import styles from "./report.module.css";
 
-const description = "Studies naming at least one of five peptides accounted for 43.86 per 10,000 interventional first postings through December 16, 2026, up from 42.76 a year earlier.";
-const images = [{ url: "/reports/2026/share.png", type: "image/png", width: 2340, height: 1380, alt: description }];
+const description = "From January 1 to December 16, 2026, ClinicalTrials.gov posted 175 new interventional studies naming at least one of five peptides. Compare 2025 and 2026.";
+const chartAlt = "The five-peptide cohort rose from 42.76 to 43.86 per 10,000 interventional first postings between 2025 and 2026, through December 16 each year.";
+const images = [{ url: "/reports/2026/share.png", type: "image/png", width: 2340, height: 1380, alt: chartAlt }];
 export const metadata: Metadata = {
-  title: reportTitle, description, alternates: { canonical: reportPath },
+  title: "Peptide research statistics 2026", description, alternates: { canonical: reportPath },
   openGraph: { type: "website", url: reportPath, images },
   twitter: { card: "summary_large_image", images },
 };
@@ -22,13 +23,14 @@ export default function ResearchReport() {
   return <article className={styles.report}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
       "@context": "https://schema.org", "@type": "Report", headline: reportTitle, description,
-      author: publisher, publisher, url: SITE + reportPath, image: SITE + images[0].url,
+      author: publisher, publisher, datePublished: cohortDate, license: citationLicense,
+      isAccessibleForFree: true, url: SITE + reportPath, image: SITE + images[0].url,
       isBasedOn: [SITE + cohortDir + "/cohort.json", SITE + "/reports/2026/registry-counts.json"], inLanguage: "en",
     }) }} />
     <header>
-      <p className="kicker">Year-to-date benchmark · 16 December 2026</p>
+      <p className="kicker">{PROJECT_NAME} · <time dateTime={cohortDate}>16 December 2026</time></p>
       <h1 className="page-title">Peptide research 2026</h1>
-      <p className="lede">Five interventions on ClinicalTrials.gov</p>
+      <p className="lede">Year-to-date statistics for five peptide interventions on ClinicalTrials.gov</p>
     </header>
     <div className={styles.spread}>
       <section className={styles.lead}>
@@ -42,6 +44,7 @@ export default function ResearchReport() {
         <div className="hero-links">
           <a href="/reports/2026/press-brief.pdf" download>Press brief (PDF)</a>
           <Link href={cohortPath}>Explore 899 studies</Link>
+          <a href="#cite">Cite this report</a>
         </div>
       </section>
       <Figures />
@@ -87,6 +90,8 @@ export default function ResearchReport() {
           We kept combined phases separate. A phase label alone says nothing about clinical benefit.</p>
         <p>Obesity was the most common standardized condition tag (319 studies), followed by type 2 diabetes (245).
           A study can carry several MeSH tags, and 71 studies had none.</p>
+        <p>See <Link href="/standards/evidence-tier/examples#clinical-trials">how to evaluate a clinical trial
+          claim</Link> using one of the records in this cohort.</p>
         <h2>How we counted</h2>
         <p>We screened 1,075 interventional records from <a href="https://clinicaltrials.gov/">ClinicalTrials.gov</a> on December 16, 2026.
           We required one of the five generic names in a drug or biological intervention label and skipped placebo, dummy and sham labels.
@@ -107,7 +112,7 @@ export default function ResearchReport() {
           <a href="/reports/2026/peptide-research-2026.zip" download>Download press kit (ZIP)</a>
         </div>
         <p>The kit includes the brief, five charts, data tables, registry queries and attribution guidance.</p>
-        <p>Reuse the figures under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+        <p>Reuse the figures under <a href={citationLicense}>CC BY 4.0</a>.
           Credit the American Peptide Project and ClinicalTrials.gov, retain the cutoff date and note any changes.</p>
         <ul>{["share", "years", "compounds", "phases", "conditions"].map((key, i) =>
           <li key={key}><a download href={`/reports/2026/${key}.png`}>{["Registry share", "First postings", "Compounds", "Study phases", "Condition tags"][i]} (PNG)</a></li>)}</ul>

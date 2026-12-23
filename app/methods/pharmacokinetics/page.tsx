@@ -1,3 +1,4 @@
+import { publicationTitles } from "@/lib/citation-links";
 import { publicationMetadata } from "@/lib/publication-metadata";
 import { PublicationDiagram } from "@/components/PublicationDiagram";
 import { MethodSchema } from "@/components/MethodSchema";
@@ -6,11 +7,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SectionNav } from "@/components/SectionNav";
 
+const path = "/methods/pharmacokinetics";
+const title = publicationTitles[path];
+
 export const metadata: Metadata = {
-  title: "Pharmacokinetic calculator method",
+  title,
   description:
     "Single-compartment half-life math used by American Peptide: remaining fraction, steady state, accumulation, and what the model leaves out.",
-  ...publicationMetadata("/methods/pharmacokinetics", "og-methods.png", "article"),
+  ...publicationMetadata(path, "og-methods.png", "article"),
 };
 
 export default function Page() {
@@ -19,7 +23,11 @@ export default function Page() {
       <header className="prose">
         <MethodSchema id="pharmacokinetics" />
         <p className="breadcrumb kicker"><Link href="/methods">Methods</Link></p>
-        <h1>Pharmacokinetics</h1>
+        <h1>{title}</h1>
+        <p className="lede">
+          Elimination half-life is the time it takes for the amount remaining in the model to fall by half.
+          After two half-lives a quarter remains. After three, an eighth remains.
+        </p>
         <MethodIllustration id="pharmacokinetics" />
         <p className="meta actions">
           Module: <code>packages/calculators/pharmacokinetics.ts</code>
@@ -40,9 +48,9 @@ export default function Page() {
       <div className="prose">
         <h2 id="what-it-answers">What it answers</h2>
         <p>
-          Given one elimination half-life in hours, the helpers answer four teaching questions. What fraction of a
-          single dose remains. How long until repeated dosing is near steady state. How much repeated dosing
-          accumulates. How long until a single dose has effectively cleared.
+          The single-compartment calculator estimates the fraction remaining, accumulation with repeated inputs,
+          time to approach steady state and time to reach a specified residual fraction. These predictions depend
+          on the same fraction leaving the compartment in each equal time interval. They cannot tell you how long a clinical effect lasts.
         </p>
         <h2 id="formulas">Formulas</h2>
         <PublicationDiagram name="pharmacokinetics" />
@@ -63,6 +71,17 @@ export default function Page() {
           construction. Time to 97% of steady state is <code>t½ × log2(1 / 0.03)</code>, about 5.06 half-lives, and it
           does not depend on whether the dose is weekly. An interval many half-lives long gives an accumulation ratio
           indistinguishable from 1.
+        </p>
+        <h3>Why does the model use 167 hours when the label says about a week?</h3>
+        <p>
+          The <a href="/data/claims/pk-half-lives-2026-12-13-r2.json">December 13 semaglutide label record</a> expresses a week as 168 hours.
+          The <Link href="/data#pk-half-lives">calculator table</Link> supplies a range, so the model takes its midpoint.
+          The one-hour difference comes from those conventions. It gives no extra precision about any individual.
+        </p>
+        <p>
+          Check the <Link href="/data/claims/pk-half-lives">evidence behind an input</Link> before citing a
+          modeled value. You can also <Link href="/open-source#pharmacokinetics">run the fraction example</Link> with
+          a model half-life and an elapsed time.
         </p>
         <h2 id="assumptions">Assumptions</h2>
         <ul>

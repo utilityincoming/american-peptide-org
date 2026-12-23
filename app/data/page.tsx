@@ -6,6 +6,7 @@ import visualStyles from "@/components/PublicationVisuals.module.css";
 import { SectionHero } from "@/components/AssetPicture";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { publicationTitles } from "@/lib/citation-links";
 import { citation, citationFile } from "@/lib/citations";
 import { DatasetBrowser } from "@/components/DatasetBrowser";
 import browserStyles from "@/components/DatasetBrowser.module.css";
@@ -14,8 +15,8 @@ import { datasets as datasetMetadata } from "@/lib/distribution";
 import { readManifest, retrievedAt } from "@/lib/datasets";
 
 export const metadata: Metadata = {
-  title: "Open data",
-  description: "Versioned CC BY 4.0 exports with checksums and field schemas.",
+  title: publicationTitles["/data"],
+  description: "Browse peptide identities, half-life inputs and ClinicalTrials.gov records. Download versioned CSV, JSON or Parquet files with checksums and citations.",
   ...publicationMetadata("/data", "og-data.png"),
   alternates: { canonical: "/data", types: { "application/atom+xml": "/cite/records/releases.xml" } },
 };
@@ -37,8 +38,9 @@ export default function DataPage() {
     <header className="library-intro">
       <div>
         <p className="kicker">Data · CC BY 4.0</p>
-        <h1 id="data-title" className="page-title">Dataset exports</h1>
-        <p className="lede">Attribute the American Peptide Project and link to the snapshot you used. PubChem and ClinicalTrials.gov remain the upstream records.</p>
+        <h1 id="data-title" className="page-title">{publicationTitles["/data"]}</h1>
+        <p className="lede">Browse compound identities, elimination half-lives and selected clinical trial records.
+          Cite the snapshot you used and credit the American Peptide Project and the original source.</p>
         <div className={`hero-links ${browserStyles.entry}`}>
           <a href="#records">
             <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -53,6 +55,15 @@ export default function DataPage() {
       <SectionHero name="data" />
     </header>
     <DatasetBrowser files={files} />
+    <section className="prose">
+      <h2>Which trial dataset should I use?</h2>
+      <p>
+        Use the <a href="#trials-index">fixed trials index</a> to follow the same registry IDs across releases.
+        For the <Link href="/reports/peptide-research-2026">2026 trial statistics</Link>, use the separate{" "}
+        <Link href="/data/trial-cohort">899-study cohort</Link>. It has one row per study and its own
+        December 16 cutoff.
+      </p>
+    </section>
     <div id="downloads" className="library-pair">
       <section className={`${visualStyles.panel} table-scroll`} tabIndex={0} aria-label="Snapshot comparison">
         <table className={visualStyles.snapshotTable}>
@@ -113,10 +124,11 @@ export default function DataPage() {
     </ReleasePanel>
     {datasets.map((dataset) => <section key={dataset.id} id={dataset.id} className="dataset prose">
       <h2>{dataset.title}</h2>
-      {dataset.id === "compounds" && <p><Link className="action" href={compoundHistoryPath}>Compound identity release history</Link></p>}
+      {dataset.id === "compounds" && <p><Link className="action" href={compoundHistoryPath}>Compound identity release history</Link>{" · "}
+        <Link href="/methods/averagine">Compare a molecular formula with an averagine estimate</Link></p>}
       <p>{dataset.rowCount} rows · Snapshot <time dateTime={dataset.snapshot}>{dataset.snapshot}</time> · <Retrieved at={dataset.retrieved} /> · <a href={dataset.license}>CC BY 4.0</a></p>
       {dataset.id === "compounds" && <p>Approval flags were checked against Drugs@FDA on the date in <code>fda_checked_at</code>. The <a href="/data/sources/fda-approvals-2026-12-23.json">approval evidence</a> lists the applications behind each value.</p>}
-      {dataset.id === "pk-half-lives" && <p><Link href="/data/claims/pk-half-lives">These rows as Evidence Tier claims</Link>, with FDA label sources and a table cross-check</p>}
+      {dataset.id === "pk-half-lives" && <p><Link href="/data/claims/pk-half-lives">Review the FDA label comparisons</Link> and see how the <Link href="/methods/pharmacokinetics">half-life calculator</Link> uses a range.</p>}
       {dataset.id === "trials-index" && <p>A fixed set of studies, five per query term when first chosen, re-queried by NCT ID at each snapshot. Not a complete trials database. Re-query <a href="https://clinicaltrials.gov/">ClinicalTrials.gov</a> before citing a status. For the expanded study set, see the <Link href="/data/trial-cohort">five-compound trial cohort</Link>.</p>}
       <div className="table-scroll" tabIndex={0} role="region" aria-label={`${dataset.title} downloads`}><table className="file-table">
         <thead><tr><th scope="col">Download</th><th scope="col">SHA-256</th></tr></thead>

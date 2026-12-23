@@ -44,7 +44,7 @@ export const cohortMetadata = {
   url: SITE + cohortPath,
   identifier: `${SITE}${cohortDir}/cohort.json`,
   name: cohortTitle,
-  description: `${manifest.row_count} distinct interventional studies with named peptide interventions. Includes registry posting dates, phases and conditions.`,
+  description: `Search ${manifest.row_count} ClinicalTrials.gov studies across five peptide names by NCT ID, compound or condition. Download the cohort in CSV, JSON or Parquet.`,
   version: cohortDate,
   datePublished: cohortDate,
   creator: publisher,
