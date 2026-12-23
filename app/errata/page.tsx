@@ -26,6 +26,7 @@ export default function ErrataPage() {
         { id: "e-002", label: "E-002 · Tesamorelin half-life" },
         { id: "e-003", label: "E-003 · Compound identity" },
         { id: "e-004", label: "E-004 · Patch policy" },
+        { id: "e-005", label: "E-005 · Discontinued approvals" },
       ]} />
       <div className="prose">
         <section className={styles.notice}>
@@ -171,6 +172,37 @@ export default function ErrataPage() {
             <strong>What did not change.</strong> The 0.1.0 and 0.1.1 texts and schemas stay as published, and 0.1.1
             keeps its number.
           </p>
+        </section>
+        <section className={styles.notice}>
+          <div className={styles.noticeHeading}>
+            <AssetPicture name="erratum-marker" width={220} height={148} alt="" />
+            <h2 id="e-005">E-005 — FDA approval flags treated discontinued products inconsistently</h2>
+          </div>
+          <p className="meta">
+            Affects dataset snapshots 2026-11-18, 2026-12-13 and 2026-12-23 (compound identity table) · Corrected in
+            snapshot 2026-12-24 · Filed 24 December 2026
+          </p>
+          <p>
+            <strong>What was wrong.</strong> The table did not say whether <code>fda_approved</code> covers products
+            that were approved and later discontinued. It was <code>true</code> for <code>pramlintide</code>, whose only
+            product is discontinued, but <code>false</code> for two compounds in the same position:
+          </p>
+          <ul>
+            <li><code>sermorelin</code>: <a href="https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=019863">GEREF, NDA 019863</a>, approved 28 December 1990.</li>
+            <li><code>gonadorelin</code>: <a href="https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=018123">FACTREL, NDA 018123</a>, approved 30 September 1982, and <a href="https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=019687">LUTREPULSE, NDA 019687</a>, approved 10 October 1989.</li>
+          </ul>
+          <p className={styles.correction}>
+            <strong>What to do instead.</strong> Use the{" "}
+            <a href="/data/2026-12-24/compounds.json">2026-12-24 compound identity table</a>. The flag is{" "}
+            <code>true</code> if the FDA has ever approved a product for the entry, so both values are now{" "}
+            <code>true</code>. The flag does not mean that a product is sold today. For that, see the marketing status in
+            the <a href="/data/sources/fda-approvals-2026-12-23-r2.json">approval evidence</a>.
+          </p>
+          <p>
+            <strong>What did not change.</strong> The other 109 approval flags, the half-life inputs, and the trials
+            index. The earlier files stay at their URLs.
+          </p>
+          <a className="action" href="/changelog#dataset-2026-12-24">Release notes</a>
         </section>
       </div>
     </article>

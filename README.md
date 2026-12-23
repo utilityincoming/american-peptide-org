@@ -100,7 +100,8 @@ Every `fda_approved` value needs `fda_approval_source_url` and `fda_checked_at`.
 into an empty directory outside the repository and run
 `python3 -I scripts/fda_approvals.py --drugsfda DIR --date YYYY-MM-DD`. It writes
 the evidence to `public/data/sources/`, updates the two fields, and exits with
-status 1 if a flag disagrees with current marketing status. It does not change
+status 1 if a flag disagrees with Drugs@FDA. A flag is true if the FDA has ever
+approved a product for the entry, including products since discontinued. It does not change
 flags: read the FDA record, edit `public/data/compounds.json`, run it again, and
 release a new snapshot. Update the evidence link in `app/data/page.tsx`. The
 scheduled refresh carries the flags and their check dates forward unchanged.

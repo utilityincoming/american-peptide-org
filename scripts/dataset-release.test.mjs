@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import test from "node:test";
 
 const readJson = (path) => JSON.parse(readFileSync(new URL(`../public/data/${path}`, import.meta.url), "utf8"));
@@ -54,12 +54,21 @@ for (const [name, path, release] of [
   });
 }
 
+/** The records from the newest evidence revision for a check date. */
+function evidence(date) {
+  const revision = (name) => Number(name.match(/-r(\d+)\.json$/)?.[1] ?? 1);
+  const names = readdirSync(new URL("../public/data/sources/", import.meta.url))
+    .filter((name) => name.startsWith(`fda-approvals-${date}`)).sort((a, b) => revision(a) - revision(b));
+  return names.length ? readJson(`sources/${names.at(-1)}`).records : undefined;
+}
+
 test("each approval value and source matches the stored evidence for its check date", () => {
   for (const row of readJson("compounds.json").compounds) {
-    const path = `sources/fda-approvals-${row.fda_checked_at}.json`;
-    assert.ok(existsSync(new URL(`../public/data/${path}`, import.meta.url)), `${row.slug}: ${path} is missing`);
-    const record = readJson(path).records.find(({ slug }) => slug === row.slug);
+    const record = evidence(row.fda_checked_at)?.find(({ slug }) => slug === row.slug);
+    assert.ok(record, `${row.slug}: no evidence for ${row.fda_checked_at}`);
     assert.deepEqual([record?.fda_approved, record?.source_url], [row.fda_approved, row.fda_approval_source_url], row.slug);
+    // The flag means ever approved, so a product that is only discontinued still counts.
+    assert.equal(row.fda_approved, record.drugs_at_fda !== "not listed", row.slug);
   }
 });
 

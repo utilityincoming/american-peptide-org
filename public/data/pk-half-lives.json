@@ -1,9 +1,9 @@
 {
   "title": "Half-life reference table used by the pharmacokinetic calculators",
-  "version": "2026-12-23",
+  "version": "2026-12-24",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "scope_note": "Published approximate elimination half-lives, in hours, for the parent compound. Null means no established human figure is stored. These rows are inputs to a single-compartment model, not dosing guidance.",
-  "citation": "American Peptide Project. Pharmacokinetic half-life table. Version 2026-12-23. https://americanpeptide.org/data/2026-12-23/pk-half-lives.json",
+  "citation": "American Peptide Project. Pharmacokinetic half-life table. Version 2026-12-24. https://americanpeptide.org/data/2026-12-24/pk-half-lives.json",
   "errata": [
     "https://americanpeptide.org/errata#e-002"
   ],

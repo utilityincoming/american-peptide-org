@@ -1,0 +1,285 @@
+[
+  {
+    "id": "compounds",
+    "title": "Compound identity table",
+    "snapshot": "2026-12-24",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "rowCount": 111,
+    "rowKey": "compounds",
+    "files": {
+      "json": {
+        "url": "/data/2026-12-24/compounds.json",
+        "sha256": "a1c3cb5984612daaf2b7771d0ef8477adecf5ed39a9506dbbad034fd2b774cb8"
+      },
+      "csv": {
+        "url": "/data/2026-12-24/compounds.csv",
+        "sha256": "7bd478efc5e29b8867548061e901cde1587e97232efc5fbf5827b6c0428b5ad1"
+      },
+      "parquet": {
+        "url": "/data/2026-12-24/compounds.parquet",
+        "sha256": "b83be8342de88b247a0dab8c7a6fb99103a83be16b6f3eb37b0ac38ccc9d79fb"
+      }
+    },
+    "rowSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "required": [
+        "slug",
+        "name",
+        "aliases",
+        "categories",
+        "molecular_weight_da",
+        "molecular_formula",
+        "sequence",
+        "cas",
+        "pubchem_cid",
+        "uniprot_id",
+        "fda_approved",
+        "fda_approval_source_url",
+        "fda_checked_at",
+        "synthetic_features",
+        "synthesis_difficulty",
+        "unlisted"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "slug": {
+          "type": "string",
+          "description": "Stable catalog identifier"
+        },
+        "name": {
+          "type": "string",
+          "description": "Catalog display name"
+        },
+        "aliases": {
+          "type": "array",
+          "description": "Alternate names",
+          "items": {
+            "type": "string"
+          }
+        },
+        "categories": {
+          "type": "array",
+          "description": "Catalog category identifiers",
+          "items": {
+            "type": "string"
+          }
+        },
+        "molecular_weight_da": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Molecular weight in daltons"
+        },
+        "molecular_formula": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Published molecular formula"
+        },
+        "sequence": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Published sequence"
+        },
+        "cas": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "CAS registry identifier"
+        },
+        "pubchem_cid": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "PubChem compound identifier"
+        },
+        "uniprot_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "UniProt accession"
+        },
+        "fda_approved": {
+          "type": "boolean",
+          "description": "True if the FDA has ever approved a product for this entry, including products since discontinued"
+        },
+        "fda_approval_source_url": {
+          "type": "string",
+          "description": "Drugs@FDA application behind fda_approved, or the Drugs@FDA data files page if no product is listed"
+        },
+        "fda_checked_at": {
+          "type": "string",
+          "description": "Date the approval flag was checked, YYYY-MM-DD"
+        },
+        "synthetic_features": {
+          "type": "array",
+          "description": "Catalog synthesis feature labels",
+          "items": {
+            "type": "string"
+          }
+        },
+        "synthesis_difficulty": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Catalog synthesis difficulty label"
+        },
+        "unlisted": {
+          "type": "boolean",
+          "description": "Catalog visibility flag"
+        }
+      }
+    }
+  },
+  {
+    "id": "pk-half-lives",
+    "title": "Half-life inputs",
+    "snapshot": "2026-12-24",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "rowCount": 44,
+    "rowKey": "records",
+    "files": {
+      "json": {
+        "url": "/data/2026-12-24/pk-half-lives.json",
+        "sha256": "06d4738d4bc713fc12574b9deb926f86f026623809c5db934f9f7a59940d7df5"
+      },
+      "csv": {
+        "url": "/data/2026-12-24/pk-half-lives.csv",
+        "sha256": "981084b3c5c9f890b8fae1bb243a5e1a39a561c42bad097d0dd246cb1dcee16d"
+      },
+      "parquet": {
+        "url": "/data/2026-12-24/pk-half-lives.parquet",
+        "sha256": "7f931b610a6c06a9e50b71fa2315c12b697cc0152d760d8378fed9b58ab29f67"
+      }
+    },
+    "rowSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "required": [
+        "slug",
+        "label",
+        "half_life_hours_low",
+        "half_life_hours_high",
+        "source_note",
+        "classes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "slug": {
+          "type": "string",
+          "description": "Stable catalog identifier"
+        },
+        "label": {
+          "type": "string",
+          "description": "Display label"
+        },
+        "half_life_hours_low": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Lower half-life estimate in hours"
+        },
+        "half_life_hours_high": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Upper half-life estimate in hours"
+        },
+        "source_note": {
+          "type": "string",
+          "description": "Source and context note"
+        },
+        "classes": {
+          "type": "array",
+          "description": "Calculator class identifiers",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "trials-index",
+    "title": "ClinicalTrials.gov snapshot",
+    "snapshot": "2026-12-24",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "rowCount": 25,
+    "rowKey": "studies",
+    "files": {
+      "json": {
+        "url": "/data/2026-12-24/trials-index.json",
+        "sha256": "9ac52698bd689181e3c8c9f30a91ca01b4179d9181a1c4cad9b5e67f22c10a35"
+      },
+      "csv": {
+        "url": "/data/2026-12-24/trials-index.csv",
+        "sha256": "12adad3bc83760d37e82edc1b2d3a7e1919143d817f34d7b2b2e4454dc7c914a"
+      },
+      "parquet": {
+        "url": "/data/2026-12-24/trials-index.parquet",
+        "sha256": "4e0e3509bd25288022ffb3a8037ebc73980b765b1a347934f49c8114056edb83"
+      }
+    },
+    "rowSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "required": [
+        "query",
+        "nct_id",
+        "title",
+        "status",
+        "phases",
+        "sponsor",
+        "enrollment"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "Search term used to retrieve the study"
+        },
+        "nct_id": {
+          "type": "string",
+          "description": "ClinicalTrials.gov study identifier"
+        },
+        "title": {
+          "type": "string",
+          "description": "Title in the upstream record"
+        },
+        "status": {
+          "type": "string",
+          "description": "Status at snapshot retrieval"
+        },
+        "phases": {
+          "type": "array",
+          "description": "Study phase codes",
+          "items": {
+            "type": "string"
+          }
+        },
+        "sponsor": {
+          "type": "string",
+          "description": "Sponsor name"
+        },
+        "enrollment": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Enrollment count"
+        }
+      }
+    }
+  }
+]
