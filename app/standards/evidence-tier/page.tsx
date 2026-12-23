@@ -59,9 +59,9 @@ export default function StandardsIndex() {
           <h2>Validate a claim</h2><p>Check a JSON record against a published schema.</p>
         </Link>
         <Link href="/standards/evidence-tier/v0.1" className="card">
-          <p className="kicker">Cite this URL</p>
+          <p className="kicker">Frozen alias</p>
           <h2>v0.1</h2>
-          <p>Frozen to schema 0.1.1, the first public text. JSON Schema included.</p>
+          <p>The same text as 0.1.1. It will not move to a later patch, so cite 0.1.1.</p>
         </Link>
         <Link href="/standards/evidence-tier/examples" className="card">
           <p className="kicker">Worked records</p>
@@ -81,8 +81,7 @@ export default function StandardsIndex() {
       </div>
       <p className="stability">
         <strong>Stability.</strong> Each version is frozen at its URL and never rewritten. Patch and minor releases
-        stay backward compatible; a breaking change means a new major at a new URL. To depend on an exact shape, cite
-        a pinned patch such as <code>0.1.1</code> rather than <code>v0.1</code>. The full rule, including the
+        stay backward compatible; a breaking change means a new major at a new URL. Cite the full version, such as <code>0.1.1</code>. The <code>v0.1</code> URL is frozen to 0.1.1. The full rule, including the
         deprecation window, is in the <Link href="/changelog#versioning">versioning policy</Link>.
       </p>
     </article>

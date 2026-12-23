@@ -18,7 +18,7 @@ export default function PrivacyPage() {
         <p className="lede">
           AmericanPeptide.org has no accounts, contact forms, advertising, or payments. It counts page views and some downloads.
         </p>
-        <p className="meta">Effective [PLACEHOLDER: effective date]</p>
+        <p className="meta">Last updated 23 December 2026</p>
 
         <h2 id="analytics">Analytics</h2>
         <p>
@@ -34,8 +34,7 @@ export default function PrivacyPage() {
         <h2 id="hosting">Hosting</h2>
         <p>
           Vercel hosts the site and Cloudflare delivers it. Both process your IP address and browser request to send you
-          a page and protect the service. Their logs are kept for [PLACEHOLDER: log retention set in the Vercel and
-          Cloudflare accounts].
+          a page and protect the service.
         </p>
 
         <h2 id="browser">What stays in your browser</h2>
@@ -54,9 +53,8 @@ export default function PrivacyPage() {
 
         <h2 id="requests">Questions and requests</h2>
         <p>
-          The party responsible for this site is [PLACEHOLDER: legal name of the publisher]. To ask what is held about
-          you or request its deletion, write to [PLACEHOLDER: privacy contact email]. [PLACEHOLDER: any rights statement
-          required where the publisher operates.]
+          This site is published by the American Peptide Project. Ask a question by opening a{" "}
+          <a href={`${REPO}/issues`}>GitHub issue</a>. Issues are public, so leave out personal details.
         </p>
         <p>Changes to this page are recorded in the <a href={`${REPO}/commits/main/app/privacy/page.tsx`}>public revision history</a>.</p>
       </div>

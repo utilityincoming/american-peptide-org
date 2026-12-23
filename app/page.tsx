@@ -79,8 +79,7 @@ export default function HomePage() {
         <h2 className="kicker">Current public versions</h2>
         <ul>
           <li>
-            <Link prefetch={false} href="/standards/evidence-tier/v0.1">Evidence Tier Schema v0.1</Link> — frozen to patch 0.1.1
-            (18 November 2026). <Link prefetch={false} href="/standards/evidence-tier/0.1.0">0.1.0 is archived</Link>.
+            <Link prefetch={false} href="/standards/evidence-tier/0.1.1">Evidence Tier Schema 0.1.1</Link> (18 November 2026). <Link prefetch={false} href="/standards/evidence-tier/0.1.0">0.1.0 is archived</Link>.
           </li>
           <li>
             Erratum <Link prefetch={false} href="/errata#e-001">E-001</Link> records the 0.1.0 freshness ambiguity and the
