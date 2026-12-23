@@ -14,7 +14,7 @@ function entry(path: string, title: string, category: Category, keywords = "") {
 const aliases: Record<string, string> = {
   "/reports/peptide-research-2026": "report peptide trials registry statistics charts press research year phase benchmark",
   "/cite": "citations bibtex datacite metadata",
-  "/errata": "corrections e-001 e-002 e-003 e-004",
+  "/errata": "corrections e-001 e-002 e-003 e-004 e-005",
   "/changelog": "release notes versioning updates",
   "/data/trial-cohort": "clinicaltrials.gov clinical trials database registry interventional studies semaglutide tirzepatide bremelanotide tesamorelin teriparatide",
   "/data": "exports downloads snapshots csv json parquet",

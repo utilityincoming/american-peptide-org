@@ -1,0 +1,2385 @@
+{
+  "title": "Drugs@FDA evidence for the fda_approved field of the compound identity table",
+  "checked_at": "2026-12-23",
+  "source": "https://www.fda.gov/media/89850/download",
+  "source_page": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+  "note": "Matched on active ingredient. Applications lists NDAs and BLAs; abbreviated applications are counted. fda_approved is true if any product containing the entry was ever approved, alone or in combination, including products since discontinued.  Discontinued is the Drugs@FDA marketing status and does not say why a product left the market.",
+  "records": [
+    {
+      "slug": "semaglutide",
+      "fda_approved": true,
+      "drugs_at_fda": "marketed",
+      "source_url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=209637",
+      "applications": [
+        {
+          "number": "209637",
+          "type": "NDA",
+          "sponsor": "NOVO",
+          "approved": "2017-12-05",
+          "brands": [
+            "OZEMPIC"
+          ],
+          "marketing_status": [
+            "Discontinued",
+            "Prescription"
+          ]
+        },
+        {
+          "number": "213051",
+          "type": "NDA",
+          "sponsor": "NOVO",
+          "approved": "2019-09-20",
+          "brands": [
+            "OZEMPIC"
+          ],
+          "marketing_status": [
+            "Prescription"
+          ]
+        },
+        {
+          "number": "213182",
+          "type": "NDA",
+          "sponsor": "NOVO NORDISK INC",
+          "approved": "2020-01-16",
+          "brands": [
+            "RYBELSUS"
+          ],
+          "marketing_status": [
+            "Prescription"
+          ]
+        },
+        {
+          "number": "215256",
+          "type": "NDA",
+          "sponsor": "NOVO",
+          "approved": "2021-06-04",
+          "brands": [
+            "WEGOVY",
+            "WEGOVY FLEXTOUCH",
+            "WEGOVY HD"
+          ],
+          "marketing_status": [
+            "Prescription"
+          ]
+        },
+        {
+          "number": "218316",
+          "type": "NDA",
+          "sponsor": "NOVO",
+          "approved": "2025-12-22",
+          "brands": [
+            "WEGOVY"
+          ],
+          "marketing_status": [
+            "Prescription"
+          ]
+        }
+      ],
+      "generic_applications": 0
+    },
+    {
+      "slug": "liraglutide",
+      "fda_approved": true,
+      "drugs_at_fda": "marketed",
+      "source_url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=022341",
+      "applications": [
+        {
+          "number": "022341",
+          "type": "NDA",
+          "sponsor": "NOVO NORDISK INC",
+          "approved": "2010-01-25",
+          "brands": [
+            "VICTOZA"
+          ],
+          "marketing_status": [
+            "Prescription"
+          ]
+        },
+        {
+          "number": "206321",
+          "type": "NDA",
+          "sponsor": "NOVO",
+          "approved": "2014-12-23",
+          "brands": [
+            "SAXENDA"
+          ],
+          "marketing_status": [
+            "Prescription"
+          ]
+        }
+      ],
+      "generic_applications": 12
+    },
+    {
+      "slug": "tirzepatide",
+      "fda_approved": true,
+      "drugs_at_fda": "marketed",
+      "source_url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215866",
+      "applications": [
+        {
+          "number": "215866",
+          "type": "NDA",
+          "sponsor": "ELI LILLY AND CO",
+          "approved": "2022-05-13",
+          "brands": [
+            "MOUNJARO",
+            "MOUNJARO (AUTOINJECTOR)",
+            "MOUNJARO KWIKPEN"
+          ],
+          "marketing_status": [
+            "Prescription"
+          ]
+        },
+        {
+          "number": "217806",
+          "type": "NDA",
+          "sponsor": "ELI LILLY AND CO",
+          "approved": "2023-11-08",
+          "brands": [
+            "ZEPBOUND",
+            "ZEPBOUND (AUTOINJECTOR)",
+            "ZEPBOUND KWIKPEN"
+          ],
+          "marketing_status": [
+            "Prescription"
+          ]
+        }
+      ],
+      "generic_applications": 0
+    },
+    {
+      "slug": "retatrutide",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "survodutide",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "mazdutide",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "cagrilintide",
+      "fda_approved": true,
+      "drugs_at_fda": "marketed",
+      "source_url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220573",
+      "applications": [
+        {
+          "number": "220573",
+          "type": "NDA",
+          "sponsor": "NOVO NORDISK INC",
+          "approved": "2026-12-17",
+          "brands": [
+            "GLEMWAY"
+          ],
+          "marketing_status": [
+            "Prescription"
+          ]
+        }
+      ],
+      "generic_applications": 0
+    },
+    {
+      "slug": "cagrisema",
+      "fda_approved": true,
+      "drugs_at_fda": "marketed",
+      "source_url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220573",
+      "applications": [
+        {
+          "number": "220573",
+          "type": "NDA",
+          "sponsor": "NOVO NORDISK INC",
+          "approved": "2026-12-17",
+          "brands": [
+            "GLEMWAY"
+          ],
+          "marketing_status": [
+            "Prescription"
+          ]
+        }
+      ],
+      "generic_applications": 0
+    },
+    {
+      "slug": "orforglipron",
+      "fda_approved": true,
+      "drugs_at_fda": "marketed",
+      "source_url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220934",
+      "applications": [
+        {
+          "number": "220934",
+          "type": "NDA",
+          "sponsor": "ELI LILLY AND CO",
+          "approved": "2026-04-01",
+          "brands": [
+            "FOUNDAYO"
+          ],
+          "marketing_status": [
+            "Prescription"
+          ]
+        }
+      ],
+      "generic_applications": 0
+    },
+    {
+      "slug": "dulaglutide",
+      "fda_approved": true,
+      "drugs_at_fda": "marketed",
+      "source_url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125469",
+      "applications": [
+        {
+          "number": "125469",
+          "type": "BLA",
+          "sponsor": "ELI LILLY AND CO",
+          "approved": "2014-09-18",
+          "brands": [
+            "TRULICITY"
+          ],
+          "marketing_status": [
+            "Prescription"
+          ]
+        }
+      ],
+      "generic_applications": 0
+    },
+    {
+      "slug": "exenatide",
+      "fda_approved": true,
+      "drugs_at_fda": "marketed",
+      "source_url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=021919",
+      "applications": [
+        {
+          "number": "021773",
+          "type": "NDA",
+          "sponsor": "ASTRAZENECA AB",
+          "approved": "2005-04-28",
+          "brands": [
+            "BYETTA"
+          ],
+          "marketing_status": [
+            "Discontinued"
+          ]
+        },
+        {
+          "number": "021919",
+          "type": "NDA",
+          "sponsor": "AMYLIN",
+          "approved": "2009-10-30",
+          "brands": [
+            "BYETTA"
+          ],
+          "marketing_status": [
+            "Prescription"
+          ]
+        },
+        {
+          "number": "022200",
+          "type": "NDA",
+          "sponsor": "ASTRAZENECA AB",
+          "approved": "2012-01-27",
+          "brands": [
+            "BYDUREON",
+            "BYDUREON PEN"
+          ],
+          "marketing_status": [
+            "Discontinued"
+          ]
+        },
+        {
+          "number": "209210",
+          "type": "NDA",
+          "sponsor": "ASTRAZENECA AB",
+          "approved": "2017-10-20",
+          "brands": [
+            "BYDUREON BCISE"
+          ],
+          "marketing_status": [
+            "Discontinued"
+          ]
+        }
+      ],
+      "generic_applications": 1
+    },
+    {
+      "slug": "amycretin",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "maritide",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "petrelintide",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "eloralintide",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "pemvidutide",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "insulin",
+      "fda_approved": true,
+      "drugs_at_fda": "marketed",
+      "source_url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=018780",
+      "applications": [
+        {
+          "number": "018780",
+          "type": "BLA",
+          "sponsor": "LILLY",
+          "approved": "1982-10-28",
+          "brands": [
+            "HUMULIN R",
+            "HUMULIN R KWIKPEN",
+            "HUMULIN R PEN"
+          ],
+          "marketing_status": [
+            "Over-the-counter",
+            "Prescription"
+          ]
+        },
+        {
+          "number": "019938",
+          "type": "BLA",
+          "sponsor": "NOVO NORDISK INC",
+          "approved": "1991-06-25",
+          "brands": [
+            "NOVOLIN R"
+          ],
+          "marketing_status": [
+            "Over-the-counter"
+          ]
+        },
+        {
+          "number": "022472",
+          "type": "BLA",
+          "sponsor": "MANNKIND",
+          "approved": "2014-06-27",
+          "brands": [
+            "AFREZZA"
+          ],
+          "marketing_status": [
+            "Prescription"
+          ]
+        },
+        {
+          "number": "208157",
+          "type": "BLA",
+          "sponsor": "BAXTER HLTHCARE CORP",
+          "approved": "2019-06-20",
+          "brands": [
+            "MYXREDLIN"
+          ],
+          "marketing_status": [
+            "Prescription"
+          ]
+        }
+      ],
+      "generic_applications": 0
+    },
+    {
+      "slug": "glucagon",
+      "fda_approved": true,
+      "drugs_at_fda": "marketed",
+      "source_url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=210134",
+      "applications": [
+        {
+          "number": "012122",
+          "type": "NDA",
+          "sponsor": "LILLY",
+          "approved": "1960-11-14",
+          "brands": [
+            "GLUCAGON"
+          ],
+          "marketing_status": [
+            "Discontinued"
+          ]
+        },
+        {
+          "number": "020918",
+          "type": "NDA",
+          "sponsor": "NOVO NORDISK",
+          "approved": "1998-06-22",
+          "brands": [
+            "GLUCAGEN"
+          ],
+          "marketing_status": [
+            "Discontinued"
+          ]
+        },
+        {
+          "number": "020928",
+          "type": "NDA",
+          "sponsor": "LILLY",
+          "approved": "1998-09-11",
+          "brands": [
+            "GLUCAGON"
+          ],
+          "marketing_status": [
+            "Discontinued"
+          ]
+        },
+        {
+          "number": "201849",
+          "type": "NDA",
+          "sponsor": "FRESENIUS KABI USA",
+          "approved": "2015-05-08",
+          "brands": [
+            "GLUCAGON"
+          ],
+          "marketing_status": [
+            "Prescription"
+          ]
+        },
+        {
+          "number": "210134",
+          "type": "NDA",
+          "sponsor": "AMPHASTAR PHARMS INC",
+          "approved": "2019-07-24",
+          "brands": [
+            "BAQSIMI"
+          ],
+          "marketing_status": [
+            "Prescription"
+          ]
+        },
+        {
+          "number": "212097",
+          "type": "NDA",
+          "sponsor": "XERIS",
+          "approved": "2019-09-10",
+          "brands": [
+            "GVOKE HYPOPEN",
+            "GVOKE KIT",
+            "GVOKE PFS",
+            "GVOKE VIALDX"
+          ],
+          "marketing_status": [
+            "Discontinued",
+            "Prescription"
+          ]
+        }
+      ],
+      "generic_applications": 7
+    },
+    {
+      "slug": "bpc-157",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "tb-500",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "b7-33",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "ghk-cu",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "ahk-cu",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "matrixyl",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "argireline",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "snap-8",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "epo",
+      "fda_approved": true,
+      "drugs_at_fda": "marketed",
+      "source_url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=103234",
+      "applications": [
+        {
+          "number": "103234",
+          "type": "BLA",
+          "sponsor": "AMGEN",
+          "approved": "1989-06-01",
+          "brands": [
+            "EPOGEN/PROCRIT"
+          ],
+          "marketing_status": [
+            "Prescription"
+          ]
+        },
+        {
+          "number": "125545",
+          "type": "BLA",
+          "sponsor": "HOSPIRA INC",
+          "approved": "2018-05-15",
+          "brands": [
+            "RETACRIT"
+          ],
+          "marketing_status": [
+            "Prescription"
+          ]
+        }
+      ],
+      "generic_applications": 0
+    },
+    {
+      "slug": "ara-290",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "teriparatide",
+      "fda_approved": true,
+      "drugs_at_fda": "marketed",
+      "source_url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=021318",
+      "applications": [
+        {
+          "number": "019498",
+          "type": "NDA",
+          "sponsor": "SANOFI AVENTIS US",
+          "approved": null,
+          "brands": [
+            "PARATHAR"
+          ],
+          "marketing_status": [
+            "Discontinued"
+          ]
+        },
+        {
+          "number": "021318",
+          "type": "NDA",
+          "sponsor": "LILLY",
+          "approved": "2002-11-26",
+          "brands": [
+            "FORTEO"
+          ],
+          "marketing_status": [
+            "Discontinued",
+            "Prescription"
+          ]
+        },
+        {
+          "number": "211939",
+          "type": "NDA",
+          "sponsor": "ALVOGEN",
+          "approved": "2019-10-04",
+          "brands": [
+            "BONSITY"
+          ],
+          "marketing_status": [
+            "Prescription"
+          ]
+        },
+        {
+          "number": "218771",
+          "type": "NDA",
+          "sponsor": "ALMAJECT",
+          "approved": "2024-06-04",
+          "brands": [
+            "TERIPARATIDE"
+          ],
+          "marketing_status": [
+            "Prescription"
+          ]
+        }
+      ],
+      "generic_applications": 5
+    },
+    {
+      "slug": "somatropin",
+      "fda_approved": true,
+      "drugs_at_fda": "marketed",
+      "source_url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=019640",
+      "applications": [
+        {
+          "number": "019640",
+          "type": "BLA",
+          "sponsor": "LILLY",
+          "approved": "1986-10-16",
+          "brands": [
+            "HUMATROPE"
+          ],
+          "marketing_status": [
+            "Discontinued",
+            "Prescription"
+          ]
+        },
+        {
+          "number": "020168",
+          "type": "BLA",
+          "sponsor": "GENENTECH",
+          "approved": "1993-11-17",
+          "brands": [
+            "NUTROPIN"
+          ],
+          "marketing_status": [
+            "Discontinued"
+          ]
+        },
+        {
+          "number": "019676",
+          "type": "BLA",
+          "sponsor": "GENENTECH",
+          "approved": "1994-03-09",
+          "brands": [
+            "NUTROPIN"
+          ],
+          "marketing_status": [
+            "Prescription"
+          ]
+        },
+        {
+          "number": "019774",
+          "type": "BLA",
+          "sponsor": "FERRING",
+          "approved": "1995-05-25",
+          "brands": [
+            "BIO-TROPIN",
+            "ZOMACTON"
+          ],
+          "marketing_status": [
+            "Discontinued",
+            "Prescription"
+          ]
+        },
+        {
+          "number": "020280",
+          "type": "BLA",
+          "sponsor": "PHARMACIA",
+          "approved": "1995-08-24",
+          "brands": [
+            "GENOTROPIN",
+            "GENOTROPIN PRESERVATIVE FREE"
+          ],
+          "marketing_status": [
+            "Discontinued",
+            "Prescription"
+          ]
+        },
+        {
+          "number": "020522",
+          "type": "BLA",
+          "sponsor": "GENENTECH",
+          "approved": "1995-12-29",
+          "brands": [
+            "NUTROPIN AQ",
+            "NUTROPIN AQ NUSPIN",
+            "NUTROPIN AQ PEN"
+          ],
+          "marketing_status": [
+            "Discontinued",
+            "Prescription"
+          ]
+        },
+        {
+          "number": "020604",
+          "type": "BLA",
+          "sponsor": "EMD SERONO",
+          "approved": "1996-08-23",
+          "brands": [
+            "SEROSTIM",
+            "SEROSTIM LQ"
+          ],
+          "marketing_status": [
+            "Discontinued",
+            "Prescription"
+          ]
+        },
+        {
+          "number": "019764",
+          "type": "BLA",
+          "sponsor": "EMD SERONO",
+          "approved": "1996-10-08",
+          "brands": [
+            "SAIZEN"
+          ],
+          "marketing_status": [
+            "Discontinued",
+            "Prescription"
+          ]
+        },
+        {
+          "number": "021148",
+          "type": "BLA",
+          "sponsor": "NOVO NORDISK INC",
+          "approved": "2000-06-20",
+          "brands": [
+            "NORDITROPIN",
+            "NORDITROPIN FLEXPRO",
+            "NORDITROPIN NORDIFLEX"
+          ],
+          "marketing_status": [
+            "Discontinued",
+            "Prescription"
+          ]
+        },
+        {
+          "number": "021597",
+          "type": "BLA",
+          "sponsor": "EMD SERONO",
+          "approved": "2003-12-01",
+          "brands": [
+            "ZORBTIVE"
+          ],
+          "marketing_status": [
+            "Discontinued",
+            "Prescription"
+          ]
+        },
+        {
+          "number": "021426",
+          "type": "BLA",
+          "sponsor": "SANDOZ",
+          "approved": "2006-05-30",
+          "brands": [
+            "OMNITROPE"
+          ],
+          "marketing_status": [
+            "Prescription"
+          ]
+        },
+        {
+          "number": "021538",
+          "type": "BLA",
+          "sponsor": "EMERGENT",
+          "approved": "2008-01-23",
+          "brands": [
+            "ACCRETROPIN"
+          ],
+          "marketing_status": [
+            "Discontinued"
+          ]
+        }
+      ],
+      "generic_applications": 0
+    },
+    {
+      "slug": "igf-1",
+      "fda_approved": true,
+      "drugs_at_fda": "marketed",
+      "source_url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=021839",
+      "applications": [
+        {
+          "number": "021839",
+          "type": "BLA",
+          "sponsor": "IPSEN INC",
+          "approved": "2005-08-30",
+          "brands": [
+            "INCRELEX"
+          ],
+          "marketing_status": [
+            "Prescription"
+          ]
+        }
+      ],
+      "generic_applications": 0
+    },
+    {
+      "slug": "igf-1-lr3",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "igf-1-des",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "mgf",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "cjc-1295-no-dac",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "cjc-1295-with-dac",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "ipamorelin",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "tesamorelin",
+      "fda_approved": true,
+      "drugs_at_fda": "marketed",
+      "source_url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=022505",
+      "applications": [
+        {
+          "number": "022505",
+          "type": "BLA",
+          "sponsor": "THERATECHNOLOGIES",
+          "approved": "2010-11-10",
+          "brands": [
+            "EGRIFTA"
+          ],
+          "marketing_status": [
+            "Prescription"
+          ]
+        }
+      ],
+      "generic_applications": 0
+    },
+    {
+      "slug": "sermorelin",
+      "fda_approved": true,
+      "drugs_at_fda": "discontinued only",
+      "source_url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=019863",
+      "applications": [
+        {
+          "number": "019863",
+          "type": "NDA",
+          "sponsor": "EMD SERONO",
+          "approved": "1990-12-28",
+          "brands": [
+            "GEREF"
+          ],
+          "marketing_status": [
+            "Discontinued"
+          ]
+        },
+        {
+          "number": "020443",
+          "type": "NDA",
+          "sponsor": "EMD SERONO INC",
+          "approved": "1997-09-26",
+          "brands": [
+            "GEREF"
+          ],
+          "marketing_status": [
+            "Discontinued"
+          ]
+        }
+      ],
+      "generic_applications": 0
+    },
+    {
+      "slug": "hexarelin",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "ghrp-2",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "ghrp-6",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "mk-677",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "myostatin",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "follistatin",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "apitegromab",
+      "fda_approved": true,
+      "drugs_at_fda": "marketed",
+      "source_url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761463",
+      "applications": [
+        {
+          "number": "761463",
+          "type": "BLA",
+          "sponsor": "SCHOLAR ROCK INC",
+          "approved": "2026-09-11",
+          "brands": [
+            "ISEMBYLD"
+          ],
+          "marketing_status": [
+            "Prescription"
+          ]
+        }
+      ],
+      "generic_applications": 0
+    },
+    {
+      "slug": "trevogrumab",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "emugrobart",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "garetosmab",
+      "fda_approved": true,
+      "drugs_at_fda": "marketed",
+      "source_url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761508",
+      "applications": [
+        {
+          "number": "761508",
+          "type": "BLA",
+          "sponsor": "REGENERON PHARMACEUTICALS, INC",
+          "approved": "2026-08-19",
+          "brands": [
+            "PASATRU"
+          ],
+          "marketing_status": [
+            "Prescription"
+          ]
+        }
+      ],
+      "generic_applications": 0
+    },
+    {
+      "slug": "bimagrumab",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "mots-c",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "humanin",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "ss-31",
+      "fda_approved": true,
+      "drugs_at_fda": "marketed",
+      "source_url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215244",
+      "applications": [
+        {
+          "number": "215244",
+          "type": "NDA",
+          "sponsor": "MIGHTY",
+          "approved": "2025-09-19",
+          "brands": [
+            "FORZINITY"
+          ],
+          "marketing_status": [
+            "Prescription"
+          ]
+        }
+      ],
+      "generic_applications": 0
+    },
+    {
+      "slug": "epitalon",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "endoluten",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "foxo4-dri",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "thymalin",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "thymogen",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "vilon",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "vesugen",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "pinealon",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "bronchogen",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "cardiogen",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0,
+      "note": "CARDIOGEN-82 is rubidium Rb-82 chloride, unrelated to this peptide."
+    },
+    {
+      "slug": "pancragen",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "testagen",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "prostamax",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "vladonix",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "ventfort",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "chelohart",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "cerluten",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "suprefort",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "taxorest",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "testoluten",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "sigumir",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "gotratix",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "svetinorm",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "visoluten",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "semax",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "selank",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "dsip",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "cerebrolysin",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "dihexa",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "melanotan-2",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "melanotan-1",
+      "fda_approved": true,
+      "drugs_at_fda": "marketed",
+      "source_url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=210797",
+      "applications": [
+        {
+          "number": "210797",
+          "type": "NDA",
+          "sponsor": "CLIVUNEL INC",
+          "approved": "2019-10-08",
+          "brands": [
+            "SCENESSE"
+          ],
+          "marketing_status": [
+            "Prescription"
+          ]
+        }
+      ],
+      "generic_applications": 0
+    },
+    {
+      "slug": "pt-141",
+      "fda_approved": true,
+      "drugs_at_fda": "marketed",
+      "source_url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=210557",
+      "applications": [
+        {
+          "number": "210557",
+          "type": "NDA",
+          "sponsor": "COSETTE",
+          "approved": "2019-06-21",
+          "brands": [
+            "VYLEESI (AUTOINJECTOR)"
+          ],
+          "marketing_status": [
+            "Prescription"
+          ]
+        }
+      ],
+      "generic_applications": 0
+    },
+    {
+      "slug": "kisspeptin-10",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "gonadorelin",
+      "fda_approved": true,
+      "drugs_at_fda": "discontinued only",
+      "source_url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=018123",
+      "applications": [
+        {
+          "number": "018123",
+          "type": "NDA",
+          "sponsor": "HIKMA",
+          "approved": "1982-09-30",
+          "brands": [
+            "FACTREL"
+          ],
+          "marketing_status": [
+            "Discontinued"
+          ]
+        },
+        {
+          "number": "019687",
+          "type": "NDA",
+          "sponsor": "FERRING",
+          "approved": "1989-10-10",
+          "brands": [
+            "LUTREPULSE KIT"
+          ],
+          "marketing_status": [
+            "Discontinued"
+          ]
+        }
+      ],
+      "generic_applications": 0
+    },
+    {
+      "slug": "leuprolide",
+      "fda_approved": true,
+      "drugs_at_fda": "marketed",
+      "source_url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=019732",
+      "applications": [
+        {
+          "number": "019010",
+          "type": "NDA",
+          "sponsor": "ABBVIE ENDOCRINE INC",
+          "approved": "1985-04-09",
+          "brands": [
+            "LUPRON"
+          ],
+          "marketing_status": [
+            "Discontinued"
+          ]
+        },
+        {
+          "number": "019732",
+          "type": "NDA",
+          "sponsor": "ABBVIE ENDOCRINE INC",
+          "approved": "1989-01-26",
+          "brands": [
+            "LUPRON DEPOT"
+          ],
+          "marketing_status": [
+            "Prescription"
+          ]
+        },
+        {
+          "number": "020011",
+          "type": "NDA",
+          "sponsor": "ABBVIE ENDOCRINE INC",
+          "approved": "1990-10-22",
+          "brands": [
+            "LUPRON DEPOT"
+          ],
+          "marketing_status": [
+            "Discontinued",
+            "Prescription"
+          ]
+        },
+        {
+          "number": "020263",
+          "type": "NDA",
+          "sponsor": "ABBVIE ENDOCRINE INC",
+          "approved": "1993-04-16",
+          "brands": [
+            "LUPRON DEPOT-PED KIT"
+          ],
+          "marketing_status": [
+            "Discontinued",
+            "Prescription"
+          ]
+        },
+        {
+          "number": "019943",
+          "type": "NDA",
+          "sponsor": "ABBVIE ENDOCRINE INC",
+          "approved": "1995-03-30",
+          "brands": [
+            "LUPRON DEPOT"
+          ],
+          "marketing_status": [
+            "Prescription"
+          ]
+        },
+        {
+          "number": "020517",
+          "type": "NDA",
+          "sponsor": "ABBVIE ENDOCRINE INC",
+          "approved": "1995-12-22",
+          "brands": [
+            "LUPRON DEPOT"
+          ],
+          "marketing_status": [
+            "Prescription"
+          ]
+        },
+        {
+          "number": "020708",
+          "type": "NDA",
+          "sponsor": "ABBVIE ENDOCRINE INC",
+          "approved": "1997-03-07",
+          "brands": [
+            "LUPRON DEPOT"
+          ],
+          "marketing_status": [
+            "Prescription"
+          ]
+        },
+        {
+          "number": "021088",
+          "type": "NDA",
+          "sponsor": "ORTHO MCNEIL JANSSEN",
+          "approved": "2000-03-03",
+          "brands": [
+            "VIADUR"
+          ],
+          "marketing_status": [
+            "Discontinued"
+          ]
+        },
+        {
+          "number": "021343",
+          "type": "NDA",
+          "sponsor": "TOLMAR",
+          "approved": "2002-01-23",
+          "brands": [
+            "ELIGARD KIT"
+          ],
+          "marketing_status": [
+            "Prescription"
+          ]
+        },
+        {
+          "number": "021379",
+          "type": "NDA",
+          "sponsor": "TOLMAR",
+          "approved": "2002-07-24",
+          "brands": [
+            "ELIGARD KIT"
+          ],
+          "marketing_status": [
+            "Prescription"
+          ]
+        },
+        {
+          "number": "021488",
+          "type": "NDA",
+          "sponsor": "TOLMAR",
+          "approved": "2003-02-13",
+          "brands": [
+            "ELIGARD KIT"
+          ],
+          "marketing_status": [
+            "Prescription"
+          ]
+        },
+        {
+          "number": "021731",
+          "type": "NDA",
+          "sponsor": "TOLMAR",
+          "approved": "2004-12-14",
+          "brands": [
+            "ELIGARD KIT"
+          ],
+          "marketing_status": [
+            "Prescription"
+          ]
+        },
+        {
+          "number": "205054",
+          "type": "NDA",
+          "sponsor": "INVAGEN PHARMS",
+          "approved": "2018-08-28",
+          "brands": [
+            "LEUPROLIDE ACETATE FOR DEPOT SUSPENSION"
+          ],
+          "marketing_status": [
+            "Prescription"
+          ]
+        },
+        {
+          "number": "213150",
+          "type": "NDA",
+          "sponsor": "TOLMAR",
+          "approved": "2020-05-01",
+          "brands": [
+            "FENSOLVI KIT"
+          ],
+          "marketing_status": [
+            "Prescription"
+          ]
+        },
+        {
+          "number": "211488",
+          "type": "NDA",
+          "sponsor": "ACCORD",
+          "approved": "2021-05-25",
+          "brands": [
+            "CAMCEVI KIT"
+          ],
+          "marketing_status": [
+            "Prescription"
+          ]
+        },
+        {
+          "number": "219745",
+          "type": "NDA",
+          "sponsor": "ACCORD",
+          "approved": "2025-08-25",
+          "brands": [
+            "CAMCEVI ETM"
+          ],
+          "marketing_status": [
+            "Prescription"
+          ]
+        },
+        {
+          "number": "213225",
+          "type": "NDA",
+          "sponsor": "SUN PHARM",
+          "approved": "2026-08-26",
+          "brands": [
+            "VOBRIG"
+          ],
+          "marketing_status": [
+            "Discontinued"
+          ]
+        }
+      ],
+      "generic_applications": 10
+    },
+    {
+      "slug": "triptorelin",
+      "fda_approved": true,
+      "drugs_at_fda": "marketed",
+      "source_url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=020715",
+      "applications": [
+        {
+          "number": "020715",
+          "type": "NDA",
+          "sponsor": "VERITY",
+          "approved": "2000-06-15",
+          "brands": [
+            "TRELSTAR"
+          ],
+          "marketing_status": [
+            "Prescription"
+          ]
+        },
+        {
+          "number": "021288",
+          "type": "NDA",
+          "sponsor": "VERITY",
+          "approved": "2001-06-29",
+          "brands": [
+            "TRELSTAR"
+          ],
+          "marketing_status": [
+            "Prescription"
+          ]
+        },
+        {
+          "number": "022437",
+          "type": "NDA",
+          "sponsor": "VERITY",
+          "approved": "2010-03-10",
+          "brands": [
+            "TRELSTAR"
+          ],
+          "marketing_status": [
+            "Prescription"
+          ]
+        },
+        {
+          "number": "208956",
+          "type": "NDA",
+          "sponsor": "AZURITY",
+          "approved": "2017-06-29",
+          "brands": [
+            "TRIPTODUR KIT"
+          ],
+          "marketing_status": [
+            "Prescription"
+          ]
+        }
+      ],
+      "generic_applications": 0
+    },
+    {
+      "slug": "hcg",
+      "fda_approved": true,
+      "drugs_at_fda": "marketed",
+      "source_url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=017692",
+      "applications": [
+        {
+          "number": "017067",
+          "type": "BLA",
+          "sponsor": "FRESENIUS KABI USA",
+          "approved": "1973-03-05",
+          "brands": [
+            "CHORIONIC GONADOTROPIN"
+          ],
+          "marketing_status": [
+            "Discontinued",
+            "Prescription"
+          ]
+        },
+        {
+          "number": "017016",
+          "type": "BLA",
+          "sponsor": "FERRING",
+          "approved": "1974-01-15",
+          "brands": [
+            "CHORIONIC GONADOTROPIN"
+          ],
+          "marketing_status": [
+            "Discontinued",
+            "Prescription"
+          ]
+        },
+        {
+          "number": "017054",
+          "type": "BLA",
+          "sponsor": "BEL MAR",
+          "approved": "1974-03-26",
+          "brands": [
+            "CHORIONIC GONADOTROPIN"
+          ],
+          "marketing_status": [
+            "Discontinued"
+          ]
+        },
+        {
+          "number": "017055",
+          "type": "BLA",
+          "sponsor": "FERRING",
+          "approved": "1974-12-13",
+          "brands": [
+            "A.P.L."
+          ],
+          "marketing_status": [
+            "Discontinued"
+          ]
+        },
+        {
+          "number": "017692",
+          "type": "BLA",
+          "sponsor": "ORGANON USA LLC",
+          "approved": "1976-10-20",
+          "brands": [
+            "PREGNYL"
+          ],
+          "marketing_status": [
+            "Prescription"
+          ]
+        },
+        {
+          "number": "021149",
+          "type": "BLA",
+          "sponsor": "EMD SERONO",
+          "approved": "2000-09-20",
+          "brands": [
+            "OVIDREL"
+          ],
+          "marketing_status": [
+            "Discontinued",
+            "Prescription"
+          ]
+        }
+      ],
+      "generic_applications": 5
+    },
+    {
+      "slug": "oxytocin",
+      "fda_approved": true,
+      "drugs_at_fda": "marketed",
+      "source_url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=018261",
+      "applications": [
+        {
+          "number": "012285",
+          "type": "NDA",
+          "sponsor": "RTRX",
+          "approved": null,
+          "brands": [
+            "SYNTOCINON"
+          ],
+          "marketing_status": [
+            "Discontinued"
+          ]
+        },
+        {
+          "number": "018245",
+          "type": "NDA",
+          "sponsor": "NOVARTIS",
+          "approved": "1980-04-17",
+          "brands": [
+            "SYNTOCINON"
+          ],
+          "marketing_status": [
+            "Discontinued"
+          ]
+        },
+        {
+          "number": "018243",
+          "type": "NDA",
+          "sponsor": "HIKMA",
+          "approved": "1980-04-29",
+          "brands": [
+            "OXYTOCIN"
+          ],
+          "marketing_status": [
+            "Prescription"
+          ]
+        },
+        {
+          "number": "018248",
+          "type": "NDA",
+          "sponsor": "FRESENIUS KABI USA",
+          "approved": "1980-07-09",
+          "brands": [
+            "OXYTOCIN"
+          ],
+          "marketing_status": [
+            "Prescription"
+          ]
+        },
+        {
+          "number": "018261",
+          "type": "NDA",
+          "sponsor": "PH HEALTH",
+          "approved": "1980-11-19",
+          "brands": [
+            "PITOCIN"
+          ],
+          "marketing_status": [
+            "Prescription"
+          ]
+        },
+        {
+          "number": "019185",
+          "type": "NDA",
+          "sponsor": "ABBOTT",
+          "approved": "1985-03-29",
+          "brands": [
+            "OXYTOCIN 10 USP UNITS IN DEXTROSE 5%",
+            "OXYTOCIN 20 USP UNITS IN DEXTROSE 5%",
+            "OXYTOCIN 5 USP UNITS IN DEXTROSE 5%"
+          ],
+          "marketing_status": [
+            "Discontinued"
+          ]
+        }
+      ],
+      "generic_applications": 3
+    },
+    {
+      "slug": "fsh",
+      "fda_approved": true,
+      "drugs_at_fda": "marketed",
+      "source_url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=020378",
+      "applications": [
+        {
+          "number": "020378",
+          "type": "BLA",
+          "sponsor": "EMD SERONO",
+          "approved": "1997-09-29",
+          "brands": [
+            "GONAL-F"
+          ],
+          "marketing_status": [
+            "Discontinued",
+            "Prescription"
+          ]
+        },
+        {
+          "number": "020582",
+          "type": "BLA",
+          "sponsor": "ORGANON USA INC",
+          "approved": "1997-09-29",
+          "brands": [
+            "FOLLISTIM"
+          ],
+          "marketing_status": [
+            "Discontinued"
+          ]
+        },
+        {
+          "number": "021211",
+          "type": "BLA",
+          "sponsor": "ORGANON USA LLC",
+          "approved": "2004-03-23",
+          "brands": [
+            "FOLLISTIM AQ"
+          ],
+          "marketing_status": [
+            "Discontinued",
+            "Prescription"
+          ]
+        },
+        {
+          "number": "021765",
+          "type": "BLA",
+          "sponsor": "EMD SERONO",
+          "approved": "2004-03-25",
+          "brands": [
+            "GONAL-F",
+            "GONAL-F RFF"
+          ],
+          "marketing_status": [
+            "Discontinued",
+            "Prescription"
+          ]
+        },
+        {
+          "number": "021684",
+          "type": "BLA",
+          "sponsor": "EMD SERONO",
+          "approved": "2004-05-25",
+          "brands": [
+            "GONAL-F RFF REDI-JECT"
+          ],
+          "marketing_status": [
+            "Prescription"
+          ]
+        },
+        {
+          "number": "021273",
+          "type": "BLA",
+          "sponsor": "ORGANON USA INC",
+          "approved": "2005-08-26",
+          "brands": [
+            "FOLLISTIM AQ"
+          ],
+          "marketing_status": [
+            "Discontinued"
+          ]
+        }
+      ],
+      "generic_applications": 0
+    },
+    {
+      "slug": "thymosin-alpha-1",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "ll-37",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "kpv",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "hgh-fragment-176-191",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "aod-9604",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "adipotide",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "5-amino-1mq",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "nad-plus",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "glutathione",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0,
+      "note": "Irrigating solutions such as BSS PLUS list glutathione disulfide, the oxidized form. No reduced glutathione product."
+    },
+    {
+      "slug": "vasopressin",
+      "fda_approved": true,
+      "drugs_at_fda": "marketed",
+      "source_url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=204485",
+      "applications": [
+        {
+          "number": "003402",
+          "type": "NDA",
+          "sponsor": "PARKE DAVIS",
+          "approved": null,
+          "brands": [
+            "PITRESSIN TANNATE"
+          ],
+          "marketing_status": [
+            "Discontinued"
+          ]
+        },
+        {
+          "number": "204485",
+          "type": "NDA",
+          "sponsor": "PH HEALTH",
+          "approved": "2014-04-17",
+          "brands": [
+            "VASOSTRICT"
+          ],
+          "marketing_status": [
+            "Discontinued",
+            "Prescription"
+          ]
+        },
+        {
+          "number": "212593",
+          "type": "NDA",
+          "sponsor": "AM REGENT",
+          "approved": "2020-08-03",
+          "brands": [
+            "VASOPRESSIN"
+          ],
+          "marketing_status": [
+            "Prescription"
+          ]
+        },
+        {
+          "number": "217569",
+          "type": "NDA",
+          "sponsor": "BAXTER HLTHCARE CORP",
+          "approved": "2023-09-29",
+          "brands": [
+            "VASOPRESSIN IN SODIUM CHLORIDE 0.9%"
+          ],
+          "marketing_status": [
+            "Prescription"
+          ]
+        },
+        {
+          "number": "217766",
+          "type": "NDA",
+          "sponsor": "LONG GROVE PHARMS",
+          "approved": "2024-07-11",
+          "brands": [
+            "VASOPRESSIN IN SODIUM CHLORIDE 0.9%"
+          ],
+          "marketing_status": [
+            "Discontinued",
+            "Prescription"
+          ]
+        }
+      ],
+      "generic_applications": 10
+    },
+    {
+      "slug": "somatostatin",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0,
+      "note": "SANDOSTATIN is octreotide, an analog. No somatostatin product."
+    },
+    {
+      "slug": "calcitonin",
+      "fda_approved": true,
+      "drugs_at_fda": "marketed",
+      "source_url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=017808",
+      "applications": [
+        {
+          "number": "017497",
+          "type": "NDA",
+          "sponsor": "SANOFI AVENTIS US",
+          "approved": null,
+          "brands": [
+            "CALCIMAR"
+          ],
+          "marketing_status": [
+            "Discontinued"
+          ]
+        },
+        {
+          "number": "017769",
+          "type": "NDA",
+          "sponsor": "SANOFI AVENTIS US",
+          "approved": "1978-04-17",
+          "brands": [
+            "CALCIMAR"
+          ],
+          "marketing_status": [
+            "Discontinued"
+          ]
+        },
+        {
+          "number": "017808",
+          "type": "NDA",
+          "sponsor": "MYLAN IRELAND LTD",
+          "approved": "1986-07-03",
+          "brands": [
+            "MIACALCIN"
+          ],
+          "marketing_status": [
+            "Discontinued",
+            "Prescription"
+          ]
+        },
+        {
+          "number": "020313",
+          "type": "NDA",
+          "sponsor": "SAPTALIS PHARMS",
+          "approved": "1995-08-17",
+          "brands": [
+            "MIACALCIN"
+          ],
+          "marketing_status": [
+            "Discontinued"
+          ]
+        },
+        {
+          "number": "021406",
+          "type": "NDA",
+          "sponsor": "UPSHER SMITH LABS",
+          "approved": "2005-08-12",
+          "brands": [
+            "FORTICAL"
+          ],
+          "marketing_status": [
+            "Discontinued"
+          ]
+        }
+      ],
+      "generic_applications": 12
+    },
+    {
+      "slug": "amylin",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0,
+      "note": "SYMLIN is pramlintide, an analog with its own entry. No human amylin product."
+    },
+    {
+      "slug": "pramlintide",
+      "fda_approved": true,
+      "drugs_at_fda": "discontinued only",
+      "source_url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=021332",
+      "applications": [
+        {
+          "number": "021332",
+          "type": "NDA",
+          "sponsor": "ASTRAZENECA AB",
+          "approved": "2005-03-16",
+          "brands": [
+            "SYMLIN"
+          ],
+          "marketing_status": [
+            "Discontinued"
+          ]
+        }
+      ],
+      "generic_applications": 0
+    },
+    {
+      "slug": "acth",
+      "fda_approved": true,
+      "drugs_at_fda": "marketed",
+      "source_url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=008372",
+      "applications": [
+        {
+          "number": "007504",
+          "type": "NDA",
+          "sponsor": "SANOFI AVENTIS US",
+          "approved": "1950-07-03",
+          "brands": [
+            "ACTHAR"
+          ],
+          "marketing_status": [
+            "Discontinued"
+          ]
+        },
+        {
+          "number": "008317",
+          "type": "NDA",
+          "sponsor": "PARKEDALE",
+          "approved": "1952-03-14",
+          "brands": [
+            "ACTH"
+          ],
+          "marketing_status": [
+            "Discontinued"
+          ]
+        },
+        {
+          "number": "008372",
+          "type": "NDA",
+          "sponsor": "MALLINCKRODT IRELAND",
+          "approved": "1952-04-29",
+          "brands": [
+            "ACTHAR GEL",
+            "ACTHAR GEL (AUTOINJECTOR)"
+          ],
+          "marketing_status": [
+            "Discontinued",
+            "Prescription"
+          ]
+        },
+        {
+          "number": "008975",
+          "type": "NDA",
+          "sponsor": "ANI PHARMS",
+          "approved": "1954-06-16",
+          "brands": [
+            "PURIFIED CORTROPHIN GEL"
+          ],
+          "marketing_status": [
+            "Discontinued",
+            "Prescription"
+          ]
+        },
+        {
+          "number": "009854",
+          "type": "NDA",
+          "sponsor": "ANI PHARMS",
+          "approved": "1955-07-29",
+          "brands": [
+            "CORTROPHIN-ZINC"
+          ],
+          "marketing_status": [
+            "Discontinued"
+          ]
+        },
+        {
+          "number": "010831",
+          "type": "NDA",
+          "sponsor": "ORGANICS LAGRANGE",
+          "approved": "1957-09-12",
+          "brands": [
+            "CORTICOTROPIN"
+          ],
+          "marketing_status": [
+            "Discontinued"
+          ]
+        },
+        {
+          "number": "022432",
+          "type": "NDA",
+          "sponsor": "QUESTCOR PHARMA",
+          "approved": "2010-10-15",
+          "brands": [
+            "H.P. ACTHAR GEL"
+          ],
+          "marketing_status": [
+            "Prescription"
+          ]
+        }
+      ],
+      "generic_applications": 1
+    },
+    {
+      "slug": "secretin",
+      "fda_approved": true,
+      "drugs_at_fda": "marketed",
+      "source_url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=021256",
+      "applications": [
+        {
+          "number": "018290",
+          "type": "NDA",
+          "sponsor": "FERRING",
+          "approved": null,
+          "brands": [
+            "SECRETIN-FERRING"
+          ],
+          "marketing_status": [
+            "Discontinued"
+          ]
+        },
+        {
+          "number": "021136",
+          "type": "NDA",
+          "sponsor": "CHIRHOCLIN",
+          "approved": "2002-04-04",
+          "brands": [
+            "SECREFLO"
+          ],
+          "marketing_status": [
+            "Discontinued"
+          ]
+        },
+        {
+          "number": "021209",
+          "type": "NDA",
+          "sponsor": "CHIRHOCLIN",
+          "approved": "2002-04-04",
+          "brands": [
+            "PORCINE SECRETIN"
+          ],
+          "marketing_status": [
+            "Prescription"
+          ]
+        },
+        {
+          "number": "021256",
+          "type": "NDA",
+          "sponsor": "CHIRHOCLIN",
+          "approved": "2004-04-09",
+          "brands": [
+            "CHIRHOSTIM"
+          ],
+          "marketing_status": [
+            "Prescription"
+          ]
+        }
+      ],
+      "generic_applications": 0
+    },
+    {
+      "slug": "vip",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "ghrelin",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    },
+    {
+      "slug": "apelin",
+      "fda_approved": false,
+      "drugs_at_fda": "not listed",
+      "source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "applications": [],
+      "generic_applications": 0
+    }
+  ]
+}

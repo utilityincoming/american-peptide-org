@@ -16,6 +16,20 @@ type Release = {
 const drugsAtFda = (number: string) =>
   `https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=${number}`;
 const releaseNotes: Record<string, Release["notes"]> = {
+  "2026-12-24": {
+    "changed:cagrilintide:fda_approval_source_url": {
+      reason: "Erratum E-005. Points to the application behind the corrected flag.", source: drugsAtFda("220573"),
+    },
+    "changed:cagrilintide:fda_approved": {
+      reason: "Erratum E-005. Approved in combination with semaglutide as GLEMWAY, NDA 220573, on 17 December 2026.", source: drugsAtFda("220573"),
+    },
+    "changed:gonadorelin:fda_approved": {
+      reason: "Erratum E-005. Approved as FACTREL, NDA 018123, on 30 September 1982. Since discontinued.", source: drugsAtFda("018123"),
+    },
+    "changed:sermorelin:fda_approved": {
+      reason: "Erratum E-005. Approved as GEREF, NDA 019863, on 28 December 1990. Since discontinued.", source: drugsAtFda("019863"),
+    },
+  },
   "2026-12-23": {
     "changed:apitegromab:aliases": {
       reason: "Erratum E-003. SRK-439 is a different Scholar Rock antibody, not a name for apitegromab.",

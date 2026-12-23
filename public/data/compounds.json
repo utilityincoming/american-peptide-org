@@ -1,6 +1,6 @@
 {
   "title": "American Peptide compound identity table",
-  "version": "2026-12-23",
+  "version": "2026-12-24",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "source": "https://americanpeptide.com/catalog",
   "fields_note": "Identity and registry fields only. Narrative monographs stay on americanpeptide.com.",
@@ -234,8 +234,8 @@
       "cas": "1415456-99-3",
       "pubchem_cid": 171397054,
       "uniprot_id": null,
-      "fda_approved": false,
-      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_approved": true,
+      "fda_approval_source_url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220573",
       "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "Fatty-acid acylation",
@@ -1059,7 +1059,7 @@
       "cas": "86168-78-7",
       "pubchem_cid": 16132413,
       "uniprot_id": null,
-      "fda_approved": false,
+      "fda_approved": true,
       "fda_approval_source_url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=019863",
       "fda_checked_at": "2026-12-23",
       "synthetic_features": [
@@ -2278,7 +2278,7 @@
       "cas": "33515-09-2",
       "pubchem_cid": 638793,
       "uniprot_id": null,
-      "fda_approved": false,
+      "fda_approved": true,
       "fda_approval_source_url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=018123",
       "fda_checked_at": "2026-12-23",
       "synthetic_features": [
@@ -2930,6 +2930,6 @@
       "unlisted": false
     }
   ],
-  "citation": "American Peptide Project. Compound identity table. Version 2026-12-23. https://americanpeptide.org/data/2026-12-23/compounds.json",
+  "citation": "American Peptide Project. Compound identity table. Version 2026-12-24. https://americanpeptide.org/data/2026-12-24/compounds.json",
   "retrieved": "2026-11-18"
 }

@@ -86,6 +86,7 @@ function RecordDetail({ row, number, file, note }: { row: Row; number: number; f
       <a href={file.url}>Snapshot JSON</a>
       {file.id === "pk-half-lives" && <a href="/errata#e-002">Erratum E-002</a>}
       {file.id === "compounds" && file.snapshot < "2026-12-23" && <a href="/errata#e-003">Erratum E-003</a>}
+      {file.id === "compounds" && file.snapshot < "2026-12-24" && <a href="/errata#e-005">Erratum E-005</a>}
       {row.pubchem_cid && <a href={`https://pubchem.ncbi.nlm.nih.gov/compound/${row.pubchem_cid}`}>PubChem</a>}
       {row.nct_id && <a href={`https://clinicaltrials.gov/study/${row.nct_id}`}>ClinicalTrials.gov</a>}
     </div>

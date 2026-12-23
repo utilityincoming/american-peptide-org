@@ -5,7 +5,11 @@ directory, then run from the repository root:
 
     python3 -I scripts/fda_approvals.py --drugsfda DIR --date YYYY-MM-DD
 
-This writes public/data/sources/fda-approvals-DATE.json, which lists the
+fda_approved is true if the FDA has ever approved a product containing the
+entry, alone or in combination, including products since discontinued. Tentative approvals do not count.
+
+This writes public/data/sources/fda-approvals-DATE.json, or DATE-r2 and so on
+if that file exists, since published evidence is not rewritten. It lists the
 applications behind each value, and sets fda_approval_source_url and
 fda_checked_at in public/data/compounds.json. It never changes fda_approved.
 Disagreements are printed, and the exit status is 1, so a person reads the
@@ -34,6 +38,7 @@ INGREDIENTS = {
     "semaglutide": r"SEMAGLUTIDE",
     "liraglutide": r"LIRAGLUTIDE",
     "tirzepatide": r"TIRZEPATIDE",
+    "cagrilintide": r".*\bCAGRILINTIDE\b.*",
     "cagrisema": r"SEMAGLUTIDE[,;] CAGRILINTIDE|CAGRILINTIDE[,;] SEMAGLUTIDE",
     "orforglipron": r"ORFORGLIPRON.*",
     "dulaglutide": r"DULAGLUTIDE",
@@ -65,7 +70,6 @@ INGREDIENTS = {
 }
 # Matches on a name or alias that are not approvals of the entry itself.
 OTHER = {
-    "cagrilintide": "Approved only in fixed combination with semaglutide (GLEMWAY, NDA 220573), listed here as cagrisema. No cagrilintide-only product.",
     "cardiogen": "CARDIOGEN-82 is rubidium Rb-82 chloride, unrelated to this peptide.",
     "amylin": "SYMLIN is pramlintide, an analog with its own entry. No human amylin product.",
     "somatostatin": "SANDOSTATIN is octreotide, an analog. No somatostatin product.",
@@ -169,17 +173,23 @@ def main():
         "source": "https://www.fda.gov/media/89850/download",
         "source_page": FILES_PAGE,
         "note": "Matched on active ingredient. Applications lists NDAs and BLAs; abbreviated applications are counted. "
+                "fda_approved is true if any product containing the entry was ever approved, alone or in combination, including products since discontinued.  "
                 "Discontinued is the Drugs@FDA marketing status and does not say why a product left the market.",
         "records": records,
     }
-    (DATA / "sources" / f"fda-approvals-{args.date}.json").write_text(
-        json.dumps(evidence, indent=2, ensure_ascii=False) + "\n", encoding="utf8")
+    output = DATA / "sources" / f"fda-approvals-{args.date}.json"
+    revision = 2
+    while output.exists():
+        output = DATA / "sources" / f"fda-approvals-{args.date}-r{revision}.json"
+        revision += 1
+    output.write_text(json.dumps(evidence, indent=2, ensure_ascii=False) + "\n", encoding="utf8")
+    print(f"Wrote {output}")
 
-    disagree = [r["slug"] for r in records if r["fda_approved"] != (r["drugs_at_fda"] == "marketed")]
+    disagree = [r["slug"] for r in records if r["fda_approved"] != (r["drugs_at_fda"] != "not listed")]
     for record in records:
         if record["drugs_at_fda"] == "discontinued only":
             print(f"discontinued only: {record['slug']} (fda_approved {str(record['fda_approved']).lower()})")
-    print(f"Checked {len(records)} records. Not matching current marketing: {', '.join(disagree) or 'none'}")
+    print(f"Checked {len(records)} records. Not matching Drugs@FDA: {', '.join(disagree) or 'none'}")
     sys.exit(bool(disagree))
 
 

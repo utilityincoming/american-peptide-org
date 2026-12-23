@@ -17,6 +17,7 @@ const sections = [
   { id: "schema-releases", label: "Schema releases" },
   { id: "versioning", label: "Versioning policy" },
   ...updates.map(({ date }) => ({ id: `snapshot-${date}`, label: longDate(date) })),
+  { id: "snapshot-2026-12-24", label: "24 December 2026" },
   { id: "snapshot-2026-12-23", label: "23 December 2026" },
   { id: "benchmark-2026", label: "2026 trial benchmark" },
   { id: "refresh-2026-12-13", label: "13 December 2026" },
@@ -108,6 +109,19 @@ export default function ChangelogPage() {
               {changes!.map((change) => <li key={change}>{change}</li>)}
             </ul>
           </section>)}
+          <h2 id="snapshot-2026-12-24">2026-12-24 — dataset snapshot and erratum E-005</h2>
+          <ul>
+            <li id="dataset-2026-12-24">
+              Released dataset snapshot 2026-12-24. <code>fda_approved</code> now has a stated meaning: true if the FDA
+              has ever approved a product containing the entry, alone or in combination, including products since
+              discontinued. Under <a href="/errata#e-005">E-005</a>, sermorelin, gonadorelin and cagrilintide change to <code>true</code>.
+            </li>
+            <li>
+              The <a href="/data/sources/fda-approvals-2026-12-23-r2.json">approval evidence</a> gives the marketing
+              status of each product. The first version of that file stays as published.
+            </li>
+            <li>Half-life inputs (44 rows) and the trials index (25 studies) are carried forward unchanged.</li>
+          </ul>
           <h2 id="snapshot-2026-12-23">2026-12-23 — dataset snapshot and erratum E-003</h2>
           <ul>
             <li id="dataset-2026-12-23">
