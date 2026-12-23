@@ -164,8 +164,8 @@ export default function ErrataPage() {
             a record that sets <code>scope</code>.
           </p>
           <p>
-            <strong>What the /v0.1 URL promises.</strong> [PENDING DECISION BEFORE MERGE: frozen to 0.1.1, or tracking
-            the newest 0.1 patch. The spec text says frozen and the versioning policy says both.]
+            <strong>What the /v0.1 URL promises.</strong> The <code>v0.1</code> URL is frozen to the 0.1.1 text, as that
+            text says. The policy also said it tracks the newest patch. That was wrong and has been removed.
           </p>
           <p>
             <strong>What did not change.</strong> The 0.1.0 and 0.1.1 texts and schemas stay as published, and 0.1.1

@@ -74,14 +74,15 @@ export default function ChangelogPage() {
           <ul>
             <li>
               <strong>Patch</strong> (<code>0.1.0</code> → <code>0.1.1</code>): clarifications and errata. No field is
-              added, removed, renamed, or given a new meaning, so a record valid under the old patch is still valid. The
-              frozen <Link href="/standards/evidence-tier/v0.1">v0.1</Link> URL tracks the newest patch; a path like{" "}
-              <Link href="/standards/evidence-tier/0.1.1">0.1.1</Link> pins one exactly.
+              added, removed, renamed, or given a new meaning, so a record valid under the old patch is still valid. Each
+              patch has its own path, such as <Link href="/standards/evidence-tier/0.1.1">0.1.1</Link>. The{" "}
+              <Link href="/standards/evidence-tier/v0.1">v0.1</Link> URL is frozen to 0.1.1 and will not move to a later
+              patch. Version 0.1.1 itself broke this rule; see <Link href="/errata#e-004">E-004</Link>.
             </li>
             <li>
               <strong>Minor</strong> (<code>0.1.x</code> → <code>0.2.0</code>): additive and backward compatible. New
               optional fields or tiers may appear; existing ones keep their meaning. Records valid under the prior minor
-              stay valid. Each minor gets its own frozen URL.
+              stay valid. Each minor release gets its own path.
             </li>
             <li>
               <strong>Major</strong> (<code>0.x</code> → <code>1.0</code>): breaking. A field may be removed, made
@@ -93,8 +94,7 @@ export default function ChangelogPage() {
             <strong>Deprecation.</strong> Before a field or tier is removed in a later major, it is marked deprecated in a
             minor release and stays accepted for at least one subsequent minor, with the replacement named here and in
             the spec text. Superseded versions remain resolvable at their URLs indefinitely; see{" "}
-            <Link href="/standards/evidence-tier/0.1.0">0.1.0</Link> for an archived example. To depend on a specific
-            shape, cite a pinned patch URL rather than <code>v0.1</code>.
+            <Link href="/standards/evidence-tier/0.1.0">0.1.0</Link> for an archived example. Cite the full version, such as <code>0.1.1</code>.
           </p>
         </div>
         <div className={styles.timeline}>
@@ -141,6 +141,10 @@ export default function ChangelogPage() {
             <li>
               Recorded erratum <a href="/errata#e-004">E-004</a>: schema 0.1.1 added the <code>scope</code> field in a
               patch release, which the versioning policy does not allow.
+            </li>
+            <li>
+              The <a href="#versioning">versioning policy</a> now says one thing about the v0.1 URL: it is frozen to
+              0.1.1 and will not move to a later patch. It previously also said the URL tracks the newest patch.
             </li>
             <li>
               <Link href="/standards/evidence-tier/0.1.1">/standards/evidence-tier/0.1.1</Link> is now the canonical URL

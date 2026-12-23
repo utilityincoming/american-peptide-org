@@ -25,8 +25,7 @@ export default function CitePage() {
       <p className="kicker">Citation</p>
       <h1 className="page-title">How to cite this record</h1>
       <p>
-        Cite the URL that names the version you used. The v0.1 path is the line. A patch path is for a sentence that
-        must name 0.1.1 or the archived 0.1.0 text. Dataset files are dated snapshots. General page citations point to the page source at a specific
+        Cite the URL that names the version you used. For the schema, use the full version path, such as 0.1.1. The v0.1 path is frozen to the same text. Dataset files are dated snapshots. General page citations point to the page source at a specific
         public Git commit. DataCite metadata also links to the rendered page, where interactive views retain their
         schema selections.
       </p>
@@ -46,7 +45,7 @@ export default function CitePage() {
             <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
           </CitationCard>
           <p>
-            Patch pin, when the citation has to say 0.1.1:{" "}
+            The canonical URL is{" "}
             <Link href="/standards/evidence-tier/0.1.1">/standards/evidence-tier/0.1.1</Link>. The superseded shape,
             including the freshness defect in erratum <Link href="/errata#e-001">E-001</Link>, stays at{" "}
             <Link href="/standards/evidence-tier/0.1.0">/standards/evidence-tier/0.1.0</Link>.

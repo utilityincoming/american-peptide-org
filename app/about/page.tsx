@@ -69,19 +69,16 @@ export default function AboutPage() {
         <section>
           <h2 id="publisher">Publisher</h2>
           <p>
-            Work on this site is credited to the American Peptide Project, which is run by [PLACEHOLDER: legal name of
-            the person or organization, and its form, for example LLC], based in [PLACEHOLDER: city, state and
-            country]. The <a href={REPO}>public source repository</a> contains publication sources, release
+            Work on this site is credited to the American Peptide Project. The <a href={REPO}>public source repository</a> contains publication sources, release
             artifacts, and revision history.
           </p>
-          <p>Funding: [PLACEHOLDER: who pays for this work, and any commercial interest in the compounds listed].</p>
         </section>
         <section>
           <h2 id="contact">Contact</h2>
           <p>
             Report a wrong value with the <a href={`${REPO}/issues/new?template=data-correction.yml`}>data correction
             form</a>, or comment on the schema with the <a href={`${REPO}/issues/new?template=spec-feedback.yml`}>spec
-            feedback form</a>. Both open public GitHub issues. For anything else, write to [PLACEHOLDER: contact email].
+            feedback form</a>. Both open public GitHub issues.
           </p>
         </section>
         <section>
@@ -90,8 +87,7 @@ export default function AboutPage() {
             <a href={COM}>AmericanPeptide.com</a> is the project's catalog and interactive tools. This site publishes
             the standards, methods, and dated datasets behind them. The compound identity table is drawn from the .com
             catalog and corrected here through dated snapshots and errata, so the two can differ. Cite this site, not
-            the live catalog. Both sites are operated by [PLACEHOLDER: confirm the same publisher, or name the .com
-            operator].
+            the live catalog.
           </p>
         </section>
         <section>
