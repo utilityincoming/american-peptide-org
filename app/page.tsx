@@ -16,7 +16,7 @@ const CARDS = [
     icon: "M8 3h8M10 3v7l-6 10q0 1 2 1h12q2 0 2-1l-6-10V3M8 14h8",
     kicker: "How the numbers are made",
     title: "Calculator methods",
-    body: "Reconstitution, blend draws, the beta blend screen, and single-compartment pharmacokinetics: formulas, assumptions, edge cases, and the unit-arithmetic scope note.",
+    body: "Check formulas and worked examples for reconstitution, blends and pharmacokinetic half-life.",
   },
   {
     href: "/data",
@@ -50,13 +50,12 @@ export default function HomePage() {
           <p className="kicker">The American Peptide Project</p>
           <h1>Standards <em>you can cite.</em></h1>
           <p className="lede">
-            American Peptide is an American peptide company building open research infrastructure. We publish
-            evidence standards, scientific methods, and versioned datasets at no cost, with open-source code
-            you can inspect and reuse.
+            American Peptide publishes open standards, calculator methods and research data for peptide science.
+            Trace claims to their sources, explore clinical trial records and cite the exact version you used.
           </p>
           <p className="hero-links">
             <Link prefetch={false} href="/standards/evidence-tier">Read the evidence standard <Arrow /></Link>
-            <Link prefetch={false} href="/open-source">Explore the open-source code</Link>
+            <Link prefetch={false} href="/methods/reconstitution">Reconstitution calculator method</Link>
           </p>
         </div>
         <img className="hero-art" src="/assets/ribbon.svg" alt="" width="600" height="450"
@@ -75,6 +74,19 @@ export default function HomePage() {
           </Link>
         ))}
       </div>
+      <section className="versions prose">
+        <p className="kicker">Research spotlight · 16 December 2026</p>
+        <h2>Five peptides in the trial registry</h2>
+        <p>
+          ClinicalTrials.gov first posted 175 interventional studies naming at least one of five selected peptides
+          from January 1 through December 16, 2026. The same period in 2025 had 130. The registry also grew,
+          so the share changed much less than the study count.
+        </p>
+        <div className="hero-links">
+          <Link prefetch={false} href="/reports/peptide-research-2026">Read the 2026 research report <Arrow /></Link>
+          <Link prefetch={false} href="/data/trial-cohort">Browse all 899 studies</Link>
+        </div>
+      </section>
       <section className="versions">
         <h2 className="kicker">Current public versions</h2>
         <ul>
@@ -87,7 +99,6 @@ export default function HomePage() {
             <Link prefetch={false} href="/errata#e-003">E-003</Link> corrects three FDA approval values.
           </li>
           <li><Link prefetch={false} href="/news/2026-trial-benchmark">Project news · More studies, a small shift in registry share</Link></li>
-          <li><Link prefetch={false} href="/reports/peptide-research-2026">Peptide research 2026</Link> covers 899 registered studies across five interventions.</li>
           <li>
             Dataset snapshot <time dateTime={DATASET_SNAPSHOT}>{longDate(DATASET_SNAPSHOT)}</time>. See the{" "}
             <Link prefetch={false} href="/changelog">changelog</Link> and the <Link prefetch={false} href="/cite">citation forms</Link>.

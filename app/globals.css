@@ -558,6 +558,7 @@ main button:disabled { opacity: .55; cursor: default; }
   border-top: 1px solid var(--border-subtle);
   font: 560 1.2rem/1.3 var(--display);
 }
+.pipeline .card p { padding: 0 1.1rem 1.1rem; }
 .pipeline .icon { color: var(--brand-accent); }
 .pipeline picture, .section-art, .method-art {
   display: grid;

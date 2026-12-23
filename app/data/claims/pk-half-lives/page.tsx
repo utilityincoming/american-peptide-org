@@ -12,7 +12,7 @@ const FILE = `/data/claims/pk-half-lives-${claimsFile.version}.json`;
 const SOURCES = claimsFile.derived_from[1].replace("https://americanpeptide.org", "");
 
 export const metadata: Metadata = {
-  title: "Half-life claims",
+  title: "Peptide half-life sources and claims",
   description: "The calculator half-life table re-expressed as Evidence Tier 0.1.1 claims, with FDA label sources and a table cross-check.",
   alternates: { canonical: PATH },
 };
@@ -76,6 +76,7 @@ export default function HalfLifeClaimsPage() {
         <ul>
           <li><a href={FILE} download>Claims file</a> (JSON, {summary.claims} claims, version <time dateTime={claimsFile.version.slice(0, 10)}>{claimsFile.version}</time>)</li>
           <li><a href={SOURCES}>FDA label excerpts</a> with the quoted sentence behind each clinical value</li>
+          <li><Link href="/methods/pharmacokinetics#worked-example">How the model uses a half-life range</Link></li>
           <li><Link href="/standards/evidence-tier/validate">Validate a claim</Link> against the published schema</li>
         </ul>
       </div>

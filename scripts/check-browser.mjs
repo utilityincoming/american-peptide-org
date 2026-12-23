@@ -127,6 +127,16 @@ try {
   assert.equal(await page.locator("details[open]").count(), 0);
 
   await page.setViewportSize({ width: 768, height: 850 });
+  await page.goto(origin);
+  await page.locator('main a[href="/methods/reconstitution"]').click();
+  await page.waitForURL(origin + "/methods/reconstitution");
+  assert.equal(await page.locator("main h1").innerText(), "Peptide reconstitution calculator method");
+  const calculator = page.getByRole("link", { name: "Open calculator on AmericanPeptide.com" });
+  assert.equal(await calculator.getAttribute("href"), "https://americanpeptide.com/tools/reconstitution-calculator");
+  await page.getByRole("link", { name: "See the worked example" }).click();
+  await page.waitForURL(origin + "/methods/reconstitution#worked-example");
+  assert.ok(await page.locator("h2#worked-example:target").isVisible());
+
   await page.goto(origin + "/methods/blend");
   await page.locator(".toc button[aria-expanded]").click();
   await page.locator('.toc a[href="#edge-cases"]').click();
@@ -376,6 +386,17 @@ try {
   await dialog.waitFor({ state: "hidden" });
   assert.ok(await trigger.evaluate(el => el === document.activeElement));
   await page.keyboard.press("Control+k");
+  for (const [terms, expected] of [
+    ["peptide reconstitution calculator", "/methods/reconstitution"],
+    ["averagine", "/methods/averagine"],
+    ["half life calculator", "/methods/pharmacokinetics"],
+    ["peptide clinical trials database", "/data/trial-cohort"],
+    ["peptide research statistics", "/reports/peptide-research-2026"],
+    ["clinical trial evidence", "/standards/evidence-tier/examples"],
+  ]) {
+    await query.fill(terms);
+    assert.equal(await hit.first().getAttribute("href", { timeout: 3000 }), expected, terms);
+  }
   await query.fill("comparison schema");
   page.off("request", track);
   assert.deepEqual(requests, []);

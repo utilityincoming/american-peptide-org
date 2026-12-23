@@ -9,7 +9,7 @@ const description = "First postings for five peptide names rose 34.6% through De
 const images = [{ url: "/reports/2026/share.png", width: 2340, height: 1380, type: "image/png",
   alt: "Studies naming one or more of five peptides per 10,000 interventional first postings, January 1 through December 16 each year" }];
 export const metadata: Metadata = {
-  title, description, alternates: { canonical: path },
+  title: "2026 trial benchmark for five peptides", description, alternates: { canonical: path },
   openGraph: { type: "article", title, description, url: path, images, publishedTime: "2026-12-17" },
   twitter: { card: "summary_large_image", title, description, images },
 };

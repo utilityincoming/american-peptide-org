@@ -2,7 +2,7 @@ import { CURRENT_SCHEMA, DATASET_SNAPSHOT, releases, releasePath } from "./relea
 
 import { cohortDate, cohortPath, cohortTitle, reportPath, reportTitle } from "./trial-cohort";
 
-const titles = {
+export const publicationTitles = {
   [cohortPath]: cohortTitle,
   [reportPath]: reportTitle,
   "/": "American Peptide public methods",
@@ -10,16 +10,17 @@ const titles = {
   "/standards/evidence-tier/v0.1": "Evidence Tier Schema",
   "/standards/evidence-tier/0.1.0": "Evidence Tier Schema",
   "/standards/evidence-tier/0.1.1": "Evidence Tier Schema",
-  "/standards/evidence-tier/examples": "Evidence Tier Schema example claims",
+  "/standards/evidence-tier/examples": "How to evaluate peptide research claims",
   "/standards/evidence-tier/compare": "Evidence Tier Schema release comparison",
   "/standards/evidence-tier/validate": "Evidence Tier Schema validator",
   "/standards/evidence-tier/feedback": "Evidence Tier Schema feedback and open questions",
   "/methods": "Calculator methods",
-  "/methods/reconstitution": "Reconstitution",
+  "/methods/reconstitution": "Peptide reconstitution calculator method",
+  "/methods/averagine": "What is averagine in mass spectrometry?",
   "/methods/blend": "Blend draws",
   "/methods/blend-screen": "Beta blend screen",
-  "/methods/pharmacokinetics": "Single-compartment pharmacokinetics",
-  "/data": "Dataset exports",
+  "/methods/pharmacokinetics": "Half-life in pharmacokinetics",
+  "/data": "Open peptide research datasets",
   "/cite": "How to cite this record",
   "/changelog": "Public changelog",
   "/errata": "Errata",
@@ -32,7 +33,7 @@ export const datasetTitles: Record<string, string> = {
   "trials-index": "ClinicalTrials.gov snapshot",
 };
 
-export const paths = Object.keys(titles);
+export const paths = Object.keys(publicationTitles);
 
 export type SchemaSelection = { from?: string; to: string };
 
@@ -47,10 +48,10 @@ export function citationReference(path: string, selected?: SchemaSelection, snap
     snapshot: cohortDate, dataset: "trial-cohort",
   };
   const dataset = path.startsWith("/data#") ? path.slice("/data#".length) : "";
-  if (!Object.hasOwn(titles, path) && !Object.hasOwn(datasetTitles, dataset)) return null;
+  if (!Object.hasOwn(publicationTitles, path) && !Object.hasOwn(datasetTitles, dataset)) return null;
   const patch = releases.find(({ version }) => path === releasePath(version));
   const version = selected?.to ?? patch?.version ?? CURRENT_SCHEMA;
-  const title = dataset ? datasetTitles[dataset] : titles[path as keyof typeof titles];
+  const title = dataset ? datasetTitles[dataset] : publicationTitles[path as keyof typeof publicationTitles];
   const key = [path === "/" ? "home" : path.slice(1).replace(/[/#]/g, "-"),
     selected?.from, version, snapshot].filter(Boolean).join("--");
   const versions = selected?.from ? `${selected.from} and ${version}` : version;
