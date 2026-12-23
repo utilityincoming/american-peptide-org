@@ -99,7 +99,7 @@ export default function HalfLifeClaimsPage() {
           <div><dt>Evidence floor</dt><dd><Tier tier={summary.evidence_floor} /></dd></div>
         </dl>
         <p>
-          The <Link href="/standards/evidence-tier/v0.1#evidence-floor">evidence floor</Link> of the whole table is{" "}
+          The <Link href="/standards/evidence-tier/0.1.1#evidence-floor">evidence floor</Link> of the whole table is{" "}
           <code>{summary.evidence_floor}</code>. A page that relies on one compound's half-life inherits that compound's
           tier, not this floor.
         </p>

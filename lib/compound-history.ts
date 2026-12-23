@@ -13,7 +13,33 @@ type Release = {
 };
 
 // Release notes keyed by snapshot date, then by change id. Every dataset snapshot is a compound release.
-const releaseNotes: Record<string, Release["notes"]> = {};
+const drugsAtFda = (number: string) =>
+  `https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=${number}`;
+const releaseNotes: Record<string, Release["notes"]> = {
+  "2026-12-23": {
+    "changed:apitegromab:aliases": {
+      reason: "Erratum E-003. SRK-439 is a different Scholar Rock antibody, not a name for apitegromab.",
+      source: "https://investors.scholarrock.com/news-releases/news-release-details/scholar-rock-advance-antimyostatin-program-develop-novel",
+    },
+    "changed:apitegromab:fda_approved": {
+      reason: "Erratum E-003. Approved as ISEMBYLD, BLA 761463, on 11 September 2026.", source: drugsAtFda("761463"),
+    },
+    "changed:secretin:fda_approved": {
+      reason: "Erratum E-003. Human secretin is approved as CHIRHOSTIM, NDA 021256, since 9 April 2004.", source: drugsAtFda("021256"),
+    },
+    "changed:ss-31:fda_approved": {
+      reason: "Erratum E-003. Elamipretide was approved as FORZINITY, NDA 215244, on 19 September 2025.", source: drugsAtFda("215244"),
+    },
+    "changed:thymalin:cas": {
+      reason: "Erratum E-003. No registry consulted links 86402-19-7 to thymalin, so the value is null until one does.",
+      source: "https://pubchem.ncbi.nlm.nih.gov/#query=86402-19-7",
+    },
+    "changed:cagrisema:fda_approved": {
+      reason: "New approval, not a correction. Approved as GLEMWAY, NDA 220573, on 17 December 2026, after the previous snapshot.",
+      source: drugsAtFda("220573"),
+    },
+  },
+};
 
 export const compoundReleases: readonly Release[] = datasetSnapshots.map(({ date }, i) => ({
   date,

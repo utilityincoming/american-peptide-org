@@ -4,7 +4,7 @@ This repository builds the public standards, methodology, and data publication o
 
 | URL | Contents |
 | --- | --- |
-| [/standards/evidence-tier/v0.1](https://americanpeptide.org/standards/evidence-tier/v0.1) | Evidence Tier Schema 0.1.1, the citable text |
+| [/standards/evidence-tier/0.1.1](https://americanpeptide.org/standards/evidence-tier/0.1.1) | Evidence Tier Schema 0.1.1, the citable text |
 | [/methods](https://americanpeptide.org/methods) | Reconstitution, blend, and pharmacokinetic methods |
 | [/data](https://americanpeptide.org/data) | CC BY 4.0 dataset exports |
 | [/changelog](https://americanpeptide.org/changelog) | Public changelog |
@@ -91,6 +91,19 @@ published until the pull request is merged.
 
 To run a refresh locally, install `scripts/requirements.txt` for the export,
 then run `node scripts/refresh-datasets.mjs`.
+
+## FDA approval flags
+
+Every `fda_approved` value needs `fda_approval_source_url` and `fda_checked_at`.
+`npm test` fails without them. To check the flags again, download and unzip the
+[Drugs@FDA data files](https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files)
+into an empty directory outside the repository and run
+`python3 -I scripts/fda_approvals.py --drugsfda DIR --date YYYY-MM-DD`. It writes
+the evidence to `public/data/sources/`, updates the two fields, and exits with
+status 1 if a flag disagrees with current marketing status. It does not change
+flags: read the FDA record, edit `public/data/compounds.json`, run it again, and
+release a new snapshot. Update the evidence link in `app/data/page.tsx`. The
+scheduled refresh carries the flags and their check dates forward unchanged.
 
 ## Half-life claims
 

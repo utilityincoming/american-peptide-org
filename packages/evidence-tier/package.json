@@ -1,9 +1,9 @@
 {
   "name": "@americanpeptide/evidence-tier",
   "version": "0.1.1",
-  "description": "JSON Schema (draft 2020-12) for a claim under the Evidence Tier Schema. The normative text is at https://americanpeptide.org/standards/evidence-tier/v0.1",
+  "description": "JSON Schema (draft 2020-12) for a claim under the Evidence Tier Schema. The normative text is at https://americanpeptide.org/standards/evidence-tier/0.1.1",
   "license": "CC-BY-4.0",
-  "homepage": "https://americanpeptide.org/standards/evidence-tier/v0.1",
+  "homepage": "https://americanpeptide.org/standards/evidence-tier/0.1.1",
   "repository": { "type": "git", "url": "git+https://github.com/utilityincoming/american-peptide-org.git", "directory": "packages/evidence-tier" },
   "keywords": ["json-schema", "provenance", "evidence", "peptide"],
   "exports": {

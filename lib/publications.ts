@@ -14,7 +14,7 @@ function entry(path: string, title: string, category: Category, keywords = "") {
 const aliases: Record<string, string> = {
   "/reports/peptide-research-2026": "report trials registry charts press research year phase",
   "/cite": "citations bibtex datacite metadata",
-  "/errata": "corrections e-001 e-002",
+  "/errata": "corrections e-001 e-002 e-003 e-004",
   "/changelog": "release notes versioning updates",
   "/data/trial-cohort": "clinicaltrials.gov trials registry interventional studies semaglutide tirzepatide bremelanotide tesamorelin teriparatide",
   "/data": "downloads snapshots csv json parquet",
@@ -39,7 +39,8 @@ const publications = [
   ...featured.map(publication),
   ...paths.filter(path => !featured.includes(path)).map(publication),
   entry("/news/2026-trial-benchmark", "More studies, a small shift in registry share", "Project", "news announcement 2026 press"),
-  entry("/about", "About the American Peptide Project", "Project", "license licensing reuse"),
+  entry("/about", "About the American Peptide Project", "Project", "license licensing reuse publisher contact affiliation"),
+  entry("/privacy", "Privacy", "Project", "analytics cookies data collection"),
   entry("/data/compound-history", "Compound identity release history", "Data", "snapshots checksum"),
   entry("/data/claims/pk-half-lives", "Half-life claims", "Data", "half lives"),
   ...datasetSnapshots.map(({ date }) =>

@@ -82,6 +82,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                     <li><Link prefetch={false} href="/changelog">Changelog</Link></li>
                     <li><Link prefetch={false} href="/data/compound-history">Compound history</Link></li>
                     <li><Link prefetch={false} href="/errata">Errata</Link></li>
+                    <li><Link prefetch={false} href="/privacy">Privacy</Link></li>
                   </ul>
                 </nav>
               </div>

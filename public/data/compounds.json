@@ -1,6 +1,6 @@
 {
   "title": "American Peptide compound identity table",
-  "version": "2026-12-13",
+  "version": "2026-12-23",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "source": "https://americanpeptide.com/catalog",
   "fields_note": "Identity and registry fields only. Narrative monographs stay on americanpeptide.com.",
@@ -80,6 +80,8 @@
       "pubchem_cid": 56843331,
       "uniprot_id": null,
       "fda_approved": true,
+      "fda_approval_source_url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=209637",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "Fatty-acid acylation",
         "Unnatural residue"
@@ -105,6 +107,8 @@
       "pubchem_cid": 16134956,
       "uniprot_id": null,
       "fda_approved": true,
+      "fda_approval_source_url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=022341",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "Fatty-acid acylation"
       ],
@@ -128,6 +132,8 @@
       "pubchem_cid": 166567236,
       "uniprot_id": null,
       "fda_approved": true,
+      "fda_approval_source_url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215866",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "Fatty-acid acylation",
         "Unnatural residue"
@@ -154,6 +160,8 @@
       "pubchem_cid": 171390338,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "Fatty-acid acylation",
         "Albumin-binding linker",
@@ -178,6 +186,8 @@
       "pubchem_cid": 171378821,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "Fatty-acid acylation",
         "Unnatural residue"
@@ -202,6 +212,8 @@
       "pubchem_cid": 167312357,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "Fatty-acid acylation",
         "Unnatural residue"
@@ -223,6 +235,8 @@
       "pubchem_cid": 171397054,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "Fatty-acid acylation",
         "Disulfide bridge",
@@ -247,7 +261,9 @@
       "cas": null,
       "pubchem_cid": null,
       "uniprot_id": null,
-      "fda_approved": false,
+      "fda_approved": true,
+      "fda_approval_source_url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220573",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [],
       "synthesis_difficulty": null,
       "unlisted": false
@@ -270,6 +286,8 @@
       "pubchem_cid": 137319706,
       "uniprot_id": null,
       "fda_approved": true,
+      "fda_approval_source_url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220934",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [],
       "synthesis_difficulty": null,
       "unlisted": false
@@ -292,6 +310,8 @@
       "pubchem_cid": null,
       "uniprot_id": null,
       "fda_approved": true,
+      "fda_approval_source_url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125469",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [],
       "synthesis_difficulty": null,
       "unlisted": false
@@ -316,6 +336,8 @@
       "pubchem_cid": 45588096,
       "uniprot_id": null,
       "fda_approved": true,
+      "fda_approval_source_url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=021919",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [],
       "synthesis_difficulty": null,
       "unlisted": false
@@ -336,6 +358,8 @@
       "pubchem_cid": null,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [],
       "synthesis_difficulty": null,
       "unlisted": false
@@ -357,6 +381,8 @@
       "pubchem_cid": null,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [],
       "synthesis_difficulty": null,
       "unlisted": false
@@ -377,6 +403,8 @@
       "pubchem_cid": 172915807,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [],
       "synthesis_difficulty": null,
       "unlisted": false
@@ -397,6 +425,8 @@
       "pubchem_cid": 175663130,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "Fatty-acid acylation",
         "Albumin-binding linker",
@@ -422,6 +452,8 @@
       "pubchem_cid": null,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [],
       "synthesis_difficulty": null,
       "unlisted": false
@@ -447,6 +479,8 @@
       "pubchem_cid": null,
       "uniprot_id": null,
       "fda_approved": true,
+      "fda_approval_source_url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=018780",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "Recombinant protein",
         "Multiple disulfides"
@@ -473,6 +507,8 @@
       "pubchem_cid": null,
       "uniprot_id": null,
       "fda_approved": true,
+      "fda_approval_source_url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=210134",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [],
       "synthesis_difficulty": "moderate",
       "unlisted": true
@@ -494,6 +530,8 @@
       "pubchem_cid": 9941957,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [],
       "synthesis_difficulty": "standard",
       "unlisted": false
@@ -514,6 +552,8 @@
       "pubchem_cid": 62707662,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "N-terminal acetylation"
       ],
@@ -537,6 +577,8 @@
       "pubchem_cid": null,
       "uniprot_id": "P04090",
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [],
       "synthesis_difficulty": "moderate",
       "unlisted": false
@@ -560,6 +602,8 @@
       "pubchem_cid": 139035031,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "Copper complex"
       ],
@@ -583,6 +627,8 @@
       "pubchem_cid": 168431292,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "Copper complex"
       ],
@@ -607,6 +653,8 @@
       "pubchem_cid": null,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "Fatty-acid acylation"
       ],
@@ -631,6 +679,8 @@
       "pubchem_cid": 71587772,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "N-terminal acetylation",
         "C-terminal amide"
@@ -656,6 +706,8 @@
       "pubchem_cid": 76283482,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "N-terminal acetylation",
         "C-terminal amide"
@@ -684,6 +736,8 @@
       "pubchem_cid": null,
       "uniprot_id": "P01588",
       "fda_approved": true,
+      "fda_approval_source_url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=103234",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "Recombinant protein",
         "Glycosylated",
@@ -710,6 +764,8 @@
       "pubchem_cid": 91810664,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [],
       "synthesis_difficulty": "moderate",
       "unlisted": false
@@ -735,6 +791,8 @@
       "pubchem_cid": null,
       "uniprot_id": null,
       "fda_approved": true,
+      "fda_approval_source_url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=021318",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "Recombinant protein"
       ],
@@ -768,6 +826,8 @@
       "pubchem_cid": null,
       "uniprot_id": "P01241",
       "fda_approved": true,
+      "fda_approval_source_url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=019640",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "Recombinant protein",
         "Multiple disulfides"
@@ -796,6 +856,8 @@
       "pubchem_cid": null,
       "uniprot_id": "P05019",
       "fda_approved": true,
+      "fda_approval_source_url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=021839",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "Recombinant protein",
         "Multiple disulfides"
@@ -820,6 +882,8 @@
       "pubchem_cid": null,
       "uniprot_id": "P05019",
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "Recombinant protein",
         "Multiple disulfides"
@@ -845,6 +909,8 @@
       "pubchem_cid": null,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "Recombinant protein",
         "Multiple disulfides"
@@ -870,6 +936,8 @@
       "pubchem_cid": null,
       "uniprot_id": "P05019",
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [],
       "synthesis_difficulty": "moderate",
       "unlisted": false
@@ -891,6 +959,8 @@
       "pubchem_cid": 56841945,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "Unnatural residue",
         "C-terminal amide"
@@ -914,6 +984,8 @@
       "pubchem_cid": 91971820,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "Unnatural residue",
         "Albumin-binding linker",
@@ -936,6 +1008,8 @@
       "pubchem_cid": 9831659,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "Unnatural residue",
         "D-amino acid",
@@ -961,6 +1035,8 @@
       "pubchem_cid": 16137828,
       "uniprot_id": null,
       "fda_approved": true,
+      "fda_approval_source_url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=022505",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "Fatty-acid acylation"
       ],
@@ -984,6 +1060,8 @@
       "pubchem_cid": 16132413,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=019863",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "C-terminal amide"
       ],
@@ -1004,6 +1082,8 @@
       "pubchem_cid": 6918297,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "Unnatural residue",
         "D-amino acid",
@@ -1030,6 +1110,8 @@
       "pubchem_cid": 6918245,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "Unnatural residue",
         "D-amino acid",
@@ -1056,6 +1138,8 @@
       "pubchem_cid": 4345065,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "D-amino acid",
         "C-terminal amide"
@@ -1082,6 +1166,8 @@
       "pubchem_cid": 178024,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "Small molecule"
       ],
@@ -1107,6 +1193,8 @@
       "pubchem_cid": null,
       "uniprot_id": "O14793",
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "Recombinant protein",
         "Multiple disulfides"
@@ -1134,6 +1222,8 @@
       "pubchem_cid": null,
       "uniprot_id": "P19883",
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "Recombinant protein",
         "Glycosylated"
@@ -1145,8 +1235,7 @@
       "slug": "apitegromab",
       "name": "Apitegromab",
       "aliases": [
-        "SRK-015",
-        "SRK-439"
+        "SRK-015"
       ],
       "categories": [
         "growth-hormone",
@@ -1158,7 +1247,9 @@
       "cas": null,
       "pubchem_cid": null,
       "uniprot_id": null,
-      "fda_approved": false,
+      "fda_approved": true,
+      "fda_approval_source_url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761463",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "Monoclonal antibody"
       ],
@@ -1182,6 +1273,8 @@
       "pubchem_cid": null,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "Monoclonal antibody"
       ],
@@ -1207,6 +1300,8 @@
       "pubchem_cid": null,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "Monoclonal antibody"
       ],
@@ -1232,6 +1327,8 @@
       "pubchem_cid": null,
       "uniprot_id": null,
       "fda_approved": true,
+      "fda_approval_source_url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761508",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "Monoclonal antibody"
       ],
@@ -1255,6 +1352,8 @@
       "pubchem_cid": null,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "Monoclonal antibody"
       ],
@@ -1277,6 +1376,8 @@
       "pubchem_cid": 146675088,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [],
       "synthesis_difficulty": "moderate",
       "unlisted": false
@@ -1299,6 +1400,8 @@
       "pubchem_cid": 16131438,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [],
       "synthesis_difficulty": "demanding",
       "unlisted": false
@@ -1320,7 +1423,9 @@
       "cas": "736992-21-5",
       "pubchem_cid": 11764719,
       "uniprot_id": null,
-      "fda_approved": false,
+      "fda_approved": true,
+      "fda_approval_source_url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215244",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "Unnatural residue",
         "D-amino acid",
@@ -1347,6 +1452,8 @@
       "pubchem_cid": 219042,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [],
       "synthesis_difficulty": "standard",
       "unlisted": false
@@ -1369,6 +1476,8 @@
       "pubchem_cid": null,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "Tissue extract"
       ],
@@ -1392,6 +1501,8 @@
       "pubchem_cid": null,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "D-amino acid"
       ],
@@ -1412,10 +1523,12 @@
       "molecular_weight_da": null,
       "molecular_formula": null,
       "sequence": null,
-      "cas": "86402-19-7",
+      "cas": null,
       "pubchem_cid": null,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "Tissue extract"
       ],
@@ -1441,6 +1554,8 @@
       "pubchem_cid": null,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [],
       "synthesis_difficulty": "standard",
       "unlisted": false
@@ -1464,6 +1579,8 @@
       "pubchem_cid": null,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [],
       "synthesis_difficulty": "standard",
       "unlisted": false
@@ -1486,6 +1603,8 @@
       "pubchem_cid": null,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [],
       "synthesis_difficulty": "standard",
       "unlisted": false
@@ -1508,6 +1627,8 @@
       "pubchem_cid": null,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [],
       "synthesis_difficulty": "standard",
       "unlisted": false
@@ -1530,6 +1651,8 @@
       "pubchem_cid": null,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [],
       "synthesis_difficulty": "standard",
       "unlisted": false
@@ -1552,6 +1675,8 @@
       "pubchem_cid": null,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [],
       "synthesis_difficulty": "standard",
       "unlisted": false
@@ -1575,6 +1700,8 @@
       "pubchem_cid": null,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [],
       "synthesis_difficulty": "standard",
       "unlisted": false
@@ -1597,6 +1724,8 @@
       "pubchem_cid": null,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [],
       "synthesis_difficulty": "standard",
       "unlisted": false
@@ -1619,6 +1748,8 @@
       "pubchem_cid": null,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [],
       "synthesis_difficulty": "standard",
       "unlisted": false
@@ -1641,6 +1772,8 @@
       "pubchem_cid": null,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "Tissue extract"
       ],
@@ -1664,6 +1797,8 @@
       "pubchem_cid": null,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "Tissue extract"
       ],
@@ -1687,6 +1822,8 @@
       "pubchem_cid": null,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "Tissue extract"
       ],
@@ -1711,6 +1848,8 @@
       "pubchem_cid": null,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "Tissue extract"
       ],
@@ -1735,6 +1874,8 @@
       "pubchem_cid": null,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "Tissue extract"
       ],
@@ -1759,6 +1900,8 @@
       "pubchem_cid": null,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "Tissue extract"
       ],
@@ -1783,6 +1926,8 @@
       "pubchem_cid": null,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "Tissue extract"
       ],
@@ -1807,6 +1952,8 @@
       "pubchem_cid": null,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "Tissue extract"
       ],
@@ -1831,6 +1978,8 @@
       "pubchem_cid": null,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "Tissue extract"
       ],
@@ -1855,6 +2004,8 @@
       "pubchem_cid": null,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "Tissue extract"
       ],
@@ -1879,6 +2030,8 @@
       "pubchem_cid": null,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "Tissue extract"
       ],
@@ -1899,6 +2052,8 @@
       "pubchem_cid": 9811102,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [],
       "synthesis_difficulty": "moderate",
       "unlisted": false
@@ -1917,6 +2072,8 @@
       "pubchem_cid": 11765600,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [],
       "synthesis_difficulty": "moderate",
       "unlisted": false
@@ -1937,6 +2094,8 @@
       "pubchem_cid": 68816,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [],
       "synthesis_difficulty": "moderate",
       "unlisted": false
@@ -1958,6 +2117,8 @@
       "pubchem_cid": null,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "Tissue extract"
       ],
@@ -1981,6 +2142,8 @@
       "pubchem_cid": 129010512,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "Unnatural residue"
       ],
@@ -2005,6 +2168,8 @@
       "pubchem_cid": 92432,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "Cyclic / lactam",
         "D-amino acid",
@@ -2034,6 +2199,8 @@
       "pubchem_cid": 16197727,
       "uniprot_id": null,
       "fda_approved": true,
+      "fda_approval_source_url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=210797",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "Unnatural residue",
         "D-amino acid",
@@ -2059,6 +2226,8 @@
       "pubchem_cid": 9941379,
       "uniprot_id": null,
       "fda_approved": true,
+      "fda_approval_source_url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=210557",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "Cyclic / lactam",
         "D-amino acid"
@@ -2080,6 +2249,8 @@
       "pubchem_cid": 25240297,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "C-terminal amide"
       ],
@@ -2108,6 +2279,8 @@
       "pubchem_cid": 638793,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=018123",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "C-terminal amide"
       ],
@@ -2134,6 +2307,8 @@
       "pubchem_cid": 657181,
       "uniprot_id": "P01148",
       "fda_approved": true,
+      "fda_approval_source_url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=019732",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "D-amino acid",
         "C-terminal amide"
@@ -2160,6 +2335,8 @@
       "pubchem_cid": 25074470,
       "uniprot_id": "P01148",
       "fda_approved": true,
+      "fda_approval_source_url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=020715",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "D-amino acid",
         "C-terminal amide"
@@ -2187,6 +2364,8 @@
       "pubchem_cid": null,
       "uniprot_id": null,
       "fda_approved": true,
+      "fda_approval_source_url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=017692",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "Recombinant protein",
         "Glycosylated",
@@ -2215,6 +2394,8 @@
       "pubchem_cid": null,
       "uniprot_id": null,
       "fda_approved": true,
+      "fda_approval_source_url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=018261",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "Disulfide bridge",
         "C-terminal amide"
@@ -2242,6 +2423,8 @@
       "pubchem_cid": null,
       "uniprot_id": "P01225",
       "fda_approved": true,
+      "fda_approval_source_url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=020378",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "Recombinant protein",
         "Glycosylated",
@@ -2268,6 +2451,8 @@
       "pubchem_cid": 16130571,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "N-terminal acetylation"
       ],
@@ -2292,6 +2477,8 @@
       "pubchem_cid": 16198951,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [],
       "synthesis_difficulty": "demanding",
       "unlisted": false
@@ -2311,6 +2498,8 @@
       "pubchem_cid": 125672,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [],
       "synthesis_difficulty": "standard",
       "unlisted": false
@@ -2333,6 +2522,8 @@
       "pubchem_cid": null,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "Disulfide bridge"
       ],
@@ -2353,6 +2544,8 @@
       "pubchem_cid": 71300630,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "Disulfide bridge"
       ],
@@ -2377,6 +2570,8 @@
       "pubchem_cid": 163360068,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "Disulfide bridge",
         "D-amino acid",
@@ -2400,6 +2595,8 @@
       "pubchem_cid": 950107,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "Small molecule"
       ],
@@ -2423,6 +2620,8 @@
       "pubchem_cid": 5893,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "Small molecule"
       ],
@@ -2448,6 +2647,8 @@
       "pubchem_cid": 124886,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [],
       "synthesis_difficulty": "standard",
       "unlisted": false
@@ -2473,6 +2674,8 @@
       "pubchem_cid": null,
       "uniprot_id": null,
       "fda_approved": true,
+      "fda_approval_source_url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=204485",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "Disulfide bridge",
         "C-terminal amide"
@@ -2502,6 +2705,8 @@
       "pubchem_cid": null,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "Disulfide bridge"
       ],
@@ -2527,6 +2732,8 @@
       "pubchem_cid": null,
       "uniprot_id": null,
       "fda_approved": true,
+      "fda_approval_source_url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=017808",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "Disulfide bridge",
         "C-terminal amide"
@@ -2554,6 +2761,8 @@
       "pubchem_cid": null,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "Disulfide bridge",
         "C-terminal amide"
@@ -2581,6 +2790,8 @@
       "pubchem_cid": 70691388,
       "uniprot_id": "P10997",
       "fda_approved": true,
+      "fda_approval_source_url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=021332",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "Disulfide bridge",
         "C-terminal amide"
@@ -2608,6 +2819,8 @@
       "pubchem_cid": null,
       "uniprot_id": null,
       "fda_approved": true,
+      "fda_approval_source_url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=008372",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [],
       "synthesis_difficulty": "demanding",
       "unlisted": false
@@ -2628,7 +2841,9 @@
       "cas": null,
       "pubchem_cid": null,
       "uniprot_id": null,
-      "fda_approved": false,
+      "fda_approved": true,
+      "fda_approval_source_url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=021256",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "C-terminal amide"
       ],
@@ -2654,6 +2869,8 @@
       "pubchem_cid": 53314964,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "C-terminal amide"
       ],
@@ -2679,6 +2896,8 @@
       "pubchem_cid": null,
       "uniprot_id": null,
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [
         "Fatty-acid acylation"
       ],
@@ -2704,11 +2923,13 @@
       "pubchem_cid": 25078060,
       "uniprot_id": "Q9ULZ1",
       "fda_approved": false,
+      "fda_approval_source_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "fda_checked_at": "2026-12-23",
       "synthetic_features": [],
       "synthesis_difficulty": "moderate",
       "unlisted": false
     }
   ],
-  "citation": "American Peptide Project. Compound identity table. Version 2026-12-13. https://americanpeptide.org/data/compounds.json",
+  "citation": "American Peptide Project. Compound identity table. Version 2026-12-23. https://americanpeptide.org/data/2026-12-23/compounds.json",
   "retrieved": "2026-11-18"
 }

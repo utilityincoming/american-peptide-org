@@ -17,6 +17,7 @@ const sections = [
   { id: "schema-releases", label: "Schema releases" },
   { id: "versioning", label: "Versioning policy" },
   ...updates.map(({ date }) => ({ id: `snapshot-${date}`, label: longDate(date) })),
+  { id: "snapshot-2026-12-23", label: "23 December 2026" },
   { id: "benchmark-2026", label: "2026 trial benchmark" },
   { id: "refresh-2026-12-13", label: "13 December 2026" },
   { id: "blend-screen-2026-11-19", label: "19 November 2026" },
@@ -107,6 +108,45 @@ export default function ChangelogPage() {
               {changes!.map((change) => <li key={change}>{change}</li>)}
             </ul>
           </section>)}
+          <h2 id="snapshot-2026-12-23">2026-12-23 — dataset snapshot and erratum E-003</h2>
+          <ul>
+            <li id="dataset-2026-12-23">
+              Released dataset snapshot 2026-12-23. Under <a href="/errata#e-003">E-003</a>, the compound identity
+              table (111 rows) corrects the FDA approval flag for elamipretide (SS-31), secretin and apitegromab,
+              removes the alias SRK-439 from apitegromab, and sets the unverified CAS number for thymalin to null.
+              Snapshots 2026-11-18 and 2026-12-13 are affected and stay at their URLs.
+            </li>
+            <li id="cagrisema-2026-12-17">
+              CagriSema was approved by the FDA as GLEMWAY (NDA 220573) on 17 December 2026, after the 2026-12-13
+              snapshot. Its flag is now <code>true</code>. This is a new approval, not a correction: the earlier
+              snapshots were right when released.
+            </li>
+            <li>
+              Every compound record now has <code>fda_approval_source_url</code> and <code>fda_checked_at</code>. The{" "}
+              <a href="/data/sources/fda-approvals-2026-12-23.json">approval evidence</a> lists the Drugs@FDA
+              applications behind each value.
+            </li>
+            <li>
+              Half-life inputs (44 rows) and the trials index (25 studies) are carried forward unchanged. The trials
+              index keeps its 2026-11-19 retrieval date. The <Link href="/data">data page</Link> now shows each
+              dataset's retrieval date beside its snapshot date.
+            </li>
+            <li>
+              From this snapshot on, the <code>citation</code> field in each dataset file names the dated URL, for
+              example <code>/data/2026-12-23/compounds.json</code>. The undated files stay available.
+            </li>
+          </ul>
+          <h2 id="spec-2026-12-23">2026-12-23 — erratum E-004 and canonical spec URL</h2>
+          <ul>
+            <li>
+              Recorded erratum <a href="/errata#e-004">E-004</a>: schema 0.1.1 added the <code>scope</code> field in a
+              patch release, which the versioning policy does not allow.
+            </li>
+            <li>
+              <Link href="/standards/evidence-tier/0.1.1">/standards/evidence-tier/0.1.1</Link> is now the canonical URL
+              for the 0.1.1 text. The v0.1 page shows the same text and names that URL as canonical.
+            </li>
+          </ul>
           <h2 id="benchmark-2026">2026 trial benchmark</h2>
           <p>The <Link href="/reports/peptide-research-2026">research report</Link> compares first postings
             through December 16 with all interventional postings over matching dates.

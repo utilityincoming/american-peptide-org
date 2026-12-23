@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { changeId, compareCompounds } from "./diff.ts";
+import { addedFields, changeId, compareCompounds } from "./diff.ts";
 
 test("compares records by slug and distinguishes missing fields from nulls", () => {
   const changes = compareCompounds(
@@ -14,6 +14,13 @@ test("compares records by slug and distinguishes missing fields from nulls", () 
     { kind: "added", slug: "new", name: "New" },
     { kind: "removed", slug: "old", name: "Old" },
   ]);
+});
+
+test("reports a field that is new to the whole table separately from one missing on a record", () => {
+  const before = [{ slug: "a", name: "A", cas: "1" }, { slug: "b", name: "B" }];
+  const after = [{ slug: "a", name: "A", cas: "1", checked: "x" }, { slug: "b", name: "B", cas: "2", checked: "x" }];
+  assert.deepEqual(addedFields(before, after), ["checked"]);
+  assert.deepEqual(addedFields(after, after), []);
 });
 
 test("ignores record and object key order but reports changes to list order", () => {

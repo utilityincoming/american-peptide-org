@@ -6,7 +6,9 @@ import { chromium } from "playwright-core";
 const origin = "https://americanpeptide.org";
 const sitemap = readFileSync("out/sitemap.xml", "utf8");
 const urls = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), ([, url]) => url);
-assert.ok(urls.length, "Build the site before checking the browser layout");
+// The v0.1 page repeats the canonical 0.1.1 text, so it is public but not in the sitemap.
+urls.push(origin + "/standards/evidence-tier/v0.1");
+assert.ok(urls.length > 1, "Build the site before checking the browser layout");
 
 const executablePath = process.env.CHROME_PATH ||
   ["/usr/bin/google-chrome", "/usr/bin/chromium"].find(path => existsSync(path));

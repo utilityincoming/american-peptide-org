@@ -78,13 +78,14 @@ async function main() {
     version: date,
     retrieved_at: retrievedAt,
     note: METHOD_NOTE,
-    citation: `American Peptide Project. Trials index snapshot, ${longDate(date)}. ${SITE}/data/trials-index.json`,
+    citation: `American Peptide Project. Trials index snapshot, ${longDate(date)}. ${SITE}/data/${date}/trials-index.json`,
     studies: rows,
   });
-  // Hand-edited tables: change only the version and citation, keeping their formatting.
+  // Hand-edited tables: change only the version and its dated citation, keeping their formatting.
   for (const name of ["compounds", "pk-half-lives"]) {
     replaceOnce(`${DATA}/${name}.json`, `"version": "${current}"`, `"version": "${date}"`);
-    replaceOnce(`${DATA}/${name}.json`, `Version ${current}. `, `Version ${date}. `);
+    const cited = (snapshot) => `Version ${snapshot}. ${SITE}/data/${snapshot}/${name}.json`;
+    replaceOnce(`${DATA}/${name}.json`, cited(current), cited(date));
   }
 
   execFileSync(process.env.PYTHON ?? "python3", ["-I", "scripts/export-datasets.py"], { stdio: "inherit" });

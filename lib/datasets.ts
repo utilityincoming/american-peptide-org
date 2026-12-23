@@ -21,6 +21,12 @@ export function readManifest(date = DATASET_SNAPSHOT): DatasetEntry[] {
   return read("data", date, "manifest.json");
 }
 
+/** When the rows were last read from their upstream source, from the dated file itself. Null if it does not say. */
+export function retrievedAt({ files }: DatasetEntry): string | null {
+  const { retrieved_at, retrieved } = read(files.json.url);
+  return retrieved_at ?? retrieved ?? null;
+}
+
 export type ClaimRelease = { version: string; table: string; sources: string; errata?: string[] };
 
 /** Half-life claim releases, oldest first. scripts/refresh-datasets.mjs appends to the JSON file. */

@@ -36,8 +36,8 @@ window         30 days`}</pre>
       <WorkedExample />
 
       <p>
-        Normative rules: <Link href="/standards/evidence-tier/v0.1#4-freshness-and-revalidation">freshness</Link> and{" "}
-        <Link href="/standards/evidence-tier/v0.1#5-scope-notes">scope notes</Link>.
+        Normative rules: <Link href="/standards/evidence-tier/0.1.1#4-freshness-and-revalidation">freshness</Link> and{" "}
+        <Link href="/standards/evidence-tier/0.1.1#5-scope-notes">scope notes</Link>.
       </p>
     </article>
   );

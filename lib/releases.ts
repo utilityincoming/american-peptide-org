@@ -27,4 +27,6 @@ export const releases = [
 }[];
 
 export const CURRENT_SCHEMA = releases[releases.length - 1].version;
+/** Renders the same text as a pinned release, which is the canonical URL. Left out of the sitemap. */
+export const SPEC_ALIAS = `${EVIDENCE_ROOT}/v0.1`;
 export const releasePath = (version: string) => `${EVIDENCE_ROOT}/${version}`;

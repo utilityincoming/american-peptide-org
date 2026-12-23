@@ -4,10 +4,10 @@ import { SpecPage } from "@/components/SpecPage";
 
 export const metadata: Metadata = {
   title: "Evidence Tier Schema 0.1.1",
-  description: "Patch pin for Evidence Tier Schema 0.1.1. Same frozen text as /standards/evidence-tier/v0.1.",
+  description: "Canonical text of the American Peptide Evidence Tier Schema, version 0.1.1. Provenance tiers for factual claims.",
   ...publicationMetadata("/standards/evidence-tier/0.1.1", "og-release-0.1.1.png", "article"),
 };
 
 export default function Page() {
-  return <SpecPage file="evidence-tier-0.1.1.md" version="0.1.1" canonical="/standards/evidence-tier/0.1.1" />;
+  return <SpecPage file="evidence-tier-0.1.1.md" version="0.1.1" />;
 }
