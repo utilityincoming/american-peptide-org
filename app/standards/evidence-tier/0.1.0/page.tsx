@@ -9,5 +9,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <SpecPage file="evidence-tier-0.1.0.md" version="0.1.0" canonical="/standards/evidence-tier/0.1.0" />;
+  return <SpecPage file="evidence-tier-0.1.0.md" version="0.1.0" />;
 }

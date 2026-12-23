@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { compoundHistoryPath, compoundReleases, readCompoundSnapshot } from "@/lib/compound-history";
-import { changeId, compareCompounds } from "@/packages/compound-history/diff";
+import { addedFields, changeId, compareCompounds } from "@/packages/compound-history/diff";
 
 type Props = { params: Promise<{ snapshot: string }> };
 
@@ -31,7 +31,9 @@ export default async function CompoundRelease({ params }: Props) {
   if (!release) notFound();
   const current = readCompoundSnapshot(snapshot);
   const previous = release.previous ? readCompoundSnapshot(release.previous) : null;
-  const changes = previous ? compareCompounds(previous.rows, current.rows) : [];
+  const newFields = previous ? addedFields(previous.rows, current.rows) : [];
+  const changes = previous ? compareCompounds(previous.rows, current.rows)
+    .filter((change) => change.kind !== "changed" || !newFields.includes(change.field)) : [];
   const counts = { added: 0, removed: 0, changed: 0 };
   for (const change of changes) counts[change.kind]++;
 
@@ -66,7 +68,10 @@ export default async function CompoundRelease({ params }: Props) {
                 <span><strong>{counts.removed}</strong> records removed</span>
                 <span><strong>{counts.changed}</strong> field changes</span>
               </p>
-              {changes.length === 0 && <p>The two snapshots contain the same records and field values.</p>}
+              {newFields.length > 0 && <p>
+                New fields on every record: {newFields.map((field, i) => <span key={field}>{i > 0 && ", "}<code>{field}</code></span>)}.
+              </p>}
+              {changes.length === 0 && newFields.length === 0 && <p>The two snapshots contain the same records and field values.</p>}
               <p className={archive.resources}><a href={previous.url}>Previous snapshot JSON</a><a href={previous.manifest}>Previous manifest</a></p>
             </>
           ) : <p>This is the first dated compound identity snapshot. A comparison requires a second published snapshot.</p>}

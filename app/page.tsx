@@ -5,7 +5,7 @@ import { DATASET_SNAPSHOT, longDate } from "@/lib/releases";
 
 const CARDS = [
   {
-    href: "/standards/evidence-tier/v0.1",
+    href: "/standards/evidence-tier/0.1.1",
     icon: "M5 2h10l4 4v16H5z M14 2v5h5M9 11h6M9 15h6",
     kicker: "Cite this",
     title: "Evidence Tier Schema 0.1.1",
@@ -84,7 +84,8 @@ export default function HomePage() {
           </li>
           <li>
             Erratum <Link prefetch={false} href="/errata#e-001">E-001</Link> records the 0.1.0 freshness ambiguity and the
-            correction. <Link prefetch={false} href="/errata#e-002">E-002</Link> corrects the tesamorelin half-life.
+            correction. <Link prefetch={false} href="/errata#e-002">E-002</Link> corrects the tesamorelin half-life and{" "}
+            <Link prefetch={false} href="/errata#e-003">E-003</Link> corrects three FDA approval values.
           </li>
           <li><Link prefetch={false} href="/news/2026-trial-benchmark">Project news · More studies, a small shift in registry share</Link></li>
           <li><Link prefetch={false} href="/reports/peptide-research-2026">Peptide research 2026</Link> covers 899 registered studies across five interventions.</li>

@@ -7,7 +7,7 @@
   "keywords": ["peptide", "provenance", "evidence tiers", "pharmacokinetics", "open data"],
   "related_identifiers": [
     { "identifier": "https://americanpeptide.org", "relation": "isDocumentedBy", "scheme": "url" },
-    { "identifier": "https://americanpeptide.org/standards/evidence-tier/v0.1", "relation": "isSupplementTo", "scheme": "url" }
+    { "identifier": "https://americanpeptide.org/standards/evidence-tier/0.1.1", "relation": "isSupplementTo", "scheme": "url" }
   ],
   "notes": "Code under packages/calculators is MIT licensed. Specifications, schemas, and datasets are CC BY 4.0. See LICENSE in the archive."
 }

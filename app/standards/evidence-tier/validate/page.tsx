@@ -7,7 +7,7 @@ export default function ValidatePage() {
   return <article className={styles.tools}>
     <p className="kicker">Evidence Tier Schema</p>
     <h1 className="page-title">Validate a claim</h1>
-    <p className="lede">Check a record locally against the published JSON Schema. For rules beyond record shape, see the <a href="/standards/evidence-tier/v0.1">written spec</a>. Try an <a href="/standards/evidence-tier/examples">example claim</a>.</p>
+    <p className="lede">Check a record locally against the published JSON Schema. For rules beyond record shape, see the <a href="/standards/evidence-tier/0.1.1">written spec</a>. Try an <a href="/standards/evidence-tier/examples">example claim</a>.</p>
     <SchemaValidator />
   </article>;
 }

@@ -63,7 +63,7 @@
 .snapshotTable th a { font-weight: 650; }
 .snapshotTable th:first-child { width: 38%; }
 .snapshotTable th:nth-child(2) { width: 22%; }
-.snapshotTable time { font-variant-numeric: tabular-nums; }
+.snapshotTable time { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .formats { display: flex; flex-wrap: wrap; gap: 0.3rem; list-style: none; padding: 0; margin: 0; }
 .formats a, ul.releaseLinks a {
   display: inline-flex;

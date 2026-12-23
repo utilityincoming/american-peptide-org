@@ -37,6 +37,12 @@ export function compareCompounds(previous: readonly Row[], current: readonly Row
   return changes;
 }
 
+/** Fields that no earlier record had. They describe a new column, not a change to each record. */
+export function addedFields(previous: readonly Row[], current: readonly Row[]) {
+  const before = new Set(previous.flatMap(Object.keys));
+  return [...new Set(current.flatMap(Object.keys))].filter((field) => !before.has(field)).sort();
+}
+
 export function changeId(change: Change) {
   const slug = encodeURIComponent(change.slug);
   return change.kind === "changed"

@@ -54,7 +54,7 @@ export default function OpenSourcePage() {
       </p>
       <ul>
         <li>
-          <a href="/standards/evidence-tier/v0.1/schema.json">/standards/evidence-tier/v0.1/schema.json</a>
+          <a href="/standards/evidence-tier/0.1.1/schema.json">/standards/evidence-tier/0.1.1/schema.json</a>
         </li>
         <li>
           <a href="/standards/evidence-tier/0.1.1/schema.json">/standards/evidence-tier/0.1.1/schema.json</a>
@@ -68,7 +68,7 @@ export default function OpenSourcePage() {
         <Link href="/standards/evidence-tier/examples">example claims</Link>. The schema documents are{" "}
         <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, like the spec
         prose. Normative rules — when a scope note is required, how windows combine, when supersession is blocked —
-        live in the <Link href="/standards/evidence-tier/v0.1">spec</Link>, which a validator will not check for you
+        live in the <Link href="/standards/evidence-tier/0.1.1">spec</Link>, which a validator will not check for you
         beyond the required fields.
       </p>
       <p>For the scope of the publications and their relationship to the interactive tools, see <Link href="/about">About the project</Link>.</p>

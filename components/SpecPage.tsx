@@ -11,12 +11,12 @@ import { publisher, SITE, website } from "@/lib/site";
 export function SpecPage({
   file,
   version,
-  canonical,
 }: {
   file: string;
   version: string;
-  canonical: string;
 }) {
+  // The v0.1 page renders the 0.1.1 text, so both name the pinned release as canonical.
+  const canonical = releasePath(version);
   const source = fs.readFileSync(path.join(process.cwd(), "content", file), "utf8");
   const heading = source.match(/^# (.+)\r?\n/);
   if (!heading) throw new Error(`Missing title in ${file}`);
@@ -68,7 +68,7 @@ export function SpecPage({
               </CitationCard>}
           </details>
           <div className={styles.links}>
-            <a href={`${EVIDENCE_ROOT}/${archived ? version : "v0.1"}/schema.json`}>JSON Schema</a>
+            <a href={`${canonical}/schema.json`}>JSON Schema</a>
             <a href="/cite">How to cite</a>
             <a href={`${EVIDENCE_ROOT}/compare`}>Compare releases</a>
           </div>

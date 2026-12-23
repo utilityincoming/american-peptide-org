@@ -1,6 +1,6 @@
 # @americanpeptide/evidence-tier
 
-JSON Schema for a claim under the [Evidence Tier Schema](https://americanpeptide.org/standards/evidence-tier/v0.1).
+JSON Schema for a claim under the [Evidence Tier Schema](https://americanpeptide.org/standards/evidence-tier/0.1.1).
 
 | File | What it is |
 | --- | --- |

@@ -11,7 +11,7 @@ import { DatasetBrowser } from "@/components/DatasetBrowser";
 import browserStyles from "@/components/DatasetBrowser.module.css";
 import { DATASET_SNAPSHOT, datasetSnapshots } from "@/lib/releases";
 import { datasets as datasetMetadata } from "@/lib/distribution";
-import { readManifest } from "@/lib/datasets";
+import { readManifest, retrievedAt } from "@/lib/datasets";
 
 export const metadata: Metadata = {
   title: "Open data",
@@ -20,8 +20,12 @@ export const metadata: Metadata = {
   alternates: { canonical: "/data", types: { "application/atom+xml": "/cite/records/releases.xml" } },
 };
 
+function Retrieved({ at }: { at: string | null }) {
+  return at ? <>Retrieved <time dateTime={at}>{at.slice(0, 10)}</time></> : <>Retrieval date not recorded</>;
+}
+
 export default function DataPage() {
-  const datasets = readManifest();
+  const datasets = readManifest().map((dataset) => ({ ...dataset, retrieved: retrievedAt(dataset) }));
   const files = [...datasetSnapshots].reverse().flatMap(({ date }) =>
     readManifest(date).map(({ id, title, snapshot, rowCount, rowKey, files }) => ({
       id, title, snapshot, rowCount, rowKey, ...files.json,
@@ -57,10 +61,10 @@ export default function DataPage() {
             <tr><th scope="col">Dataset</th><th scope="col">Snapshot</th><th scope="col">Downloads</th></tr>
           </thead>
           <tbody>
-            {datasets.map(({ id, title, rowCount, snapshot, files }) => (
+            {datasets.map(({ id, title, rowCount, snapshot, retrieved, files }) => (
               <tr key={id}>
                 <th scope="row"><a href={`#${id}`}>{title}</a><br />{rowCount} rows</th>
-                <td><time dateTime={snapshot}>{snapshot}</time></td>
+                <td><time dateTime={snapshot}>{snapshot}</time><br /><small><Retrieved at={retrieved} /></small></td>
                 <td>
                   <ul className={visualStyles.formats}>
                     {Object.entries(files).map(([format, file]) => (
@@ -110,7 +114,8 @@ export default function DataPage() {
     {datasets.map((dataset) => <section key={dataset.id} id={dataset.id} className="dataset prose">
       <h2>{dataset.title}</h2>
       {dataset.id === "compounds" && <p><Link className="action" href={compoundHistoryPath}>Compound identity release history</Link></p>}
-      <p>{dataset.rowCount} rows · Snapshot <time dateTime={dataset.snapshot}>{dataset.snapshot}</time> · <a href={dataset.license}>CC BY 4.0</a></p>
+      <p>{dataset.rowCount} rows · Snapshot <time dateTime={dataset.snapshot}>{dataset.snapshot}</time> · <Retrieved at={dataset.retrieved} /> · <a href={dataset.license}>CC BY 4.0</a></p>
+      {dataset.id === "compounds" && <p>Approval flags were checked against Drugs@FDA on the date in <code>fda_checked_at</code>. The <a href="/data/sources/fda-approvals-2026-12-23.json">approval evidence</a> lists the applications behind each value.</p>}
       {dataset.id === "pk-half-lives" && <p><Link href="/data/claims/pk-half-lives">These rows as Evidence Tier claims</Link>, with FDA label sources and a table cross-check</p>}
       {dataset.id === "trials-index" && <p>A fixed set of studies, five per query term when first chosen, re-queried by NCT ID at each snapshot. Not a complete trials database. Re-query <a href="https://clinicaltrials.gov/">ClinicalTrials.gov</a> before citing a status. For the expanded study set, see the <Link href="/data/trial-cohort">five-compound trial cohort</Link>.</p>}
       <div className="table-scroll" tabIndex={0} role="region" aria-label={`${dataset.title} downloads`}><table className="file-table">
@@ -125,6 +130,6 @@ export default function DataPage() {
           <div key={field}><dt><code>{field}</code></dt><dd><pre className="formula">{JSON.stringify(definition, null, 2)}</pre></dd></div>)}</dl>
       </details>
     </section>)}
-    <p><a href="/data/references.json">Structured references</a> · <Link href="/standards/evidence-tier/v0.1">Evidence Tier Schema for claims</Link></p>
+    <p><a href="/data/references.json">Structured references</a> · <Link href="/standards/evidence-tier/0.1.1">Evidence Tier Schema for claims</Link></p>
   </article>;
 }

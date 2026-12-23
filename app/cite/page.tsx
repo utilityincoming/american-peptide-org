@@ -42,7 +42,7 @@ export default function CitePage() {
           <h2>Evidence Tier Schema</h2>
           <CitationCard text={SPEC}>
             <a href={citationFile(citation("/standards/evidence-tier/0.1.1")!.key, "bib")} download>BibTeX</a>
-            <Link href="/standards/evidence-tier/v0.1">Spec</Link>
+            <Link href="/standards/evidence-tier/0.1.1">Spec</Link>
             <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
           </CitationCard>
           <p>

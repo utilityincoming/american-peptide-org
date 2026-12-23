@@ -24,6 +24,8 @@ export default function ErrataPage() {
       <SectionNav items={[
         { id: "e-001", label: "E-001 · Price freshness" },
         { id: "e-002", label: "E-002 · Tesamorelin half-life" },
+        { id: "e-003", label: "E-003 · Compound identity" },
+        { id: "e-004", label: "E-004 · Patch policy" },
       ]} />
       <div className="prose">
         <section className={styles.notice}>
@@ -91,6 +93,84 @@ export default function ErrataPage() {
             disagreement, is kept as published.
           </p>
           <a className="action" href="/changelog#dataset-2026-12-13">Release notes</a>
+        </section>
+        <section className={styles.notice}>
+          <div className={styles.noticeHeading}>
+            <AssetPicture name="erratum-marker" width={220} height={148} alt="" />
+            <h2 id="e-003">E-003 — Three FDA approvals, an alias, and a CAS number were wrong</h2>
+          </div>
+          <p className="meta">
+            Affects dataset snapshots 2026-11-18 and 2026-12-13 (compound identity table) · Corrected in snapshot
+            2026-12-23 · Filed 23 December 2026
+          </p>
+          <p>
+            <strong>What was wrong.</strong> Both snapshots gave <code>fda_approved: false</code> for three compounds
+            that were already approved when the first snapshot was released:
+          </p>
+          <ul>
+            <li><code>secretin</code>: human secretin is <a href="https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=021256">CHIRHOSTIM, NDA 021256</a>, approved 9 April 2004.</li>
+            <li><code>ss-31</code>: elamipretide is <a href="https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215244">FORZINITY, NDA 215244</a>, approved 19 September 2025.</li>
+            <li><code>apitegromab</code>: <a href="https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761463">ISEMBYLD, BLA 761463</a>, approved 11 September 2026.</li>
+          </ul>
+          <p>
+            The <code>apitegromab</code> record also listed SRK-439 as an alias. SRK-439 is a different antibody from
+            the same company. The <code>thymalin</code> record gave CAS 86402-19-7, which PubChem and the FDA/NCATS
+            substance registry do not contain.
+          </p>
+          <p>
+            <strong>How it was found.</strong> All 111 approval flags were compared with the Drugs@FDA data files
+            dated 22 December 2026. The applications behind each value are in the{" "}
+            <a href="/data/sources/fda-approvals-2026-12-23.json">approval evidence</a>.
+          </p>
+          <p className={styles.correction}>
+            <strong>What to do instead.</strong> Use the{" "}
+            <a href="/data/2026-12-23/compounds.json">2026-12-23 compound identity table</a>. The three flags are{" "}
+            <code>true</code>, the SRK-439 alias is removed, and the thymalin CAS number is null until a registry
+            source supports one. Each record now carries <code>fda_approval_source_url</code> and{" "}
+            <code>fda_checked_at</code>.
+          </p>
+          <p>
+            <strong>Not part of this erratum.</strong> <code>cagrisema</code> also changes to <code>true</code>. Both
+            earlier snapshots were right when released: the combination was approved on 17 December 2026, after the
+            2026-12-13 snapshot. See the <a href="/changelog#cagrisema-2026-12-17">changelog</a>.
+          </p>
+          <p>
+            <strong>What did not change.</strong> The half-life inputs and the trials index. The earlier files stay at
+            their URLs.
+          </p>
+          <a className="action" href="/changelog#dataset-2026-12-23">Release notes</a>
+        </section>
+        <section className={styles.notice}>
+          <div className={styles.noticeHeading}>
+            <AssetPicture name="erratum-marker" width={220} height={148} alt="" />
+            <h2 id="e-004">E-004 — 0.1.1 added a field in a patch release</h2>
+          </div>
+          <p className="meta">Affects schema 0.1.1 and the versioning policy · Filed 23 December 2026</p>
+          <p>
+            <strong>What was wrong.</strong> The <Link href="/changelog#versioning">versioning policy</Link> says a
+            patch adds no field and that a record valid under the old patch stays valid. Version 0.1.1 added the
+            optional <code>scope</code> field and a supersession rule that reads it. Under the policy that is a minor
+            change and should have been numbered 0.2.0. The policy was published on 19 November 2026, one day after
+            0.1.1, and did not record the exception.
+          </p>
+          <p>
+            The 0.1.1 JSON Schema is also stricter than 0.1.0: <code>id</code> and <code>source_name</code> cannot be
+            empty, and <code>retrieved_at</code> must be a date-time.
+          </p>
+          <p className={styles.correction}>
+            <strong>What to do instead.</strong> Treat 0.1.0 and 0.1.1 as different record shapes and cite the one you
+            used by its full version, for example{" "}
+            <Link href="/standards/evidence-tier/0.1.1">/standards/evidence-tier/0.1.1</Link>. The 0.1.0 schema rejects
+            a record that sets <code>scope</code>.
+          </p>
+          <p>
+            <strong>What the /v0.1 URL promises.</strong> [PENDING DECISION BEFORE MERGE: frozen to 0.1.1, or tracking
+            the newest 0.1 patch. The spec text says frozen and the versioning policy says both.]
+          </p>
+          <p>
+            <strong>What did not change.</strong> The 0.1.0 and 0.1.1 texts and schemas stay as published, and 0.1.1
+            keeps its number.
+          </p>
         </section>
       </div>
     </article>

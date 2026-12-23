@@ -10,6 +10,8 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path("out")
 SITE = "https://americanpeptide.org"
+# Pages that repeat another page's text. They name it as canonical and stay out of the sitemap.
+ALIASES = {"/standards/evidence-tier/v0.1": "/standards/evidence-tier/0.1.1"}
 
 
 class Page(HTMLParser):
@@ -92,7 +94,7 @@ class Page(HTMLParser):
                     "twitter:card", "twitter:title", "twitter:description", "twitter:image"):
             assert self.meta.get(key), (self.path, key)
         for key in ("canonical", "og:url"):
-            assert self.meta[key].rstrip("/") == (SITE + self.path).rstrip("/"), (self.path, key)
+            assert self.meta[key].rstrip("/") == (SITE + ALIASES.get(self.path, self.path)).rstrip("/"), (self.path, key)
         for prefix in ("og", "twitter"):
             self.check_preview(prefix)
         if self.meta["og:type"] == "article":
@@ -273,6 +275,9 @@ def main():
         assert loc.text.startswith(SITE + "/"), loc.text
         path = loc.text[len(SITE):]
         assert path not in pages, path
+        pages[path] = Page(path)
+    for path, canonical in ALIASES.items():
+        assert path not in pages and canonical in pages, path
         pages[path] = Page(path)
     exported = {"/" + file.relative_to(ROOT).with_suffix("").as_posix()
                 for file in ROOT.rglob("*.html") if file.name not in ("404.html", "_not-found.html")}
