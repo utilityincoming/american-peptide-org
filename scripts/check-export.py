@@ -173,10 +173,10 @@ def check_report():
         assert sorted(archive.namelist()) == sorted(payloads)
         for name, payload in payloads.items():
             assert archive.read(name) == payload, name
-    from report_benchmark import calculate
+    from report_benchmark import EDITIONS, calculate
     source = json.loads((directory / "registry-counts.json").read_bytes())
     assert source["registry"] == json.loads((ROOT / "data/trial-cohort/2026-12-16/manifest.json").read_bytes())["registry"]
-    periods = calculate(source, rows)
+    periods = calculate(source, rows, EDITIONS["2026-12-16"])
     assert periods == json.loads((directory / "benchmark.json").read_bytes())
     with (directory / "benchmark.csv").open() as f:
         assert list(csv.DictReader(f)) == [{k: str(v) for k,v in r.items()} for r in periods]

@@ -10,9 +10,23 @@ from urllib.parse import urlencode
 from trial_cohort import API, get
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "public/data/trial-cohort/2026-12-16"
-OUT = ROOT / "public/reports/2026"
-CUTOFFS = ("06-30", "09-30", "11-30", "12-16")
+# Each edition keeps its own frozen denominators. December 16 stays published.
+EDITIONS = {
+    "2026-12-16": {
+        "cohort": "2026-12-16",
+        "out": ROOT / "public/reports/2026",
+        "cutoffs": ("06-30", "09-30", "11-30", "12-16"),
+        "intervals": (("07-01", "09-30"), ("10-01", "11-30"), ("12-01", "12-16")),
+        "prior_years_through": "12-16",
+    },
+    "2026-12-31": {
+        "cohort": None,  # filled from --cohort after the freeze date is known
+        "out": ROOT / "public/reports/2026-12-31",
+        "cutoffs": ("06-30", "09-30", "11-30", "12-31"),
+        "intervals": (("07-01", "09-30"), ("10-01", "11-30"), ("12-01", "12-31")),
+        "prior_years_through": "12-31",
+    },
+}
 
 
 def query(start, end):
@@ -22,17 +36,19 @@ def query(start, end):
     })
 
 
-def freeze():
+def freeze(edition, data):
     version = get("/version")
-    if version != json.loads((DATA / "manifest.json").read_bytes())["registry"]:
+    if version != json.loads((data / "manifest.json").read_bytes())["registry"]:
         raise ValueError("Registry has changed. Retain the original denominators.")
     counts = {}
+    year_end = edition["prior_years_through"]
     for year in range(2020, 2027):
-        for end in (CUTOFFS if year >= 2025 else ["12-16"]):
+        ends = edition["cutoffs"] if year >= 2025 else [year_end]
+        for end in ends:
             path = query(f"{year}-01-01", f"{year}-{end}")
             counts[API + path] = get(path)["totalCount"]
         if year >= 2025:
-            for start, end in [("07-01", "09-30"), ("10-01", "11-30"), ("12-01", "12-16")]:
+            for start, end in edition["intervals"]:
                 path = query(f"{year}-{start}", f"{year}-{end}")
                 counts[API + path] = get(path)["totalCount"]
     if get("/version") != version:
@@ -40,14 +56,16 @@ def freeze():
     return dict(registry=version, retrieved_at=datetime.now(timezone.utc).isoformat(), counts=counts)
 
 
-def calculate(source, rows):
+def calculate(source, rows, edition):
     periods = []
+    year_end = edition["prior_years_through"]
+    interval_start = {end: start for start, end in edition["intervals"]}
     for year in range(2020, 2027):
         previous = 0
-        for cutoff in (CUTOFFS if year >= 2025 else ["12-16"]):
+        for cutoff in (edition["cutoffs"] if year >= 2025 else [year_end]):
             total = source["counts"][API + query(f"{year}-01-01", f"{year}-{cutoff}")]
             if previous:
-                start = {"09-30":"07-01", "11-30":"10-01", "12-16":"12-01"}[cutoff]
+                start = interval_start[cutoff]
                 interval = source["counts"][API + query(f"{year}-{start}", f"{year}-{cutoff}")]
                 if total != previous + interval:
                     raise ValueError(f"Registry counts disagree for {year}-{cutoff}")
@@ -66,17 +84,27 @@ def calculate(source, rows):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--edition", choices=sorted(EDITIONS), default="2026-12-16")
+    parser.add_argument("--cohort", help="Cohort directory date; required for a new full-year freeze")
     parser.add_argument("--freeze", action="store_true")
     args = parser.parse_args()
-    file = OUT / "registry-counts.json"
+    edition = dict(EDITIONS[args.edition])
+    cohort_date = args.cohort or edition["cohort"]
+    if not cohort_date:
+        parser.error("Pass --cohort with the frozen full-year cohort date")
+    data = ROOT / "public/data/trial-cohort" / cohort_date
+    out = edition["out"]
+    file = out / "registry-counts.json"
     if args.freeze and file.exists():
         parser.error("Frozen registry counts already exist")
-    source = freeze() if args.freeze else json.loads(file.read_bytes())
-    records = calculate(source, json.loads((DATA / "cohort.json").read_bytes()))
+    if args.freeze:
+        out.mkdir(parents=True, exist_ok=True)
+    source = freeze(edition, data) if args.freeze else json.loads(file.read_bytes())
+    records = calculate(source, json.loads((data / "cohort.json").read_bytes()), edition)
     if args.freeze:
         file.write_text(json.dumps(source, indent=2) + "\n")
-    (OUT / "benchmark.json").write_text(json.dumps(records, indent=2) + "\n")
-    with (OUT / "benchmark.csv").open("w", newline="") as f:
+    (out / "benchmark.json").write_text(json.dumps(records, indent=2) + "\n")
+    with (out / "benchmark.csv").open("w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=records[0], lineterminator="\n")
         writer.writeheader()
         writer.writerows(records)

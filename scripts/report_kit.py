@@ -1,11 +1,17 @@
-"""Package the checked-in 2026 figures, data and press brief without network access."""
+"""Package the checked-in figures, data and press brief without network access."""
+import argparse
 from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 FILES = ("press-brief.pdf", "share.png", "years.png", "compounds.png", "phases.png",
          "conditions.png", "figures.csv", "benchmark.csv", "registry-counts.json")
 NAME = "peptide-research-2026.zip"
-CREDIT = """American Peptide Project | Peptide research 2026
+ROOT = Path(__file__).resolve().parents[1]
+EDITIONS = {
+    "2026-12-16": {
+        "directory": ROOT / "public/reports/2026",
+        "stamp": (2026, 12, 16, 0, 0, 0),
+        "credit": """American Peptide Project | Peptide research 2026
 https://americanpeptide.org/reports/peptide-research-2026
 Study records and methodology: https://americanpeptide.org/data/trial-cohort
 
@@ -28,16 +34,35 @@ In benchmark.csv, through is an inclusive month-day cutoff. Each period
 starts January 1. Phase columns use exact single-phase labels. The four
 compound groups are mutually exclusive and split the cohort by whether a
 study names semaglutide, tirzepatide, both or neither.
-"""
+""",
+    },
+}
 
 
-def contents(directory):
-    return {"README.txt": CREDIT.encode(), **{name: (directory / name).read_bytes() for name in FILES}}
+def contents(directory, credit=None):
+    text = EDITIONS["2026-12-16"]["credit"] if credit is None else credit
+    return {"README.txt": text.encode(), **{name: (directory / name).read_bytes() for name in FILES}}
+
+
+def write_kit(directory, credit, stamp):
+    files = contents(directory, credit)
+    with ZipFile(directory / NAME, "w") as archive:
+        for name, payload in files.items():
+            archive.writestr(ZipInfo(name, stamp), payload, compress_type=ZIP_DEFLATED)
 
 
 if __name__ == "__main__":
-    directory = Path(__file__).resolve().parents[1] / "public/reports/2026"
-    files = contents(directory)
-    with ZipFile(directory / NAME, "w") as archive:
-        for name, payload in files.items():
-            archive.writestr(ZipInfo(name, (2026, 12, 16, 0, 0, 0)), payload, compress_type=ZIP_DEFLATED)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--edition", default="2026-12-16")
+    parser.add_argument("--credit-file", type=Path, help="README text for a later edition")
+    parser.add_argument("--directory", type=Path)
+    parser.add_argument("--stamp", help="ZIP timestamp as YYYY-MM-DD")
+    args = parser.parse_args()
+    if args.edition in EDITIONS and not args.credit_file:
+        edition = EDITIONS[args.edition]
+        write_kit(edition["directory"], edition["credit"], edition["stamp"])
+    else:
+        if not (args.directory and args.credit_file and args.stamp):
+            parser.error("A new edition needs --directory, --credit-file and --stamp")
+        year, month, day = (int(part) for part in args.stamp.split("-"))
+        write_kit(args.directory, args.credit_file.read_text(), (year, month, day, 0, 0, 0))
