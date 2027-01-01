@@ -119,25 +119,18 @@ class Page(HTMLParser):
                 assert (ROOT / target[1:]).is_file(), (self.path, href)
 
 
-def check_cohort(datasets, records):
+def check_cohort_files(directory):
     from trial_cohort import analyze, LISTS
     from csv import DictReader
 
-    cohort, = [item for item in datasets.values() if item["url"] == SITE + "/data/trial-cohort"]
-    url = cohort["identifier"]
-    datasets.pop(url)
-    directory = ROOT / urlsplit(url).path[1:].rsplit("/", 1)[0]
     manifest = json.loads((directory / "manifest.json").read_bytes())
     source = json.loads((directory / "source.json").read_bytes())
-    assert directory.name == manifest["version"] == cohort["version"] == source["retrieved_at"][:10]
+    assert directory.name == manifest["version"] == source["retrieved_at"][:10]
     assert all(manifest[k] == v for k, v in source.items() if k != "studies")
     assert set(manifest["sha256"]) == {
         "cohort.csv", "cohort.json", "cohort.parquet", "screening.json", "source.json", "summary.json"}
     for name, checksum in manifest["sha256"].items():
         assert hashlib.sha256((directory / name).read_bytes()).hexdigest() == checksum, name
-    assert {d["contentUrl"]: d["sha256"] for d in cohort["distribution"]} == {
-        f"{SITE}/{directory.relative_to(ROOT)}/{name}": digest
-        for name, digest in manifest["sha256"].items() if name.startswith("cohort.")}
     rows, decisions, summary = analyze(source)
     assert len(rows) == manifest["row_count"]
     assert rows == json.loads((directory / "cohort.json").read_bytes())
@@ -146,11 +139,28 @@ def check_cohort(datasets, records):
     with (directory / "cohort.csv").open(encoding="utf8", newline="") as stream:
         assert rows == [{k: json.loads(v) if k in LISTS else v for k, v in row.items()}
                         for row in DictReader(stream)]
-    ref = json.loads((records / f"trial-cohort--{directory.name}.json").read_bytes())
-    assert ref["url"] == url and ref["version"] == directory.name
-    assert ref["types"]["resourceTypeGeneral"] == "Dataset"
     print(f"Replayed screening for {len(decisions)} registry records and verified {len(rows)} studies")
-    return f"{SITE}/{directory.relative_to(ROOT)}/manifest.json"
+    return manifest
+
+
+def check_cohort(datasets, records):
+    directories = sorted(path for path in (ROOT / "data/trial-cohort").iterdir() if path.is_dir())
+    current, = [item for item in datasets.values() if item["url"] == SITE + "/data/trial-cohort"]
+    manifests = []
+    for directory in directories:
+        manifest = check_cohort_files(directory)
+        identifier = f"{SITE}/data/trial-cohort/{directory.name}/cohort.json"
+        item = datasets.pop(identifier)
+        expected_url = SITE + "/data/trial-cohort" if directory.name == current["version"] else identifier
+        assert item["url"] == expected_url and item["version"] == directory.name
+        assert {d["contentUrl"]: d["sha256"] for d in item["distribution"]} == {
+            f"{SITE}/data/trial-cohort/{directory.name}/{name}": digest
+            for name, digest in manifest["sha256"].items() if name.startswith("cohort.")}
+        ref = json.loads((records / f"trial-cohort--{directory.name}.json").read_bytes())
+        assert ref["url"] == identifier and ref["version"] == directory.name
+        assert ref["types"]["resourceTypeGeneral"] == "Dataset"
+        manifests.append(f"{SITE}/data/trial-cohort/{directory.name}/manifest.json")
+    return manifests
 
 
 def check_report():
@@ -222,8 +232,8 @@ def check_distribution(pages):
     catalog = json.loads((records / "catalog.json").read_text())["dataset"]
     datasets = {d["identifier"]: d for d in catalog}
     assert len(datasets) == len(catalog)
-    cohort = check_cohort(datasets, records)
-    expected = [f"{SITE}/data/{date}/manifest.json" for date in dates] + [cohort]
+    cohorts = check_cohort(datasets, records)
+    expected = [f"{SITE}/data/{date}/manifest.json" for date in dates] + cohorts
     assert sorted(e.findtext("{*}id") for e in entries) == sorted(expected)
     timestamps = [e.findtext("{*}updated") for e in entries]
     assert timestamps == sorted(timestamps, reverse=True)
