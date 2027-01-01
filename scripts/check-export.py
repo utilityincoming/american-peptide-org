@@ -151,7 +151,7 @@ def check_cohort(datasets, records):
         manifest = check_cohort_files(directory)
         identifier = f"{SITE}/data/trial-cohort/{directory.name}/cohort.json"
         item = datasets.pop(identifier)
-        expected_url = SITE + "/data/trial-cohort" if directory.name == current["version"] else identifier
+        expected_url = SITE + "/data/trial-cohort" if directory.name == current["version"] else f"{SITE}/data/trial-cohort/{directory.name}"
         assert item["url"] == expected_url and item["version"] == directory.name
         assert {d["contentUrl"]: d["sha256"] for d in item["distribution"]} == {
             f"{SITE}/data/trial-cohort/{directory.name}/{name}": digest
@@ -163,19 +163,19 @@ def check_cohort(datasets, records):
     return manifests
 
 
-def check_report():
+def check_report(edition, report_dir, cohort_date, cutoff, expected):
     from collections import Counter
     import csv
 
-    directory = ROOT / "reports/2026"
-    cohort = (ROOT / "data/trial-cohort/2026-12-16/cohort.json").read_bytes()
+    directory = ROOT / report_dir
+    cohort = (ROOT / f"data/trial-cohort/{cohort_date}/cohort.json").read_bytes()
     figures = json.loads((directory / "figures.json").read_bytes())
     assert figures["sha256"] == hashlib.sha256(cohort).hexdigest()
     rows = json.loads(cohort)
-    counts = Counter(r["first_posted"][:4] for r in rows if r["first_posted"][5:] <= "12-16")
-    assert (counts["2025"], counts["2026"]) == (130, 175)
-    assert sum(bool({"semaglutide", "tirzepatide"}.intersection(r["compounds"])) for r in rows) == 753
-    summary = json.loads((ROOT / "data/trial-cohort/2026-12-16/summary.json").read_bytes())
+    counts = Counter(r["first_posted"][:4] for r in rows if r["first_posted"][5:] <= cutoff)
+    assert (counts["2025"], counts["2026"]) == expected["years"]
+    assert sum(bool({"semaglutide", "tirzepatide"}.intersection(r["compounds"])) for r in rows) == expected["named"]
+    summary = json.loads((ROOT / f"data/trial-cohort/{cohort_date}/summary.json").read_bytes())
     from report_kit import contents, NAME
     from zipfile import ZipFile
     with ZipFile(directory / NAME) as archive:
@@ -185,24 +185,22 @@ def check_report():
             assert archive.read(name) == payload, name
     from report_benchmark import EDITIONS, calculate
     source = json.loads((directory / "registry-counts.json").read_bytes())
-    assert source["registry"] == json.loads((ROOT / "data/trial-cohort/2026-12-16/manifest.json").read_bytes())["registry"]
-    periods = calculate(source, rows, EDITIONS["2026-12-16"])
+    assert source["registry"] == json.loads((ROOT / f"data/trial-cohort/{cohort_date}/manifest.json").read_bytes())["registry"]
+    periods = calculate(source, rows, EDITIONS[edition])
     assert periods == json.loads((directory / "benchmark.json").read_bytes())
     with (directory / "benchmark.csv").open() as f:
         assert list(csv.DictReader(f)) == [{k: str(v) for k,v in r.items()} for r in periods]
-    annual = [r for r in periods if r["through"] == "12-16"]
-    assert [r["registry"] for r in annual[-2:]] == [30405, 39903]
+    annual = [r for r in periods if r["through"] == cutoff]
+    assert [r["registry"] for r in annual[-2:]] == expected["registry"]
     assert [(r["semaglutide_without_tirzepatide"], r["tirzepatide_without_semaglutide"],
-             r["both"], r["neither"], r["phase_2_only"], r["phase_3_only"]) for r in annual[-2:]] == [
-                 (76, 45, 6, 3, 36, 28), (107, 60, 7, 1, 54, 28)]
-    assert [r["per_10000"] for r in periods[-8:]] == [
-        43.28, 39.85, 41.99, 42.76, 36.59, 40.04, 43.22, 43.86]
+             r["both"], r["neither"], r["phase_2_only"], r["phase_3_only"]) for r in annual[-2:]] == expected["mix"]
+    assert [r["per_10000"] for r in periods[-8:]] == expected["shares"]
     previous, current = annual[-2:]
     growth = [current[k] / previous[k] for k in ("cohort", "registry")]
-    assert [round((x - 1) * 100, 1) for x in [*growth, growth[0] / growth[1]]] == [34.6, 31.2, 2.6]
+    assert [round((x - 1) * 100, 1) for x in [*growth, growth[0] / growth[1]]] == expected["growth"]
     assert all(sum(r[k] for k in ("semaglutide_without_tirzepatide", "tirzepatide_without_semaglutide",
                                   "both", "neither")) == r["cohort"] for r in periods)
-    expected = {
+    charts = {
         "share": {str(r["year"]): r["per_10000"] for r in annual},
         "years": {str(y): counts[str(y)] for y in range(2020, 2027)},
         "compounds": {k.capitalize(): v for k, v in summary["by_compound"].items()},
@@ -219,9 +217,9 @@ def check_report():
         chart_rows = [r for r in data if r["figure"] == key]
         assert len(chart_rows) == len(bars)
         assert all(r["unit"] == unit and r["scope"] == chart["scope"] for r in chart_rows)
-        assert bars == expected.pop(key) == {r["label"]: float(r["value"]) for r in chart_rows}
+        assert bars == charts.pop(key) == {r["label"]: float(r["value"]) for r in chart_rows}
         assert (directory / f"{key}.png").read_bytes().startswith(b"\x89PNG")
-    assert not expected and (directory / "press-brief.pdf").read_bytes().startswith(b"%PDF")
+    assert not charts and (directory / "press-brief.pdf").read_bytes().startswith(b"%PDF")
 
 
 def check_distribution(pages):
@@ -292,7 +290,18 @@ def main():
     exported = {"/" + file.relative_to(ROOT).with_suffix("").as_posix()
                 for file in ROOT.rglob("*.html") if file.name not in ("404.html", "_not-found.html")}
     assert exported == (pages.keys() - {"/"}) | {"/index"}, exported ^ pages.keys()
-    check_report()
+    check_report("2026-12-16", "reports/2026", "2026-12-16", "12-16", {
+        "years": (130, 175), "named": 753, "registry": [30405, 39903],
+        "mix": [(76, 45, 6, 3, 36, 28), (107, 60, 7, 1, 54, 28)],
+        "shares": [43.28, 39.85, 41.99, 42.76, 36.59, 40.04, 43.22, 43.86],
+        "growth": [34.6, 31.2, 2.6],
+    })
+    check_report("2026-12-31", "reports/2026-12-31", "2027-01-01", "12-31", {
+        "years": (138, 178), "named": 756, "registry": [31891, 41030],
+        "mix": [(79, 49, 7, 3, 37, 31), (109, 61, 7, 1, 55, 28)],
+        "shares": [43.28, 39.85, 41.99, 43.27, 36.59, 40.04, 43.23, 43.38],
+        "growth": [29.0, 28.7, 0.3],
+    })
     check_distribution(pages)
     for page in pages.values():
         page.check(pages)

@@ -75,16 +75,16 @@ export default function HomePage() {
         ))}
       </div>
       <section className="versions prose">
-        <p className="kicker">Research spotlight · 16 December 2026</p>
+        <p className="kicker">Research spotlight · 31 December 2026</p>
         <h2>Five peptides in the trial registry</h2>
         <p>
-          ClinicalTrials.gov first posted 175 interventional studies naming at least one of five selected peptides
-          from January 1 through December 16, 2026. The same period in 2025 had 130. The registry also grew,
+          ClinicalTrials.gov first posted 178 interventional studies naming at least one of five selected peptides
+          from January 1 through December 31, 2026. The same period in 2025 had 138. The registry also grew,
           so the share changed much less than the study count.
         </p>
         <div className="hero-links">
           <Link prefetch={false} href="/reports/peptide-research-2026">Read the 2026 research report <Arrow /></Link>
-          <Link prefetch={false} href="/data/trial-cohort">Browse all 899 studies</Link>
+          <Link prefetch={false} href="/data/trial-cohort">Browse all 902 studies</Link>
         </div>
       </section>
       <section className="versions">

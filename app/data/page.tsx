@@ -60,8 +60,8 @@ export default function DataPage() {
       <p>
         Use the <a href="#trials-index">fixed trials index</a> to follow the same registry IDs across releases.
         For the <Link href="/reports/peptide-research-2026">2026 trial statistics</Link>, use the separate{" "}
-        <Link href="/data/trial-cohort">899-study cohort</Link>. It has one row per study and its own
-        December 16 cutoff.
+        <Link href="/data/trial-cohort">902-study cohort</Link>. It has one row per study and its own
+        31 December 2026 freeze.
       </p>
     </section>
     <div id="downloads" className="library-pair">

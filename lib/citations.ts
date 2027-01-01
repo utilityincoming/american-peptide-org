@@ -1,6 +1,6 @@
 import { citationReference, datasetTitles, paths, type SchemaSelection } from "./citation-links";
 import { CURRENT_SCHEMA, DATASET_SNAPSHOT, datasetSnapshots, releases, releasePath } from "./releases";
-import { cohortDir, cohortPath, reportPath } from "./trial-cohort";
+import { cohortDir, cohortPath, priorCohortDate, priorCohortDir, priorCohortPath, priorReportPath, reportPath } from "./trial-cohort";
 import { REPO, SITE } from "./site";
 
 export { citationFile, paths } from "./citation-links";
@@ -13,8 +13,9 @@ export function citation(path: string, selected?: SchemaSelection, snapshot = DA
   const reference = citationReference(path, selected, snapshot);
   if (!reference) return null;
   const { version, versions, title, dataset } = reference;
-  if (path === cohortPath || path === reportPath) {
-    const url = path === reportPath ? SITE + path : `${SITE}${cohortDir}/cohort.json`;
+  if (path === cohortPath || path === priorCohortPath || path === reportPath || path === priorReportPath) {
+    const url = path === cohortPath ? `${SITE}${cohortDir}/cohort.json`
+      : path === priorCohortPath ? `${SITE}${priorCohortDir}/cohort.json` : SITE + path;
     const text = `${author}. ${title}. Snapshot ${reference.snapshot}. ${url}`;
     return { ...reference, url, text, path, renderedUrl: SITE + path, versionNote: "", source: undefined, from: undefined };
   }
@@ -77,9 +78,9 @@ export function dataCite(record: NonNullable<ReturnType<typeof citation>>) {
     ].map((url) => ({ alternateIdentifier: url, alternateIdentifierType: "URL" })),
     relatedIdentifiers: [
       ...(record.source && record.source !== record.url ? [{ relatedIdentifier: record.source, relatedIdentifierType: "URL", relationType: "IsDerivedFrom" }] : []),
-      ...(record.path === cohortPath || record.path === reportPath ? [
-        { relatedIdentifier: `${SITE}${cohortDir}/${record.path === reportPath ? "cohort" : "source"}.json`, relatedIdentifierType: "URL", relationType: "IsDerivedFrom" },
-        { relatedIdentifier: `${SITE}${cohortDir}/manifest.json`, relatedIdentifierType: "URL", relationType: "References" },
+      ...(record.path === cohortPath || record.path === priorCohortPath || record.path === reportPath || record.path === priorReportPath ? [
+        { relatedIdentifier: `${SITE}${(record.snapshot === priorCohortDate ? priorCohortDir : cohortDir)}/${record.path === cohortPath || record.path === priorCohortPath ? "source" : "cohort"}.json`, relatedIdentifierType: "URL", relationType: "IsDerivedFrom" },
+        { relatedIdentifier: `${SITE}${(record.snapshot === priorCohortDate ? priorCohortDir : cohortDir)}/manifest.json`, relatedIdentifierType: "URL", relationType: "References" },
       ] : [
         ...[...new Set([record.from, record.version])].flatMap((version) => version ? [
           { relatedIdentifier: `${SITE}${releasePath(version)}`, relatedIdentifierType: "URL", relationType: "References" },

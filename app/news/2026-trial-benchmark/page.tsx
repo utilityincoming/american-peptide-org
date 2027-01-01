@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE, publisher } from "@/lib/site";
-import { reportPath, cohortPath } from "@/lib/trial-cohort";
+import { priorCohortPath, priorReportPath, reportPath } from "@/lib/trial-cohort";
 
 const path = "/news/2026-trial-benchmark";
 const title = "More studies, a small shift in registry share";
@@ -19,13 +19,13 @@ export default function Announcement() {
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
       "@context": "https://schema.org", "@type": "NewsArticle", headline: title,
       datePublished: "2026-12-17", author: publisher, publisher, description, image: SITE + images[0].url,
-      url: SITE + path, isBasedOn: SITE + reportPath,
+      url: SITE + path, isBasedOn: SITE + priorReportPath,
     }) }} />
     <p className="kicker">Project news · <time dateTime="2026-12-17">17 December 2026</time></p>
     <h1>{title}</h1>
     <p className="lede">ClinicalTrials.gov first posted 175 interventional studies naming at least one of five
       selected peptides from January 1 through December 16, 2026. That’s 45 more than in the same window in 2025.</p>
-    <p>How much did those studies gain as a share of the registry? In our new <Link href={reportPath}>2026
+    <p>How much did those studies gain as a share of the registry? In our <Link href={priorReportPath}>16 December
       research benchmark</Link>, the count rose 34.6% while all interventional first postings grew 31.2%,
       from 30,405 to 39,903. The five-name cohort went from 42.76 to 43.86 per 10,000 postings,
       a relative increase of 2.6%.</p>
@@ -37,14 +37,15 @@ export default function Announcement() {
     <p>The timing matters too. At the end of June, the cohort’s share was lower than a year earlier.
       By September it was nearly level. December 16 is the cutoff for this edition.</p>
     <h2>Check the findings</h2>
-    <p>Our <Link href={cohortPath}>899-study dataset</Link> covers all available posting dates through the cutoff.
+    <p>Our <Link href={priorCohortPath}>899-study dataset</Link> covers all available posting dates through the cutoff.
       The screen can miss brand-only labels. First postings measure public disclosure and cannot establish
       study start dates, treatment effects or trends across all peptide research.</p>
     <p>We used <a href="https://clinicaltrials.gov/">ClinicalTrials.gov</a> records retrieved December 16, 2026.
-      The <Link href={reportPath + "#press"}>press materials</Link> include the registry queries and graphics.
+      The <Link href={priorReportPath + "#press"}>press materials</Link> include the registry queries and graphics.
       Please credit the American Peptide Project and ClinicalTrials.gov and retain the comparison dates.</p>
+    <p>A later <Link href={reportPath}>full-year edition</Link> uses a 31 December cutoff and a 29 December registry snapshot.</p>
     <div className="hero-links">
-      <Link href={reportPath}>Read the benchmark</Link>
+      <Link href={priorReportPath}>Read the 16 December benchmark</Link>
       <a href="/reports/2026/peptide-research-2026.zip" download>Press kit (ZIP)</a>
     </div>
   </article>;

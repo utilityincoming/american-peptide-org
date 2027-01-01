@@ -1,10 +1,14 @@
 import { CURRENT_SCHEMA, DATASET_SNAPSHOT, releases, releasePath } from "./releases";
 
-import { cohortDate, cohortPath, cohortTitle, reportPath, reportTitle } from "./trial-cohort";
+import {
+  cohortDate, cohortPath, cohortTitle, priorCohortDate, priorCohortPath, priorReportPath, reportPath, reportTitle,
+} from "./trial-cohort";
 
 export const publicationTitles = {
   [cohortPath]: cohortTitle,
+  [priorCohortPath]: "ClinicalTrials.gov study cohort through 16 December 2026",
   [reportPath]: reportTitle,
+  [priorReportPath]: "Peptide research 2026 through 16 December",
   "/": "American Peptide public methods",
   "/standards/evidence-tier": "Evidence Tier Schema release index",
   "/standards/evidence-tier/v0.1": "Evidence Tier Schema",
@@ -43,9 +47,17 @@ export function citationReference(path: string, selected?: SchemaSelection, snap
     title: reportTitle, key: "peptide-research-2026", version: cohortDate, versions: cohortDate,
     snapshot: cohortDate, dataset: "",
   };
+  if (path === priorReportPath) return {
+    title: publicationTitles[priorReportPath], key: "peptide-research-2026--2026-12-16",
+    version: priorCohortDate, versions: priorCohortDate, snapshot: priorCohortDate, dataset: "",
+  };
   if (path === cohortPath) return {
     title: cohortTitle, key: `trial-cohort--${cohortDate}`, version: cohortDate, versions: cohortDate,
     snapshot: cohortDate, dataset: "trial-cohort",
+  };
+  if (path === priorCohortPath) return {
+    title: publicationTitles[priorCohortPath], key: `trial-cohort--${priorCohortDate}`,
+    version: priorCohortDate, versions: priorCohortDate, snapshot: priorCohortDate, dataset: "trial-cohort",
   };
   const dataset = path.startsWith("/data#") ? path.slice("/data#".length) : "";
   if (!Object.hasOwn(publicationTitles, path) && !Object.hasOwn(datasetTitles, dataset)) return null;

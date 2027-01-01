@@ -53,8 +53,8 @@ export function ReportView({
         <p>From {windowLabel}, 2026, ClinicalTrials.gov first posted {stats.current.cohort} studies
           in this cohort out of {stats.current.registry.toLocaleString("en-US")} interventional studies. In the same period in 2025, the count was
           {" "}{stats.previous.cohort} out of {stats.previous.registry.toLocaleString("en-US")}.</p>
-        <p>Cohort postings rose <strong>{stats.cohortGrowth}%</strong> while all interventional postings rose <strong>{stats.registryGrowth}%</strong>.
-          The cohort’s share went from {stats.previous.per_10000.toFixed(2)} to {stats.current.per_10000.toFixed(2)} per 10,000, a relative increase of <strong>{stats.shareGrowth}%</strong>.</p>
+        <p>Cohort postings rose <strong>{stats.cohortGrowth.toFixed(1)}%</strong> while all interventional postings rose <strong>{stats.registryGrowth.toFixed(1)}%</strong>.
+          The cohort’s share went from {stats.previous.per_10000.toFixed(2)} to {stats.current.per_10000.toFixed(2)} per 10,000, a relative increase of <strong>{stats.shareGrowth.toFixed(1)}%</strong>.</p>
         <div className="hero-links">
           <a href={`${reportDir}/press-brief.pdf`} download>Press brief (PDF)</a>
           <Link href={cohortHref}>Explore {manifest.row_count} studies</Link>
@@ -121,6 +121,13 @@ export function ReportView({
         <p>We divided distinct cohort IDs by all interventional studies first posted in the same window,
           including the cohort, and multiplied by 10,000. Both queries used the {registryDay} registry snapshot.
           Historical counts reflect records as classified on that date. Later edits can change them.</p>
+        {fullYear && <p>We froze this edition on 31 December 2026 at 8:11 PM Central Time.
+          ClinicalTrials.gov had not refreshed since {registryDay}, so studies first posted on 30 or 31 December
+          were not yet in the registry. The <Link href="/reports/peptide-research-2026/2026-12-16">16 December edition</Link> stays
+          at its own URL. Compared with that edition, this cohort adds three studies and keeps every earlier NCT ID.
+          Twenty-eight shared records changed last-update date, status or an intervention label.
+          Some registry denominators also moved by one or two studies.</p>}
+        {!fullYear && <p>This is the preserved 16 December edition. The <Link href="/reports/peptide-research-2026">current report</Link> uses a later freeze.</p>}
         <p>First posting measures public disclosure, which may follow enrollment. We used all countries and statuses.
           The registry comparison gives context for posting volume. It does not adjust for changes in reporting practices or study mix.</p>
         <p>Review the <Link href={cohortHref + "#methods"}>selection rules</Link> or download

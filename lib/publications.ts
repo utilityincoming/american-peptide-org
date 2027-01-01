@@ -13,6 +13,8 @@ function entry(path: string, title: string, category: Category, keywords = "") {
 
 const aliases: Record<string, string> = {
   "/reports/peptide-research-2026": "report peptide trials registry statistics charts press research year phase benchmark",
+  "/reports/peptide-research-2026/2026-12-16": "archive december 16 edition preserved report",
+  "/data/trial-cohort/2026-12-16": "archive december 16 cohort preserved studies",
   "/cite": "citations bibtex datacite metadata",
   "/errata": "corrections e-001 e-002 e-003 e-004 e-005",
   "/changelog": "release notes versioning updates",

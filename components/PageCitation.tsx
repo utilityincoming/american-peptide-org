@@ -5,7 +5,7 @@ import { SITE, SITE_NAME } from "@/lib/site";
 import { usePathname } from "next/navigation";
 import { citationReference, citationFile } from "@/lib/citation-links";
 import { useSchemaSelection } from "./useSchemaSelection";
-import { cohortPath, reportPath } from "@/lib/trial-cohort";
+import { cohortPath, priorCohortPath, priorReportPath, reportPath } from "@/lib/trial-cohort";
 import { EVIDENCE_ROOT } from "@/lib/releases";
 
 // Keep printed comparisons and validator views tied to the selected releases.
@@ -38,7 +38,7 @@ export default function PageCitation() {
         <a href={citationFile(record.key, "json")}>DataCite</a>
       </p>
       <p className="footer-release">
-        <span>{path !== cohortPath && path !== reportPath && `Schema ${record.versions} · `}Snapshot {record.snapshot}</span>
+        <span>{path !== cohortPath && path !== priorCohortPath && path !== reportPath && path !== priorReportPath && `Schema ${record.versions} · `}Snapshot {record.snapshot}</span>
       </p>
     </div>
   );

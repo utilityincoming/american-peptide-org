@@ -20,7 +20,7 @@ EDITIONS = {
         "prior_years_through": "12-16",
     },
     "2026-12-31": {
-        "cohort": None,  # filled from --cohort after the freeze date is known
+        "cohort": "2027-01-01",
         "out": ROOT / "public/reports/2026-12-31",
         "cutoffs": ("06-30", "09-30", "11-30", "12-31"),
         "intervals": (("07-01", "09-30"), ("10-01", "11-30"), ("12-01", "12-31")),
