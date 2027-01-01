@@ -477,7 +477,7 @@ try {
   assert.equal(await details.getByText("Earlier snapshot").count(), 0);
 
   await page.goto(origin + "/reports/peptide-research-2026", { waitUntil: "networkidle" });
-  const charts = JSON.parse(readFileSync("out/reports/2026/figures.json", "utf8")).charts;
+  const charts = JSON.parse(readFileSync("out/reports/2026-12-31/figures.json", "utf8")).charts;
   for (const chart of charts) {
     const control = page.getByRole("button", { name: chart.label, exact: true });
     await control.click();
@@ -485,7 +485,7 @@ try {
     assert.deepEqual(await page.locator("[data-series] strong").allTextContents(),
       chart.bars.map(bar => String(bar.count)));
     assert.equal(await page.getByText("Download chart (PNG)").getAttribute("href"),
-      `/reports/2026/${chart.key}.png`);
+      `/reports/2026-12-31/${chart.key}.png`);
   }
 
   await page.setViewportSize({ width: 675, height: 975 });

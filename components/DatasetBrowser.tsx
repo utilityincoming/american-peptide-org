@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { citationReference } from "@/lib/citation-links";
 import { DATASET_SNAPSHOT } from "@/lib/releases";
-import { cohortPath } from "@/lib/trial-cohort";
+import { cohortDate, cohortPath, priorCohortPath } from "@/lib/trial-cohort";
 import { SITE } from "@/lib/site";
 import { Arrow } from "./Arrow";
 import styles from "./DatasetBrowser.module.css";
@@ -50,7 +50,8 @@ async function loadPreview(file: Dataset, signal: AbortSignal): Promise<Preview>
 function RecordDetail({ row, number, file, note }: { row: Row; number: number; file: Dataset; note: string }) {
   const [copied, setCopied] = useState<"copied" | "manual" | null>(null);
   const cohort = file.id === "trial-cohort";
-  const link = SITE + (cohort ? cohortPath : "/data") + prefix(file) + number;
+  const cohortHref = file.snapshot === cohortDate ? cohortPath : priorCohortPath;
+  const link = SITE + (cohort ? cohortHref : "/data") + prefix(file) + number;
   const field = useRef<HTMLInputElement>(null);
   useEffect(() => {
     if (copied === "manual") field.current?.select();
@@ -82,7 +83,7 @@ function RecordDetail({ row, number, file, note }: { row: Row; number: number; f
         </svg>
         Copy record link
       </button>
-      <a href={`/cite#${citationReference(cohort ? cohortPath : `/data#${file.id}`, undefined, file.snapshot)!.key}`}>Cite snapshot</a>
+      <a href={`/cite#${citationReference(cohort ? cohortHref : `/data#${file.id}`, undefined, file.snapshot)!.key}`}>Cite snapshot</a>
       <a href={file.url}>Snapshot JSON</a>
       {file.id === "pk-half-lives" && <a href="/errata#e-002">Erratum E-002</a>}
       {file.id === "compounds" && file.snapshot < "2026-12-23" && <a href="/errata#e-003">Erratum E-003</a>}

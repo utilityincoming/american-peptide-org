@@ -119,25 +119,18 @@ class Page(HTMLParser):
                 assert (ROOT / target[1:]).is_file(), (self.path, href)
 
 
-def check_cohort(datasets, records):
+def check_cohort_files(directory):
     from trial_cohort import analyze, LISTS
     from csv import DictReader
 
-    cohort, = [item for item in datasets.values() if item["url"] == SITE + "/data/trial-cohort"]
-    url = cohort["identifier"]
-    datasets.pop(url)
-    directory = ROOT / urlsplit(url).path[1:].rsplit("/", 1)[0]
     manifest = json.loads((directory / "manifest.json").read_bytes())
     source = json.loads((directory / "source.json").read_bytes())
-    assert directory.name == manifest["version"] == cohort["version"] == source["retrieved_at"][:10]
+    assert directory.name == manifest["version"] == source["retrieved_at"][:10]
     assert all(manifest[k] == v for k, v in source.items() if k != "studies")
     assert set(manifest["sha256"]) == {
         "cohort.csv", "cohort.json", "cohort.parquet", "screening.json", "source.json", "summary.json"}
     for name, checksum in manifest["sha256"].items():
         assert hashlib.sha256((directory / name).read_bytes()).hexdigest() == checksum, name
-    assert {d["contentUrl"]: d["sha256"] for d in cohort["distribution"]} == {
-        f"{SITE}/{directory.relative_to(ROOT)}/{name}": digest
-        for name, digest in manifest["sha256"].items() if name.startswith("cohort.")}
     rows, decisions, summary = analyze(source)
     assert len(rows) == manifest["row_count"]
     assert rows == json.loads((directory / "cohort.json").read_bytes())
@@ -146,26 +139,43 @@ def check_cohort(datasets, records):
     with (directory / "cohort.csv").open(encoding="utf8", newline="") as stream:
         assert rows == [{k: json.loads(v) if k in LISTS else v for k, v in row.items()}
                         for row in DictReader(stream)]
-    ref = json.loads((records / f"trial-cohort--{directory.name}.json").read_bytes())
-    assert ref["url"] == url and ref["version"] == directory.name
-    assert ref["types"]["resourceTypeGeneral"] == "Dataset"
     print(f"Replayed screening for {len(decisions)} registry records and verified {len(rows)} studies")
-    return f"{SITE}/{directory.relative_to(ROOT)}/manifest.json"
+    return manifest
 
 
-def check_report():
+def check_cohort(datasets, records):
+    directories = sorted(path for path in (ROOT / "data/trial-cohort").iterdir() if path.is_dir())
+    current, = [item for item in datasets.values() if item["url"] == SITE + "/data/trial-cohort"]
+    manifests = []
+    for directory in directories:
+        manifest = check_cohort_files(directory)
+        identifier = f"{SITE}/data/trial-cohort/{directory.name}/cohort.json"
+        item = datasets.pop(identifier)
+        expected_url = SITE + "/data/trial-cohort" if directory.name == current["version"] else f"{SITE}/data/trial-cohort/{directory.name}"
+        assert item["url"] == expected_url and item["version"] == directory.name
+        assert {d["contentUrl"]: d["sha256"] for d in item["distribution"]} == {
+            f"{SITE}/data/trial-cohort/{directory.name}/{name}": digest
+            for name, digest in manifest["sha256"].items() if name.startswith("cohort.")}
+        ref = json.loads((records / f"trial-cohort--{directory.name}.json").read_bytes())
+        assert ref["url"] == identifier and ref["version"] == directory.name
+        assert ref["types"]["resourceTypeGeneral"] == "Dataset"
+        manifests.append(f"{SITE}/data/trial-cohort/{directory.name}/manifest.json")
+    return manifests
+
+
+def check_report(edition, report_dir, cohort_date, cutoff, expected):
     from collections import Counter
     import csv
 
-    directory = ROOT / "reports/2026"
-    cohort = (ROOT / "data/trial-cohort/2026-12-16/cohort.json").read_bytes()
+    directory = ROOT / report_dir
+    cohort = (ROOT / f"data/trial-cohort/{cohort_date}/cohort.json").read_bytes()
     figures = json.loads((directory / "figures.json").read_bytes())
     assert figures["sha256"] == hashlib.sha256(cohort).hexdigest()
     rows = json.loads(cohort)
-    counts = Counter(r["first_posted"][:4] for r in rows if r["first_posted"][5:] <= "12-16")
-    assert (counts["2025"], counts["2026"]) == (130, 175)
-    assert sum(bool({"semaglutide", "tirzepatide"}.intersection(r["compounds"])) for r in rows) == 753
-    summary = json.loads((ROOT / "data/trial-cohort/2026-12-16/summary.json").read_bytes())
+    counts = Counter(r["first_posted"][:4] for r in rows if r["first_posted"][5:] <= cutoff)
+    assert (counts["2025"], counts["2026"]) == expected["years"]
+    assert sum(bool({"semaglutide", "tirzepatide"}.intersection(r["compounds"])) for r in rows) == expected["named"]
+    summary = json.loads((ROOT / f"data/trial-cohort/{cohort_date}/summary.json").read_bytes())
     from report_kit import contents, NAME
     from zipfile import ZipFile
     with ZipFile(directory / NAME) as archive:
@@ -173,26 +183,24 @@ def check_report():
         assert sorted(archive.namelist()) == sorted(payloads)
         for name, payload in payloads.items():
             assert archive.read(name) == payload, name
-    from report_benchmark import calculate
+    from report_benchmark import EDITIONS, calculate
     source = json.loads((directory / "registry-counts.json").read_bytes())
-    assert source["registry"] == json.loads((ROOT / "data/trial-cohort/2026-12-16/manifest.json").read_bytes())["registry"]
-    periods = calculate(source, rows)
+    assert source["registry"] == json.loads((ROOT / f"data/trial-cohort/{cohort_date}/manifest.json").read_bytes())["registry"]
+    periods = calculate(source, rows, EDITIONS[edition])
     assert periods == json.loads((directory / "benchmark.json").read_bytes())
     with (directory / "benchmark.csv").open() as f:
         assert list(csv.DictReader(f)) == [{k: str(v) for k,v in r.items()} for r in periods]
-    annual = [r for r in periods if r["through"] == "12-16"]
-    assert [r["registry"] for r in annual[-2:]] == [30405, 39903]
+    annual = [r for r in periods if r["through"] == cutoff]
+    assert [r["registry"] for r in annual[-2:]] == expected["registry"]
     assert [(r["semaglutide_without_tirzepatide"], r["tirzepatide_without_semaglutide"],
-             r["both"], r["neither"], r["phase_2_only"], r["phase_3_only"]) for r in annual[-2:]] == [
-                 (76, 45, 6, 3, 36, 28), (107, 60, 7, 1, 54, 28)]
-    assert [r["per_10000"] for r in periods[-8:]] == [
-        43.28, 39.85, 41.99, 42.76, 36.59, 40.04, 43.22, 43.86]
+             r["both"], r["neither"], r["phase_2_only"], r["phase_3_only"]) for r in annual[-2:]] == expected["mix"]
+    assert [r["per_10000"] for r in periods[-8:]] == expected["shares"]
     previous, current = annual[-2:]
     growth = [current[k] / previous[k] for k in ("cohort", "registry")]
-    assert [round((x - 1) * 100, 1) for x in [*growth, growth[0] / growth[1]]] == [34.6, 31.2, 2.6]
+    assert [round((x - 1) * 100, 1) for x in [*growth, growth[0] / growth[1]]] == expected["growth"]
     assert all(sum(r[k] for k in ("semaglutide_without_tirzepatide", "tirzepatide_without_semaglutide",
                                   "both", "neither")) == r["cohort"] for r in periods)
-    expected = {
+    charts = {
         "share": {str(r["year"]): r["per_10000"] for r in annual},
         "years": {str(y): counts[str(y)] for y in range(2020, 2027)},
         "compounds": {k.capitalize(): v for k, v in summary["by_compound"].items()},
@@ -209,9 +217,9 @@ def check_report():
         chart_rows = [r for r in data if r["figure"] == key]
         assert len(chart_rows) == len(bars)
         assert all(r["unit"] == unit and r["scope"] == chart["scope"] for r in chart_rows)
-        assert bars == expected.pop(key) == {r["label"]: float(r["value"]) for r in chart_rows}
+        assert bars == charts.pop(key) == {r["label"]: float(r["value"]) for r in chart_rows}
         assert (directory / f"{key}.png").read_bytes().startswith(b"\x89PNG")
-    assert not expected and (directory / "press-brief.pdf").read_bytes().startswith(b"%PDF")
+    assert not charts and (directory / "press-brief.pdf").read_bytes().startswith(b"%PDF")
 
 
 def check_distribution(pages):
@@ -222,8 +230,8 @@ def check_distribution(pages):
     catalog = json.loads((records / "catalog.json").read_text())["dataset"]
     datasets = {d["identifier"]: d for d in catalog}
     assert len(datasets) == len(catalog)
-    cohort = check_cohort(datasets, records)
-    expected = [f"{SITE}/data/{date}/manifest.json" for date in dates] + [cohort]
+    cohorts = check_cohort(datasets, records)
+    expected = [f"{SITE}/data/{date}/manifest.json" for date in dates] + cohorts
     assert sorted(e.findtext("{*}id") for e in entries) == sorted(expected)
     timestamps = [e.findtext("{*}updated") for e in entries]
     assert timestamps == sorted(timestamps, reverse=True)
@@ -282,7 +290,18 @@ def main():
     exported = {"/" + file.relative_to(ROOT).with_suffix("").as_posix()
                 for file in ROOT.rglob("*.html") if file.name not in ("404.html", "_not-found.html")}
     assert exported == (pages.keys() - {"/"}) | {"/index"}, exported ^ pages.keys()
-    check_report()
+    check_report("2026-12-16", "reports/2026", "2026-12-16", "12-16", {
+        "years": (130, 175), "named": 753, "registry": [30405, 39903],
+        "mix": [(76, 45, 6, 3, 36, 28), (107, 60, 7, 1, 54, 28)],
+        "shares": [43.28, 39.85, 41.99, 42.76, 36.59, 40.04, 43.22, 43.86],
+        "growth": [34.6, 31.2, 2.6],
+    })
+    check_report("2026-12-31", "reports/2026-12-31", "2027-01-01", "12-31", {
+        "years": (138, 178), "named": 756, "registry": [31891, 41030],
+        "mix": [(79, 49, 7, 3, 37, 31), (109, 61, 7, 1, 55, 28)],
+        "shares": [43.28, 39.85, 41.99, 43.27, 36.59, 40.04, 43.23, 43.38],
+        "growth": [29.0, 28.7, 0.3],
+    })
     check_distribution(pages)
     for page in pages.values():
         page.check(pages)

@@ -1,5 +1,6 @@
-import manifest from "@/public/data/trial-cohort/2026-12-16/manifest.json";
-import { cohortDate, cohortDir, cohortPath, cohortTitle } from "./trial-cohort";
+import manifest from "@/public/data/trial-cohort/2027-01-01/manifest.json";
+import priorManifest from "@/public/data/trial-cohort/2026-12-16/manifest.json";
+import { cohortDate, cohortDir, cohortPath, cohortTitle, priorCohortDate, priorCohortDir } from "./trial-cohort";
 import { readManifest } from "./datasets";
 import { DATASET_SNAPSHOT, datasetSnapshots } from "./releases";
 import { PROJECT_NAME, publisher, SITE, website } from "./site";
@@ -38,26 +39,35 @@ export function datasets(date: string) {
   }));
 }
 
-export const cohortMetadata = {
-  "@type": "Dataset",
-  "@id": `${SITE}${cohortDir}/cohort.json#dataset`,
-  url: SITE + cohortPath,
-  identifier: `${SITE}${cohortDir}/cohort.json`,
-  name: cohortTitle,
-  description: `Search ${manifest.row_count} ClinicalTrials.gov studies across five peptide names by NCT ID, compound or condition. Download the cohort in CSV, JSON or Parquet.`,
-  version: cohortDate,
-  datePublished: cohortDate,
-  creator: publisher,
-  license: manifest.license,
-  isPartOf: website,
-  isBasedOn: manifest.source,
-  distribution: (Object.keys(formats) as (keyof typeof formats)[]).map(format => ({
-    "@type": "DataDownload",
-    encodingFormat: formats[format],
-    contentUrl: `${SITE}${cohortDir}/cohort.${format}`,
-    sha256: manifest.sha256[`cohort.${format}`],
-  })),
-};
+function cohortRecord(date: string, dir: string, rowCount: number, license: string, source: string, current: boolean) {
+  return {
+    "@type": "Dataset",
+    "@id": `${SITE}${dir}/cohort.json#dataset`,
+    url: current ? SITE + cohortPath : SITE + priorCohortDir,
+    identifier: `${SITE}${dir}/cohort.json`,
+    name: cohortTitle,
+    description: `Search ${rowCount} ClinicalTrials.gov studies across five peptide names by NCT ID, compound or condition. Download the cohort in CSV, JSON or Parquet.`,
+    version: date,
+    datePublished: date,
+    creator: publisher,
+    license,
+    isPartOf: website,
+    isBasedOn: source,
+    distribution: (Object.keys(formats) as (keyof typeof formats)[]).map(format => ({
+      "@type": "DataDownload",
+      encodingFormat: formats[format],
+      contentUrl: `${SITE}${dir}/cohort.${format}`,
+      sha256: (current ? manifest : priorManifest).sha256[`cohort.${format}`],
+    })),
+  };
+}
+
+export const cohortMetadata = cohortRecord(
+  cohortDate, cohortDir, manifest.row_count, manifest.license, manifest.source, true,
+);
+export const priorCohortMetadata = cohortRecord(
+  priorCohortDate, priorCohortDir, priorManifest.row_count, priorManifest.license, priorManifest.source, false,
+);
 
 export function catalog() {
   return {
@@ -65,7 +75,7 @@ export function catalog() {
     "@type": "DataCatalog",
     name: `${PROJECT_NAME} dataset snapshots`,
     url: `${SITE}/data`,
-    dataset: [...datasetSnapshots.flatMap(({ date }) => datasets(date)), cohortMetadata],
+    dataset: [...datasetSnapshots.flatMap(({ date }) => datasets(date)), cohortMetadata, priorCohortMetadata],
   };
 }
 
@@ -78,6 +88,8 @@ export function releaseFeed() {
     })),
     { date: cohortDate, title: cohortTitle, url: cohortPath, manifest: `${cohortDir}/manifest.json`,
       summary: cohortMetadata.description },
+    { date: priorCohortDate, title: cohortTitle, url: priorCohortDir, manifest: `${priorCohortDir}/manifest.json`,
+      summary: priorCohortMetadata.description },
   ].sort((a, b) => b.date.localeCompare(a.date));
   const entries = releases.map(({ date, title, url, manifest, summary }) => `<entry>
       <id>${SITE}${manifest}</id>

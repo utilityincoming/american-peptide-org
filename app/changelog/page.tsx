@@ -19,6 +19,7 @@ const sections = [
   ...updates.map(({ date }) => ({ id: `snapshot-${date}`, label: longDate(date) })),
   { id: "snapshot-2026-12-24", label: "24 December 2026" },
   { id: "snapshot-2026-12-23", label: "23 December 2026" },
+  { id: "full-year-2026", label: "31 December 2026" },
   { id: "benchmark-2026", label: "2026 trial benchmark" },
   { id: "refresh-2026-12-13", label: "13 December 2026" },
   { id: "blend-screen-2026-11-19", label: "19 November 2026" },
@@ -165,10 +166,26 @@ export default function ChangelogPage() {
               for the 0.1.1 text. The v0.1 page shows the same text and names that URL as canonical.
             </li>
           </ul>
+          <h2 id="full-year-2026">2026-12-31 — full-year trial benchmark</h2>
+          <ul>
+            <li>
+              Froze the five-name cohort at 8:11 PM Central Time on 31 December 2026.
+              ClinicalTrials.gov had not refreshed since 29 December, so studies first posted on 30 or 31 December
+              were not yet in the registry. The current <Link href="/reports/peptide-research-2026">research report</Link> compares
+              first postings through December 31. Its <Link href="/data/trial-cohort">902-study cohort</Link> adds three
+              studies and keeps every earlier NCT ID.
+            </li>
+            <li>
+              The <Link href="/reports/peptide-research-2026/2026-12-16">16 December report</Link> and{" "}
+              <Link href="/data/trial-cohort/2026-12-16">899-study cohort</Link> stay at their dated URLs.
+              Twenty-eight shared records changed last-update date, status or an intervention label.
+              Some registry denominators also moved by one or two studies.
+            </li>
+          </ul>
           <h2 id="benchmark-2026">2026 trial benchmark</h2>
-          <p>The <Link href="/reports/peptide-research-2026">research report</Link> compares first postings
+          <p>The <Link href="/reports/peptide-research-2026/2026-12-16">research report</Link> compares first postings
             through December 16 with all interventional postings over matching dates.
-            Its <Link href="/data/trial-cohort">899-study cohort</Link> is separate from the fixed trials index,
+            Its <Link href="/data/trial-cohort/2026-12-16">899-study cohort</Link> is separate from the fixed trials index,
             which retains its original study selection.</p>
           <h2 id="refresh-2026-12-13">2026-12-13 — scheduled dataset refresh</h2>
           <ul>

@@ -9,9 +9,9 @@ import { cohortMetadata } from "@/lib/distribution";
 import { publicationMetadata } from "@/lib/publication-metadata";
 import { PROJECT_NAME } from "@/lib/site";
 import { longDate } from "@/lib/releases";
-import { cohortDate, cohortDir, cohortPath } from "@/lib/trial-cohort";
-import manifest from "@/public/data/trial-cohort/2026-12-16/manifest.json";
-import summary from "@/public/data/trial-cohort/2026-12-16/summary.json";
+import { cohortDate, cohortDir, cohortPath, priorCohortPath, registrySnapshotDate } from "@/lib/trial-cohort";
+import manifest from "@/public/data/trial-cohort/2027-01-01/manifest.json";
+import summary from "@/public/data/trial-cohort/2027-01-01/summary.json";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -63,7 +63,7 @@ export default function CohortPage() {
         <h2>How we selected studies</h2>
         <p>We searched the ClinicalTrials.gov intervention field for the five names in our{" "}
           <Link href="/data#trials-index">fixed trials index</Link>. The search covered all countries,
-          statuses and first posting dates through {longDate(cohortDate)}.</p>
+          statuses and first posting dates through {longDate(registrySnapshotDate)}.</p>
         <p>The registry returned {manifest.total.toLocaleString("en-US")} interventional studies.
           We required a whole generic name in a drug or biological intervention label, ignoring case.
           We skipped labels containing “placebo”, “dummy” or “sham”.</p>
@@ -84,7 +84,9 @@ export default function CohortPage() {
         </p>
         <p>Explore the charts in our <Link href="/reports/peptide-research-2026">2026 research report</Link>.</p>
         <p>Use the NCT ID to count studies. First posting dates measure when records became public.
-          The {cohortDate.slice(0, 4)} calendar year is incomplete. Combined phases stay together.</p>
+          This freeze used the {longDate(registrySnapshotDate)} registry snapshot. Combined phases stay together.</p>
+        <p>The <Link href={priorCohortPath}>16 December 2026 cohort</Link> stays at its dated URL.
+          This later release adds three studies and keeps every earlier NCT ID.</p>
         <p>Condition tags can overlap. {summary.missing_mesh} studies lack registry MeSH condition tags.
           Check the upstream record for current status.</p>
         <p>We retrieved these records from <a href="https://clinicaltrials.gov/">ClinicalTrials.gov</a> on {longDate(cohortDate)}.

@@ -1,7 +1,7 @@
 import { CitationCard, CitationList } from "@/components/CitationTools";
 import styles from "@/components/ResearchTools.module.css";
 import { citation, citationDownloads, citationFile } from "@/lib/citations";
-import { cohortPath, reportPath } from "@/lib/trial-cohort";
+import { cohortPath, priorCohortPath, priorReportPath, reportPath } from "@/lib/trial-cohort";
 import { SITE } from "@/lib/site";
 import { DATASET_SNAPSHOT, longDate } from "@/lib/releases";
 import type { Metadata } from "next";
@@ -83,10 +83,12 @@ export default function CitePage() {
       </div>
       <h2>How to cite the 2026 peptide trial statistics</h2>
       <p>
-        For the matched year-to-date counts, cite the <Link href={reportPath + "#cite"}>research report</Link> and
-        keep the January 1 to December 16 window. For your own analysis of individual studies, cite the{" "}
+        For the matched full-year counts, cite the <Link href={reportPath + "#cite"}>research report</Link> and
+        keep the January 1 to December 31 window. For your own analysis of individual studies, cite the{" "}
         <Link href={cohortPath + "#cite"}>dated trial cohort</Link> and describe your filters.
-        Both pages offer BibTeX, RIS and DataCite metadata.
+        Work that used the 16 December edition should keep citing the{" "}
+        <Link href={priorReportPath}>preserved report</Link> and <Link href={priorCohortPath}>preserved cohort</Link>.
+        Both current pages offer BibTeX, RIS and DataCite metadata.
       </p>
       <h2>Download the citation library</h2>
       <p>Import all {citationDownloads.length} references into Zotero or EndNote with RIS, or use BibTeX for LaTeX.

@@ -1,0 +1,28 @@
+{
+  "registry": {
+    "apiVersion": "2.0.5",
+    "dataTimestamp": "2026-12-29T10:00:05"
+  },
+  "retrieved_at": "2027-01-01T02:11:40.199111+00:00",
+  "counts": {
+    "https://clinicaltrials.gov/api/v2/studies?filter.advanced=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BStudyFirstPostDate%5DRANGE%5B2020-01-01%2C+2020-12-31%5D&fields=NCTId%2CStudyFirstPostDate&countTotal=true&pageSize=1": 26343,
+    "https://clinicaltrials.gov/api/v2/studies?filter.advanced=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BStudyFirstPostDate%5DRANGE%5B2021-01-01%2C+2021-12-31%5D&fields=NCTId%2CStudyFirstPostDate&countTotal=true&pageSize=1": 26618,
+    "https://clinicaltrials.gov/api/v2/studies?filter.advanced=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BStudyFirstPostDate%5DRANGE%5B2022-01-01%2C+2022-12-31%5D&fields=NCTId%2CStudyFirstPostDate&countTotal=true&pageSize=1": 28124,
+    "https://clinicaltrials.gov/api/v2/studies?filter.advanced=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BStudyFirstPostDate%5DRANGE%5B2023-01-01%2C+2023-12-31%5D&fields=NCTId%2CStudyFirstPostDate&countTotal=true&pageSize=1": 28867,
+    "https://clinicaltrials.gov/api/v2/studies?filter.advanced=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BStudyFirstPostDate%5DRANGE%5B2024-01-01%2C+2024-12-31%5D&fields=NCTId%2CStudyFirstPostDate&countTotal=true&pageSize=1": 31772,
+    "https://clinicaltrials.gov/api/v2/studies?filter.advanced=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BStudyFirstPostDate%5DRANGE%5B2025-01-01%2C+2025-06-30%5D&fields=NCTId%2CStudyFirstPostDate&countTotal=true&pageSize=1": 16404,
+    "https://clinicaltrials.gov/api/v2/studies?filter.advanced=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BStudyFirstPostDate%5DRANGE%5B2025-01-01%2C+2025-09-30%5D&fields=NCTId%2CStudyFirstPostDate&countTotal=true&pageSize=1": 25346,
+    "https://clinicaltrials.gov/api/v2/studies?filter.advanced=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BStudyFirstPostDate%5DRANGE%5B2025-01-01%2C+2025-11-30%5D&fields=NCTId%2CStudyFirstPostDate&countTotal=true&pageSize=1": 28576,
+    "https://clinicaltrials.gov/api/v2/studies?filter.advanced=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BStudyFirstPostDate%5DRANGE%5B2025-01-01%2C+2025-12-31%5D&fields=NCTId%2CStudyFirstPostDate&countTotal=true&pageSize=1": 31891,
+    "https://clinicaltrials.gov/api/v2/studies?filter.advanced=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BStudyFirstPostDate%5DRANGE%5B2025-07-01%2C+2025-09-30%5D&fields=NCTId%2CStudyFirstPostDate&countTotal=true&pageSize=1": 8942,
+    "https://clinicaltrials.gov/api/v2/studies?filter.advanced=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BStudyFirstPostDate%5DRANGE%5B2025-10-01%2C+2025-11-30%5D&fields=NCTId%2CStudyFirstPostDate&countTotal=true&pageSize=1": 3230,
+    "https://clinicaltrials.gov/api/v2/studies?filter.advanced=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BStudyFirstPostDate%5DRANGE%5B2025-12-01%2C+2025-12-31%5D&fields=NCTId%2CStudyFirstPostDate&countTotal=true&pageSize=1": 3315,
+    "https://clinicaltrials.gov/api/v2/studies?filter.advanced=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BStudyFirstPostDate%5DRANGE%5B2026-01-01%2C+2026-06-30%5D&fields=NCTId%2CStudyFirstPostDate&countTotal=true&pageSize=1": 21044,
+    "https://clinicaltrials.gov/api/v2/studies?filter.advanced=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BStudyFirstPostDate%5DRANGE%5B2026-01-01%2C+2026-09-30%5D&fields=NCTId%2CStudyFirstPostDate&countTotal=true&pageSize=1": 31219,
+    "https://clinicaltrials.gov/api/v2/studies?filter.advanced=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BStudyFirstPostDate%5DRANGE%5B2026-01-01%2C+2026-11-30%5D&fields=NCTId%2CStudyFirstPostDate&countTotal=true&pageSize=1": 37941,
+    "https://clinicaltrials.gov/api/v2/studies?filter.advanced=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BStudyFirstPostDate%5DRANGE%5B2026-01-01%2C+2026-12-31%5D&fields=NCTId%2CStudyFirstPostDate&countTotal=true&pageSize=1": 41030,
+    "https://clinicaltrials.gov/api/v2/studies?filter.advanced=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BStudyFirstPostDate%5DRANGE%5B2026-07-01%2C+2026-09-30%5D&fields=NCTId%2CStudyFirstPostDate&countTotal=true&pageSize=1": 10175,
+    "https://clinicaltrials.gov/api/v2/studies?filter.advanced=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BStudyFirstPostDate%5DRANGE%5B2026-10-01%2C+2026-11-30%5D&fields=NCTId%2CStudyFirstPostDate&countTotal=true&pageSize=1": 6722,
+    "https://clinicaltrials.gov/api/v2/studies?filter.advanced=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BStudyFirstPostDate%5DRANGE%5B2026-12-01%2C+2026-12-31%5D&fields=NCTId%2CStudyFirstPostDate&countTotal=true&pageSize=1": 3089
+  }
+}

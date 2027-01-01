@@ -1,10 +1,17 @@
 "use client";
 
 import { useState } from "react";
-import figures from "@/public/reports/2026/figures.json";
 import styles from "./report.module.css";
 
-export function Figures() {
+type Chart = {
+  key: string;
+  label: string;
+  title: string;
+  scope: string;
+  bars: { label: string; count: number }[];
+};
+
+export function Figures({ figures, reportDir }: { figures: { charts: Chart[] }; reportDir: string }) {
   const [view, select] = useState(0);
   const chart = figures.charts[view];
   const max = Math.max(...chart.bars.map(bar => bar.count));
@@ -25,8 +32,8 @@ export function Figures() {
       </li>)}
     </ul>
     <div className={styles.actions}>
-      <a href={`/reports/2026/${chart.key}.png`} download>Download chart (PNG)</a>
-      <a href="/reports/2026/figures.csv" download>All chart data (CSV)</a>
+      <a href={`${reportDir}/${chart.key}.png`} download>Download chart (PNG)</a>
+      <a href={`${reportDir}/figures.csv`} download>All chart data (CSV)</a>
     </div>
   </section>;
 }
