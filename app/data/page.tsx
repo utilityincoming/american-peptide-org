@@ -142,6 +142,6 @@ export default function DataPage() {
           <div key={field}><dt><code>{field}</code></dt><dd><pre className="formula">{JSON.stringify(definition, null, 2)}</pre></dd></div>)}</dl>
       </details>
     </section>)}
-    <p><a href="/data/references.json">Structured references</a> · <Link href="/standards/evidence-tier/0.1.1">Evidence Tier Schema for claims</Link></p>
+    <p><a href="/data/references.json">Structured references</a> · <Link href="/standards/evidence-tier/0.2.0">Evidence Tier Schema for claims</Link></p>
   </article>;
 }

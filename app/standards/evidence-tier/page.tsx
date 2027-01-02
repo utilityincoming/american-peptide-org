@@ -62,6 +62,11 @@ export default function StandardsIndex() {
         <Link href="/standards/evidence-tier/validate" className="card">
           <h2>Validate a claim</h2><p>Check a JSON record against a published schema.</p>
         </Link>
+        <Link href="/standards/evidence-tier/0.1.1" className="card">
+          <p className="kicker">Previous minor</p>
+          <h2>0.1.1</h2>
+          <p>The frozen 0.1 text. Records valid under 0.1.1 stay valid under 0.2.0.</p>
+        </Link>
         <Link href="/standards/evidence-tier/v0.1" className="card">
           <p className="kicker">Frozen alias</p>
           <h2>v0.1</h2>
@@ -75,7 +80,7 @@ export default function StandardsIndex() {
         <Link href="/standards/evidence-tier/feedback" className="card">
           <p className="kicker">Public draft</p>
           <h2>Comment on the draft</h2>
-          <p>How review works, and six open questions found by applying 0.1.1 to the half-life table.</p>
+          <p>How review works, and the six questions answered in 0.2.0.</p>
         </Link>
         <Link href="/standards/evidence-tier/0.1.0" className="card">
           <p className="kicker">Superseded</p>
@@ -85,7 +90,7 @@ export default function StandardsIndex() {
       </div>
       <p className="stability">
         <strong>Stability.</strong> Each version is frozen at its URL and never rewritten. Patch and minor releases
-        stay backward compatible; a breaking change means a new major at a new URL. Cite the full version, such as <code>0.1.1</code>. The <code>v0.1</code> URL is frozen to 0.1.1. The full rule, including the
+        stay backward compatible; a breaking change means a new major at a new URL. Cite the full version, such as <code>0.2.0</code>. The <code>v0.1</code> URL is frozen to 0.1.1. The full rule, including the
         deprecation window, is in the <Link href="/changelog#versioning">versioning policy</Link>.
       </p>
     </article>

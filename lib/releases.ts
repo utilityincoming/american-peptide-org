@@ -19,6 +19,16 @@ export const releases = [
       freshness: { status: "changed", anchor: "4-freshness-and-revalidation", erratum: "e-001" },
     },
   },
+  {
+    version: "0.2.0", date: "2027-01-01", notes: "evidence-tier-0.2.0",
+    terms: {
+      formulation: { status: "added", anchor: "3-the-claim-record" },
+      value: { status: "changed", anchor: "3-the-claim-record" },
+      "provenance.source_type.label": { status: "added", anchor: "7-bridges" },
+      "provenance.retrieved_at": { status: "changed", anchor: "4-freshness-and-revalidation" },
+      "provenance.schema_version": { status: "changed", anchor: "3-the-claim-record" },
+    },
+  },
 ] as const satisfies readonly {
   version: string;
   date: string;

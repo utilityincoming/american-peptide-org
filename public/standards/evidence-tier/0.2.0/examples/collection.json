@@ -1,0 +1,42 @@
+{
+  "schema_version": "0.2.0",
+  "title": "Example claim collection",
+  "evidence_floor": "vendor_reported",
+  "claims": [
+    {
+      "id": "example.label-range",
+      "field": "half_life",
+      "range": [7, 9],
+      "unit": "min",
+      "tier": "clinical",
+      "estimate_kind": "pharmacokinetic",
+      "freshness": "current",
+      "scope": "human.sc",
+      "formulation": "example-sv",
+      "scope_note": "Prescribing-label range for one named formulation. The source gives a range and no single value.",
+      "provenance": {
+        "source_type": "label",
+        "source_name": "Example prescribing label",
+        "retrieved_at": "2026-11-18",
+        "schema_version": "0.2.0",
+        "method": "The label excerpt records a calendar date and no retrieval time."
+      }
+    },
+    {
+      "id": "example.vendor-price",
+      "field": "price_usd",
+      "value": 42,
+      "unit": "USD",
+      "tier": "vendor_reported",
+      "estimate_kind": "commercial",
+      "freshness": "current",
+      "scope_note": "Supplier’s own claim, not independently verified. Reproduced here as reported.",
+      "provenance": {
+        "source_type": "vendor",
+        "source_name": "Example supplier catalog",
+        "retrieved_at": "2026-11-18T18:00:00-06:00",
+        "schema_version": "0.1.1"
+      }
+    }
+  ]
+}

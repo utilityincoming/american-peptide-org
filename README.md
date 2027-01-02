@@ -4,7 +4,7 @@ This repository builds the public standards, methodology, and data publication o
 
 | URL | Contents |
 | --- | --- |
-| [/standards/evidence-tier/0.1.1](https://americanpeptide.org/standards/evidence-tier/0.1.1) | Evidence Tier Schema 0.1.1, the citable text |
+| [/standards/evidence-tier/0.2.0](https://americanpeptide.org/standards/evidence-tier/0.2.0) | Evidence Tier Schema 0.2.0, the citable text |
 | [/methods](https://americanpeptide.org/methods) | Reconstitution, blend, and pharmacokinetic methods |
 | [/data](https://americanpeptide.org/data) | CC BY 4.0 dataset exports |
 | [/changelog](https://americanpeptide.org/changelog) | Public changelog |

@@ -9,7 +9,7 @@ const NEW_ISSUE = `${REPO}/issues/new?template=spec-feedback.yml`;
 
 export const metadata: Metadata = {
   title: "Comment on the Evidence Tier Schema",
-  description: "How to review the public draft of the Evidence Tier Schema, how feedback is handled, and the open questions for the next release.",
+  description: "How to review the public draft of the Evidence Tier Schema, how feedback is handled, and the questions answered in 0.2.0.",
   alternates: { canonical: PATH },
 };
 
@@ -24,6 +24,7 @@ const questions = [
       but is none of these exactly. The half-life claims file it as <code>publication</code>. Should a{" "}
       <code>label</code> or <code>regulatory</code> type be added in a minor release?
     </>,
+    answer: <>0.2.0 adds <code>label</code>. Existing <code>publication</code> records stay valid.</>,
   },
   {
     id: "OQ-2",
@@ -34,6 +35,7 @@ const questions = [
       date and no time, so the claims use midnight UTC and say so in <code>method</code>. Should a full date be
       accepted, or should precision be recorded in its own field?
     </>,
+    answer: <>0.2.0 accepts a calendar date. A date-only retrieval is treated as 00:00:00Z for freshness arithmetic.</>,
   },
   {
     id: "OQ-3",
@@ -44,6 +46,7 @@ const questions = [
       supersede the other and nothing in the record says why they differ. The difference is the formulation. Is
       that a third <code>scope</code> segment, a new field, or scope-note text only?
     </>,
+    answer: <>0.2.0 adds optional <code>formulation</code>. A mismatch blocks supersession.</>,
   },
   {
     id: "OQ-4",
@@ -55,6 +58,7 @@ const questions = [
       claims with the same <code>field</code>, so two publishers who name a field differently never interact.
       Should the project publish a field registry?
     </>,
+    answer: <>0.2.0 publishes a starter registry. Unknown field names remain valid.</>,
   },
   {
     id: "OQ-5",
@@ -65,6 +69,7 @@ const questions = [
       scope note says the value is a midpoint. Should <code>value</code> be optional when <code>range</code> is
       present?
     </>,
+    answer: <>0.2.0 allows a claim with <code>range</code> and no <code>value</code>. Midpoint records stay valid.</>,
   },
   {
     id: "OQ-6",
@@ -75,6 +80,7 @@ const questions = [
       cross-checks. Should a collection envelope be specified, so a validator can check a whole file and its
       stated floor?
     </>,
+    answer: <>0.2.0 specifies a collection envelope. The published half-life file keeps its own 0.1.1 header.</>,
   },
 ];
 
@@ -85,7 +91,7 @@ export default function FeedbackPage() {
         <p className="kicker">Standard · Public draft</p>
         <h1>Comment on the Evidence Tier Schema</h1>
         <p className="lede">
-          Version <Link href="/standards/evidence-tier/0.1.1">0.1.1</Link> is a public draft. Review is open to anyone
+          Version <Link href="/standards/evidence-tier/0.2.0">0.2.0</Link> is a public draft. Review is open to anyone
           who publishes, curates, or reuses peptide reference data. Comments are public GitHub issues in the{" "}
           <a href={REPO}>source repository</a>.
         </p>
@@ -93,7 +99,7 @@ export default function FeedbackPage() {
       </div>
       <SectionNav items={[
         { id: "process", label: "How feedback is handled" },
-        { id: "open-questions", label: "Open questions" },
+        { id: "open-questions", label: "Answered questions" },
         ...questions.map(({ id, title }) => ({ id: id.toLowerCase(), label: `${id} · ${title}` })),
       ]} />
       <div className="prose">
@@ -109,16 +115,18 @@ export default function FeedbackPage() {
           <a href={`${REPO}/issues/new?template=data-correction.yml`}>data correction form</a> instead.
         </p>
 
-        <h2 id="open-questions">Open questions for the next release</h2>
+        <h2 id="open-questions">Questions answered in 0.2.0</h2>
         <p>
           These came up while applying 0.1.1 to real data in the{" "}
-          <Link href="/data/claims/pk-half-lives">half-life claims</Link>. Each names where it came up. Cite the id
-          in your issue.
+          <Link href="/data/claims/pk-half-lives">half-life claims</Link>.{" "}
+          <Link href="/standards/evidence-tier/0.2.0">Version 0.2.0</Link> answers each one. The ids stay citable.
+          New comments can still use the issue form.
         </p>
         {questions.map((question) => (
           <section className={styles.question} key={question.id} id={question.id.toLowerCase()}>
             <h3><a href={`#${question.id.toLowerCase()}`}>{question.id}. {question.title}</a></h3>
             <p>{question.body}</p>
+            <p>{question.answer}</p>
             <p className="meta">Found while: {question.found}</p>
           </section>
         ))}

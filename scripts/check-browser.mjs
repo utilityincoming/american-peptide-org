@@ -271,6 +271,17 @@ try {
   await checkSelection("validate", { version: "0.1.0" });
   assert.equal(await release.inputValue(), "0.1.0");
 
+  await page.goto(origin + "/standards/evidence-tier/validate?version=0.2.0");
+  await page.getByLabel("Schema release").selectOption("0.2.0");
+  await page.getByRole("button", { name: "Load example" }).click();
+  await page.getByRole("button", { name: "Validate JSON" }).click();
+  await page.locator('form [role="status"]').filter({ hasText: "Valid under JSON Schema 0.2.0" }).waitFor({ timeout: 5000 });
+  await page.getByLabel("Record type").selectOption("collection");
+  await page.locator("#claim-json").fill("");
+  await page.getByRole("button", { name: "Load example" }).click();
+  await page.getByRole("button", { name: "Validate JSON" }).click();
+  await page.locator('form [role="status"]').filter({ hasText: "Valid under JSON Schema 0.2.0" }).waitFor({ timeout: 5000 });
+
   await page.goto(origin + "/standards/evidence-tier/compare?from=0.1.1&to=0.1.0");
   await checkSelection("compare", { from: "0.1.1", to: "0.1.0" });
   const left = page.getByLabel("Left release");
@@ -304,8 +315,8 @@ try {
   await search.fill("SCHEMA validator");
   const results = page.locator("main li[id]");
   await results.first().waitFor({ timeout: 3000 });
-  assert.equal(await results.count(), 2);
-  assert.equal(await results.getByRole("link", { name: "RIS" }).count(), 2);
+  assert.equal(await results.count(), 3);
+  assert.equal(await results.getByRole("link", { name: "RIS" }).count(), 3);
   await search.fill("Schema validator. Evidence Tier Schema 0.1.0");
   assert.equal(await results.count(), 1);
   assert.match(await results.getByRole("link", { name: "Open page" }).getAttribute("href"),

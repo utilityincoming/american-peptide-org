@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://americanpeptide.org/standards/evidence-tier/0.2.0/schema.json",
+  "title": "American Peptide Evidence Tier Claim",
+  "description": "A single factual claim under Evidence Tier Schema 0.2.0. The tier records provenance, not confidence and not study-design strength. Records valid under 0.1.1 remain valid. The normative text is at https://americanpeptide.org/standards/evidence-tier/0.2.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["field", "tier", "freshness", "estimate_kind", "scope_note", "provenance"],
+  "anyOf": [
+    { "required": ["value"] },
+    { "required": ["range"] }
+  ],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "field": { "type": "string", "minLength": 1, "description": "Stable machine name. Prefer a name from the 0.2.0 field registry when one fits. Unknown names remain valid." },
+    "value": { "type": ["number", "string"], "description": "Required unless range is present. A range-only source may omit value." },
+    "unit": { "type": "string" },
+    "range": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": { "type": "number" },
+      "description": "Reported spread. Not a confidence interval unless the scope note says so. May stand without value."
+    },
+    "tier": { "$ref": "#/$defs/tier" },
+    "freshness": { "enum": ["current", "stale", "superseded", "retracted"] },
+    "estimate_kind": { "$ref": "#/$defs/estimateKind" },
+    "scope_note": {
+      "type": "string",
+      "description": "Mandatory for every tier whose weight is below clinical (preclinical, third_party, vendor_reported, community). Recommended for reference."
+    },
+    "scope": {
+      "type": "string",
+      "description": "Optional species/route/matrix key, for example human.sc or rat.im. A mismatch blocks supersession. Omitting it preserves 0.1.0 behavior."
+    },
+    "formulation": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Optional product or formulation key, for example egrifta-sv. A mismatch blocks supersession. Added in 0.2.0; omitting it preserves 0.1.1 behavior."
+    },
+    "superseded_by": { "type": "string" },
+    "provenance": { "$ref": "#/$defs/provenance" }
+  },
+  "$defs": {
+    "tier": {
+      "enum": ["reference", "clinical", "preclinical", "third_party", "vendor_reported", "community"],
+      "description": "Weights: reference 60, clinical 50, preclinical 40, third_party 30, vendor_reported 20, community 10."
+    },
+    "estimateKind": {
+      "enum": ["identity", "computed", "pharmacokinetic", "pharmacodynamic", "purity", "dose_convention", "commercial"]
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_type", "source_name", "retrieved_at", "schema_version"],
+      "properties": {
+        "source_type": { "enum": ["registry", "publication", "trial", "assay", "vendor", "aggregate", "label"] },
+        "source_name": { "type": "string", "minLength": 1 },
+        "source_id": { "type": "string" },
+        "source_url": { "type": "string" },
+        "retrieved_at": {
+          "anyOf": [
+            { "type": "string", "format": "date-time" },
+            { "type": "string", "format": "date" }
+          ],
+          "description": "ISO 8601 date-time, or a calendar date when the retrieval is known only to the day. A claim without a retrieval date is invalid. Do not invent a time."
+        },
+        "method": { "type": "string" },
+        "n": { "type": "integer", "minimum": 0 },
+        "schema_version": {
+          "enum": ["0.1.0", "0.1.1", "0.2.0"],
+          "description": "New records published against this release use 0.2.0. Records stamped 0.1.0 or 0.1.1 remain valid."
+        }
+      }
+    }
+  }
+}

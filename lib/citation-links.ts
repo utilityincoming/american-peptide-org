@@ -14,6 +14,7 @@ export const publicationTitles = {
   "/standards/evidence-tier/v0.1": "Evidence Tier Schema",
   "/standards/evidence-tier/0.1.0": "Evidence Tier Schema",
   "/standards/evidence-tier/0.1.1": "Evidence Tier Schema",
+  "/standards/evidence-tier/0.2.0": "Evidence Tier Schema",
   "/standards/evidence-tier/examples": "How to evaluate peptide research claims",
   "/standards/evidence-tier/compare": "Evidence Tier Schema release comparison",
   "/standards/evidence-tier/validate": "Evidence Tier Schema validator",

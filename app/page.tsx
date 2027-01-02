@@ -5,11 +5,11 @@ import { DATASET_SNAPSHOT, longDate } from "@/lib/releases";
 
 const CARDS = [
   {
-    href: "/standards/evidence-tier/0.1.1",
+    href: "/standards/evidence-tier/0.2.0",
     icon: "M5 2h10l4 4v16H5z M14 2v5h5M9 11h6M9 15h6",
     kicker: "Cite this",
-    title: "Evidence Tier Schema 0.1.1",
-    body: "A versioned spec for claim-level provenance. The public text of the 0.1 line, with a JSON Schema and a changelog.",
+    title: "Evidence Tier Schema 0.2.0",
+    body: "A versioned spec for claim-level provenance. The current minor release, with a JSON Schema and a changelog.",
   },
   {
     href: "/methods",
@@ -91,7 +91,7 @@ export default function HomePage() {
         <h2 className="kicker">Current public versions</h2>
         <ul>
           <li>
-            <Link prefetch={false} href="/standards/evidence-tier/0.1.1">Evidence Tier Schema 0.1.1</Link> (18 November 2026). <Link prefetch={false} href="/standards/evidence-tier/0.1.0">0.1.0 is archived</Link>.
+            <Link prefetch={false} href="/standards/evidence-tier/0.2.0">Evidence Tier Schema 0.2.0</Link> (1 January 2027). <Link prefetch={false} href="/standards/evidence-tier/0.1.1">0.1.1 stays frozen</Link>. <Link prefetch={false} href="/standards/evidence-tier/0.1.0">0.1.0 is archived</Link>.
           </li>
           <li>
             Erratum <Link prefetch={false} href="/errata#e-001">E-001</Link> records the 0.1.0 freshness ambiguity and the
@@ -100,6 +100,7 @@ export default function HomePage() {
             <Link prefetch={false} href="/errata#e-004">E-004</Link> records that 0.1.1 added a field in a patch release, and{" "}
             <Link prefetch={false} href="/errata#e-005">E-005</Link> states the meaning of the FDA approval flag.
           </li>
+          <li><Link prefetch={false} href="/news/evidence-tier-0-2-0">Project news · Evidence Tier Schema 0.2.0 answers the half-life questions</Link></li>
           <li><Link prefetch={false} href="/news/2026-full-year-benchmark">Project news · Full-year postings rose, and the registry share barely moved</Link></li>
           <li>
             Dataset snapshot <time dateTime={DATASET_SNAPSHOT}>{longDate(DATASET_SNAPSHOT)}</time>. See the{" "}

@@ -171,7 +171,7 @@
     },
     "hero-evidence.png": {
       "page": "/standards/evidence-tier",
-      "release": "0.1.1",
+      "release": "0.2.0",
       "width": 1200,
       "height": 630,
       "alt": "",
@@ -182,7 +182,7 @@
     },
     "hero-evidence.svg": {
       "page": "/standards/evidence-tier",
-      "release": "0.1.1",
+      "release": "0.2.0",
       "width": 1200,
       "height": 630,
       "alt": "",
@@ -193,7 +193,7 @@
     },
     "hero-evidence.webp": {
       "page": "/standards/evidence-tier",
-      "release": "0.1.1",
+      "release": "0.2.0",
       "width": 1200,
       "height": 630,
       "alt": "",
@@ -204,7 +204,7 @@
     },
     "hero-evidence@2x.png": {
       "page": "/standards/evidence-tier",
-      "release": "0.1.1",
+      "release": "0.2.0",
       "width": 2400,
       "height": 1260,
       "alt": "",
@@ -215,7 +215,7 @@
     },
     "hero-evidence@2x.webp": {
       "page": "/standards/evidence-tier",
-      "release": "0.1.1",
+      "release": "0.2.0",
       "width": 2400,
       "height": 1260,
       "alt": "",
@@ -638,7 +638,7 @@
     },
     "og-evidence.png": {
       "page": "/standards/evidence-tier",
-      "release": "0.1.1",
+      "release": "0.2.0",
       "width": 1200,
       "height": 630,
       "alt": "Evidence Tier Schema. Public methods and standards.",
@@ -649,7 +649,7 @@
     },
     "og-evidence.svg": {
       "page": "/standards/evidence-tier",
-      "release": "0.1.1",
+      "release": "0.2.0",
       "width": 1200,
       "height": 630,
       "alt": "Evidence Tier Schema. Public methods and standards.",
@@ -739,6 +739,36 @@
       "sourceRevision": "publication-plates-v2",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "accent": "navy"
+    },
+    "og-release-0.2.0.png": {
+      "page": [
+        "/changelog#evidence-tier-0.2.0",
+        "/standards/evidence-tier/0.2.0"
+      ],
+      "release": "0.2.0",
+      "width": 1200,
+      "height": 630,
+      "alt": "Evidence Tier Schema. Release 0.2.0.",
+      "source": "scripts/generate-assets.mjs",
+      "brief": "assets/STYLE.md#artwork-brief",
+      "sourceRevision": "publication-plates-v2",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "accent": "teal"
+    },
+    "og-release-0.2.0.svg": {
+      "page": [
+        "/changelog#evidence-tier-0.2.0",
+        "/standards/evidence-tier/0.2.0"
+      ],
+      "release": "0.2.0",
+      "width": 1200,
+      "height": 630,
+      "alt": "Evidence Tier Schema. Release 0.2.0.",
+      "source": "scripts/generate-assets.mjs",
+      "brief": "assets/STYLE.md#artwork-brief",
+      "sourceRevision": "publication-plates-v2",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "accent": "teal"
     },
     "og-site.png": {
       "page": "*",
@@ -912,9 +942,84 @@
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "accent": "navy"
     },
+    "release-0.2.0.png": {
+      "page": [
+        "/changelog#evidence-tier-0.2.0",
+        "/standards/evidence-tier/0.2.0"
+      ],
+      "release": "0.2.0",
+      "width": 250,
+      "height": 120,
+      "alt": "",
+      "source": "scripts/generate-assets.mjs",
+      "brief": "assets/STYLE.md#artwork-brief",
+      "sourceRevision": "publication-plates-v2",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "accent": "teal"
+    },
+    "release-0.2.0.svg": {
+      "page": [
+        "/changelog#evidence-tier-0.2.0",
+        "/standards/evidence-tier/0.2.0"
+      ],
+      "release": "0.2.0",
+      "width": 250,
+      "height": 120,
+      "alt": "",
+      "source": "scripts/generate-assets.mjs",
+      "brief": "assets/STYLE.md#artwork-brief",
+      "sourceRevision": "publication-plates-v2",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "accent": "teal"
+    },
+    "release-0.2.0.webp": {
+      "page": [
+        "/changelog#evidence-tier-0.2.0",
+        "/standards/evidence-tier/0.2.0"
+      ],
+      "release": "0.2.0",
+      "width": 250,
+      "height": 120,
+      "alt": "",
+      "source": "scripts/generate-assets.mjs",
+      "brief": "assets/STYLE.md#artwork-brief",
+      "sourceRevision": "publication-plates-v2",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "accent": "teal"
+    },
+    "release-0.2.0@2x.png": {
+      "page": [
+        "/changelog#evidence-tier-0.2.0",
+        "/standards/evidence-tier/0.2.0"
+      ],
+      "release": "0.2.0",
+      "width": 500,
+      "height": 240,
+      "alt": "",
+      "source": "scripts/generate-assets.mjs",
+      "brief": "assets/STYLE.md#artwork-brief",
+      "sourceRevision": "publication-plates-v2",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "accent": "teal"
+    },
+    "release-0.2.0@2x.webp": {
+      "page": [
+        "/changelog#evidence-tier-0.2.0",
+        "/standards/evidence-tier/0.2.0"
+      ],
+      "release": "0.2.0",
+      "width": 500,
+      "height": 240,
+      "alt": "",
+      "source": "scripts/generate-assets.mjs",
+      "brief": "assets/STYLE.md#artwork-brief",
+      "sourceRevision": "publication-plates-v2",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "accent": "teal"
+    },
     "schema-flow-stacked.svg": {
       "page": "/standards/evidence-tier",
-      "release": "0.1.1",
+      "release": "0.2.0",
       "width": 320,
       "height": 570,
       "alt": "Four connected stages show the evidence pipeline in order: claim, source, tier, and citation.",
@@ -925,7 +1030,7 @@
     },
     "schema-flow-stacked@2x.png": {
       "page": "/standards/evidence-tier",
-      "release": "0.1.1",
+      "release": "0.2.0",
       "width": 640,
       "height": 1140,
       "alt": "Four connected stages show the evidence pipeline in order: claim, source, tier, and citation.",
@@ -936,7 +1041,7 @@
     },
     "schema-flow.svg": {
       "page": "/standards/evidence-tier",
-      "release": "0.1.1",
+      "release": "0.2.0",
       "width": 960,
       "height": 210,
       "alt": "Four connected stages show the evidence pipeline in order: claim, source, tier, and citation.",
@@ -947,7 +1052,7 @@
     },
     "schema-flow@2x.png": {
       "page": "/standards/evidence-tier",
-      "release": "0.1.1",
+      "release": "0.2.0",
       "width": 1920,
       "height": 420,
       "alt": "Four connected stages show the evidence pipeline in order: claim, source, tier, and citation.",

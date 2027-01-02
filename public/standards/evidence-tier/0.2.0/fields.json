@@ -1,0 +1,27 @@
+{
+  "schema_version": "0.2.0",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "note": "Recommended field names for Evidence Tier Schema 0.2.0. A claim may use another stable name. The registry does not reject unknown fields. Route and species belong in scope, not in the field name.",
+  "fields": [
+    {
+      "name": "half_life",
+      "estimate_kind": "pharmacokinetic",
+      "note": "Preferred name for a half-life. Put the route in scope, for example human.sc."
+    },
+    {
+      "name": "half_life_elimination",
+      "estimate_kind": "pharmacokinetic",
+      "note": "Name already used by the published half-life claims. New records should prefer half_life."
+    },
+    {
+      "name": "molecular_formula",
+      "estimate_kind": "identity",
+      "note": "Registry identity formula, as in the PubChem example claim."
+    },
+    {
+      "name": "price_usd",
+      "estimate_kind": "commercial",
+      "note": "A supplier price in US dollars. Commercial estimates revalidate every 30 days."
+    }
+  ]
+}

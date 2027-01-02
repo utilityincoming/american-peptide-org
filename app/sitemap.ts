@@ -9,11 +9,12 @@ export const dynamic = "force-static";
 export default function sitemap(): MetadataRoute.Sitemap {
   const publications: MetadataRoute.Sitemap = paths.filter((path) => path !== SPEC_ALIAS).map((path) => ({
     url: `${SITE}${path}`,
-    changeFrequency: path.includes("0.1") ? "yearly" : "monthly",
+    changeFrequency: /^\/standards\/evidence-tier\/\d+\.\d+\.\d+$/.test(path) ? "yearly" : "monthly",
     priority: path === "/" || path === releasePath(CURRENT_SCHEMA) ? 1 : 0.6,
   }));
   return [
     ...publications,
+    { url: `${SITE}/news/evidence-tier-0-2-0`, lastModified: "2027-01-01" },
     { url: `${SITE}/news/2026-full-year-benchmark`, lastModified: "2027-01-01" },
     { url: `${SITE}/news/2026-trial-benchmark`, lastModified: "2026-12-17" },
     { url: `${SITE}/about` },
