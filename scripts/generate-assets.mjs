@@ -147,7 +147,7 @@ async function releaseAssets(version, token) {
 
 if (!release) {
   for (const [id, title, body, page, releaseVersion, alt] of [
-    ["evidence", "Evidence Tier Schema", tier, "/standards/evidence-tier", "0.1.1"],
+    ["evidence", "Evidence Tier Schema", tier, "/standards/evidence-tier", "0.2.0"],
     ["methods", "Calculator methods", methodsPlate, "/methods", null, methodsAlt],
     ["data", "Dataset exports", grid, "/data", "2026-11-18"],
   ]) {
@@ -182,8 +182,8 @@ if (!release) {
         text(100, 110, label, { size: 24, align: "middle" }) + (i === 3 ? "" : arrow(204, 70, 28, teal)));
     }).join("");
     const markup = svg(width, height, nodes, "Evidence Tier Schema pipeline", flowAlt);
-    await save(`schema-flow${suffix}.svg`, adaptive(markup), flowPage, "0.1.1", width, height, flowAlt);
-    await raster(`schema-flow${suffix}`, markup, width, height, flowPage, { alt: flowAlt, release: "0.1.1", formats: ["png"], densities: [2] });
+    await save(`schema-flow${suffix}.svg`, adaptive(markup), flowPage, "0.2.0", width, height, flowAlt);
+    await raster(`schema-flow${suffix}`, markup, width, height, flowPage, { alt: flowAlt, release: "0.2.0", formats: ["png"], densities: [2] });
   }
   await save("erratum-marker.svg", adaptive(svg(220, 148, erratum)), "/errata#e-001", "0.1.1", 220, 148, "");
   await raster("erratum-marker", svg(220, 148, erratum), 220, 148, "/errata#e-001", { release: "0.1.1" });
@@ -197,7 +197,7 @@ if (!release) {
   for (const version of (await readFile(new URL("../lib/releases.ts", import.meta.url), "utf8")).matchAll(/version: "([0-9.]+)"/g)) {
     const previousAccent = previous.files[`release-${version[1]}.png`]?.accent;
     await releaseAssets(version[1], previousAccent && palette[previousAccent] ? previousAccent :
-      version[1] === "0.1.0" ? "muted" : "navy");
+      version[1] === "0.1.0" ? "muted" : version[1] === "0.2.0" ? "teal" : "navy");
   }
 } else {
   Object.assign(files, previous.files);

@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/cite", types: { "application/atom+xml": "/cite/records/releases.xml" } },
 };
 
-const SPEC = `American Peptide Project. Evidence Tier Schema, version 0.1.1. 18 November 2026. https://americanpeptide.org/standards/evidence-tier/0.1.1`;
+const SPEC = `American Peptide Project. Evidence Tier Schema, version 0.2.0. 1 January 2027. https://americanpeptide.org/standards/evidence-tier/0.2.0`;
 
 const METHODS = `American Peptide Project. Calculator methods: reconstitution, blend draws, and single-compartment pharmacokinetics. 18 November 2026. https://americanpeptide.org/methods`;
 
@@ -26,7 +26,7 @@ export default function CitePage() {
       <p className="kicker">Citation</p>
       <h1 className="page-title">How to cite this record</h1>
       <p>
-        Cite the URL that names the version you used. For the schema, use the full version path, such as 0.1.1. The v0.1 path is frozen to the same text. Dataset files are dated snapshots. General page citations point to the page source at a specific
+        Cite the URL that names the version you used. For the schema, use the full version path, such as 0.2.0. The v0.1 path is frozen to 0.1.1. Dataset files are dated snapshots. General page citations point to the page source at a specific
         public Git commit. DataCite metadata also links to the rendered page, where interactive views retain their
         schema selections.
       </p>
@@ -41,14 +41,15 @@ export default function CitePage() {
         <section>
           <h2>Evidence Tier Schema</h2>
           <CitationCard text={SPEC}>
-            <a href={citationFile(citation("/standards/evidence-tier/0.1.1")!.key, "bib")} download>BibTeX</a>
-            <Link href="/standards/evidence-tier/0.1.1">Spec</Link>
+            <a href={citationFile(citation("/standards/evidence-tier/0.2.0")!.key, "bib")} download>BibTeX</a>
+            <Link href="/standards/evidence-tier/0.2.0">Spec</Link>
             <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
           </CitationCard>
           <p>
             The canonical URL is{" "}
-            <Link href="/standards/evidence-tier/0.1.1">/standards/evidence-tier/0.1.1</Link>. The superseded shape,
-            including the freshness defect in erratum <Link href="/errata#e-001">E-001</Link>, stays at{" "}
+            <Link href="/standards/evidence-tier/0.2.0">/standards/evidence-tier/0.2.0</Link>. The previous minor
+            stays at <Link href="/standards/evidence-tier/0.1.1">/standards/evidence-tier/0.1.1</Link>. The superseded
+            shape, including the freshness defect in erratum <Link href="/errata#e-001">E-001</Link>, stays at{" "}
             <Link href="/standards/evidence-tier/0.1.0">/standards/evidence-tier/0.1.0</Link>.
           </p>
         </section>

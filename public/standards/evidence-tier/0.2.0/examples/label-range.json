@@ -1,0 +1,19 @@
+{
+  "id": "example.label-range",
+  "field": "half_life",
+  "range": [7, 9],
+  "unit": "min",
+  "tier": "clinical",
+  "estimate_kind": "pharmacokinetic",
+  "freshness": "current",
+  "scope": "human.sc",
+  "formulation": "example-sv",
+  "scope_note": "Prescribing-label range for one named formulation. The source gives a range and no single value.",
+  "provenance": {
+    "source_type": "label",
+    "source_name": "Example prescribing label",
+    "retrieved_at": "2026-11-18",
+    "schema_version": "0.2.0",
+    "method": "The label excerpt records a calendar date and no retrieval time."
+  }
+}

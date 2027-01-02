@@ -62,7 +62,7 @@ export default function MethodsPage() {
         <p className="note">
           With your own inputs, the result has estimate kind <code>computed</code> and tier <code>reference</code>.
           The underlying inputs keep their original evidence tiers. See the{" "}
-          <Link href="/standards/evidence-tier/0.1.1#5-scope-notes">scope note</Link> for the limits of unit
+          <Link href="/standards/evidence-tier/0.2.0#5-scope-notes">scope note</Link> for the limits of unit
           arithmetic. Calculator results cannot establish a dose.
         </p>
         <p>

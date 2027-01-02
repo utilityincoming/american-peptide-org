@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://americanpeptide.org/standards/evidence-tier/0.2.0/collection.schema.json",
+  "title": "American Peptide Evidence Tier Claim Collection",
+  "description": "A file of claims under Evidence Tier Schema 0.2.0. Each claim is checked against the 0.2.0 claim schema. The stated evidence floor, when present, is a prose rule checked by the site validator.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "claims"],
+  "properties": {
+    "schema_version": { "const": "0.2.0" },
+    "title": { "type": "string", "minLength": 1 },
+    "evidence_floor": { "$ref": "https://americanpeptide.org/standards/evidence-tier/0.2.0/schema.json#/$defs/tier" },
+    "summary": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Optional publisher summary. The schema does not require a particular summary shape."
+    },
+    "claims": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "https://americanpeptide.org/standards/evidence-tier/0.2.0/schema.json" }
+    }
+  }
+}

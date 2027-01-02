@@ -19,6 +19,7 @@ const sections = [
   ...updates.map(({ date }) => ({ id: `snapshot-${date}`, label: longDate(date) })),
   { id: "snapshot-2026-12-24", label: "24 December 2026" },
   { id: "snapshot-2026-12-23", label: "23 December 2026" },
+  { id: "schema-2027-01-01", label: "1 January 2027 schema" },
   { id: "registry-recheck-2027-01-01", label: "1 January 2027" },
   { id: "full-year-2026", label: "31 December 2026" },
   { id: "benchmark-2026", label: "2026 trial benchmark" },
@@ -97,7 +98,7 @@ export default function ChangelogPage() {
             <strong>Deprecation.</strong> Before a field or tier is removed in a later major, it is marked deprecated in a
             minor release and stays accepted for at least one subsequent minor, with the replacement named here and in
             the spec text. Superseded versions remain resolvable at their URLs indefinitely; see{" "}
-            <Link href="/standards/evidence-tier/0.1.0">0.1.0</Link> for an archived example. Cite the full version, such as <code>0.1.1</code>.
+            <Link href="/standards/evidence-tier/0.1.0">0.1.0</Link> for an archived example. Cite the full version, such as <code>0.2.0</code>.
           </p>
         </div>
         <div className={styles.timeline}>
@@ -165,6 +166,19 @@ export default function ChangelogPage() {
             <li>
               <Link href="/standards/evidence-tier/0.1.1">/standards/evidence-tier/0.1.1</Link> is now the canonical URL
               for the 0.1.1 text. The v0.1 page shows the same text and names that URL as canonical.
+            </li>
+          </ul>
+          <h2 id="schema-2027-01-01">2027-01-01 — Evidence Tier Schema 0.2.0</h2>
+          <ul>
+            <li>
+              Published <Link href="/standards/evidence-tier/0.2.0">Evidence Tier Schema 0.2.0</Link>, a minor
+              release that answers the six open questions from the half-life claims. Records valid under 0.1.1
+              stay valid. The <Link href="/standards/evidence-tier/0.1.1">0.1.1 text</Link> is unchanged.
+            </li>
+            <li>
+              Added <code>source_type: label</code>, calendar-date <code>retrieved_at</code>, optional{" "}
+              <code>formulation</code>, range-only claims, a starter field registry, and a collection envelope.
+              See the <Link href="/news/evidence-tier-0-2-0">release note</Link>.
             </li>
           </ul>
           <h2 id="registry-recheck-2027-01-01">2027-01-01 — registry recheck and full-year news</h2>

@@ -1,6 +1,6 @@
 import { CitationCard } from "./CitationTools";
 import { citationFile, citationReference } from "@/lib/citation-links";
-import { EVIDENCE_ROOT, releasePath } from "@/lib/releases";
+import { EVIDENCE_ROOT, longDate, releasePath, releases } from "@/lib/releases";
 import styles from "./SpecPage.module.css";
 import { SectionNav } from "./SectionNav";
 import fs from "node:fs";
@@ -21,6 +21,9 @@ export function SpecPage({
   const heading = source.match(/^# (.+)\r?\n/);
   if (!heading) throw new Error(`Missing title in ${file}`);
   const archived = version === "0.1.0";
+  const release = releases.find((item) => item.version === version);
+  if (!release) throw new Error(`Unknown schema release ${version}`);
+  const published = longDate(release.date);
   const record = citationReference(releasePath(version))!;
   const sections = source
     .split("\n")
@@ -35,7 +38,7 @@ export function SpecPage({
     headline: `American Peptide Evidence Tier Schema ${version}`,
     version,
     image: `${SITE}/assets/og-release-${version}.png`,
-    datePublished: "2026-11-18",
+    datePublished: release.date,
     inLanguage: "en",
     url: `${SITE}${canonical}`,
     isAccessibleForFree: true,
@@ -44,7 +47,7 @@ export function SpecPage({
     publisher: { "@id": publisher["@id"] },
     isPartOf: website,
     "@id": `${SITE}${canonical}#article`,
-    citation: `American Peptide Project. Evidence Tier Schema, version ${version}. 18 November 2026. ${SITE}${canonical}`,
+    citation: `American Peptide Project. Evidence Tier Schema, version ${version}. ${published}. ${SITE}${canonical}`,
   };
   return (
     <article className={`reader ${styles.spec}`} data-archived={archived}>

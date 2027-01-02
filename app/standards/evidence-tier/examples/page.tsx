@@ -42,7 +42,7 @@ export default function ExamplesPage() {
       </p>
       <p>
         A claim about an outcome measured in the human participants needs the actual results. That claim
-        can be <code>clinical</code> under the <Link href="/standards/evidence-tier/0.1.1">published specification</Link>.
+        can be <code>clinical</code> under the <Link href="/standards/evidence-tier/0.2.0">published specification</Link>.
         The tier identifies the source. To judge the strength of the finding, inspect the comparison group,
         sample size, outcome definition and uncertainty in the reported effect.
       </p>
@@ -73,8 +73,10 @@ window         30 days`}</pre>
       <p>
         Compare the <Link href="/data/claims/pk-half-lives">published half-life claims</Link> with their sources.
         Use the <Link href="/standards/evidence-tier/validate">schema validator</Link> to check record structure
-        and the specification to check <Link href="/standards/evidence-tier/0.1.1#4-freshness-and-revalidation">freshness</Link>{" "}
-        and <Link href="/standards/evidence-tier/0.1.1#5-scope-notes">scope notes</Link>.
+        and the specification to check <Link href="/standards/evidence-tier/0.2.0#4-freshness-and-revalidation">freshness</Link>{" "}
+        and <Link href="/standards/evidence-tier/0.2.0#5-scope-notes">scope notes</Link>.
+        A 0.2.0 range-only label example is{" "}
+        <a href="/standards/evidence-tier/0.2.0/examples/label-range.json">label-range.json</a>.
       </p>
     </article>
   );

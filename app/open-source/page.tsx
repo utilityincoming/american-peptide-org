@@ -43,16 +43,20 @@ export default function OpenSourcePage() {
         <CalculatorExample id={method.id} />
       </section>)}
       <h2>Evidence tier schema</h2>
-      <p>Use this badge after checking a record against the <Link href="/standards/evidence-tier/0.1.1">0.1.1 release</Link>.
-        The badge refers to JSON Schema validation.</p>
-      <img loading="lazy" decoding="async" src="/badges/evidence-tier-0.1.1.svg" width="346" height="30" alt="Validated against americanpeptide.org v0.1.1" />
-      <pre className="formula">{`<a href="${SITE}/standards/evidence-tier/0.1.1"><img src="${SITE}/badges/evidence-tier-0.1.1.svg" alt="Validated against americanpeptide.org v0.1.1"></a>`}</pre>
+      <p>Use this badge after checking a record against the <Link href="/standards/evidence-tier/0.2.0">0.2.0 release</Link>.
+        The badge refers to JSON Schema validation. The <Link href="/standards/evidence-tier/0.1.1">0.1.1 badge</Link> stays
+        available for records checked against that release.</p>
+      <img loading="lazy" decoding="async" src="/badges/evidence-tier-0.2.0.svg" width="346" height="30" alt="Validated against americanpeptide.org v0.2.0" />
+      <pre className="formula">{`<a href="${SITE}/standards/evidence-tier/0.2.0"><img src="${SITE}/badges/evidence-tier-0.2.0.svg" alt="Validated against americanpeptide.org v0.2.0"></a>`}</pre>
       <p>
         <code>packages/evidence-tier</code> holds JSON Schema draft 2020-12 for a claim.{" "}
-        <code>schema-0.1.1.json</code> is the text of record. <code>schema-0.1.0.json</code> is the archived shape
-        without <code>scope</code>. The same files are served at:
+        <code>schema-0.2.0.json</code> is the current text of record. <code>schema-0.1.1.json</code> stays frozen.
+        <code>schema-0.1.0.json</code> is the archived shape without <code>scope</code>. The same files are served at:
       </p>
       <ul>
+        <li>
+          <a href="/standards/evidence-tier/0.2.0/schema.json">/standards/evidence-tier/0.2.0/schema.json</a>
+        </li>
         <li>
           <a href="/standards/evidence-tier/0.1.1/schema.json">/standards/evidence-tier/0.1.1/schema.json</a>
         </li>
@@ -65,7 +69,7 @@ export default function OpenSourcePage() {
         <Link href="/standards/evidence-tier/examples">example claims</Link>. The schema documents are{" "}
         <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, like the spec
         prose. Normative rules — when a scope note is required, how windows combine, when supersession is blocked —
-        live in the <Link href="/standards/evidence-tier/0.1.1">spec</Link>, which a validator will not check for you
+        live in the <Link href="/standards/evidence-tier/0.2.0">spec</Link>, which a validator will not check for you
         beyond the required fields.
       </p>
       <p>For the scope of the publications and their relationship to the interactive tools, see <Link href="/about">About the project</Link>.</p>

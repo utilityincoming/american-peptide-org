@@ -43,6 +43,7 @@ const featured = [EVIDENCE_ROOT, "/methods", "/data", "/cite", "/changelog", "/e
 const publications = [
   ...featured.map(publication),
   ...paths.filter(path => !featured.includes(path)).map(publication),
+  entry("/news/evidence-tier-0-2-0", "Evidence Tier Schema 0.2.0 answers the half-life questions", "Project", "news announcement schema release 0.2.0"),
   entry("/news/2026-full-year-benchmark", "Full-year postings rose, and the registry share barely moved", "Project", "news announcement 2026 full year press december 31"),
   entry("/news/2026-trial-benchmark", "More studies, a small shift in registry share", "Project", "news announcement 2026 press december 16"),
   entry("/about", "About the American Peptide Project", "Project", "license licensing reuse publisher contact affiliation"),

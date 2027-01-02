@@ -1,7 +1,9 @@
 "use client";
 
 import { AssetPicture } from "./AssetPicture";
-import example from "@/public/standards/evidence-tier/0.1.1/examples/vendor-price.json";
+import example011 from "@/public/standards/evidence-tier/0.1.1/examples/vendor-price.json";
+import example020 from "@/public/standards/evidence-tier/0.2.0/examples/label-range.json";
+import collectionExample from "@/public/standards/evidence-tier/0.2.0/examples/collection.json";
 import styles from "./ResearchTools.module.css";
 
 import { useEffect, useRef, useState } from "react";
@@ -10,35 +12,67 @@ import { citationReference, citationFile } from "@/lib/citation-links";
 import { selectSchema, useSchemaSelection } from "./useSchemaSelection";
 import { releases, releasePath } from "@/lib/releases";
 
-function section(error: ErrorObject, version: string, provenanceOnly: boolean) {
+type RecordKind = "claim" | "provenance" | "collection";
+
+const weights: Record<string, number> = {
+  reference: 60, clinical: 50, preclinical: 40, third_party: 30, vendor_reported: 20, community: 10,
+};
+
+function section(error: ErrorObject, version: string, kind: RecordKind) {
   if (version === "0.1.0") return "what-0-1-0-defined";
+  if (kind === "collection") return "11-claim-collections";
   const field = error.params.missingProperty ?? error.params.additionalProperty ?? error.instancePath.split("/")[1];
-  if (provenanceOnly || error.instancePath.startsWith("/provenance")) {
+  if (kind === "provenance" || error.instancePath.startsWith("/provenance")) {
     return field === "retrieved_at" || error.instancePath.endsWith("/retrieved_at")
       ? "4-freshness-and-revalidation" : "3-the-claim-record";
   }
   if (field === "tier") return "2-tiers";
   if (field === "scope_note") return "5-scope-notes";
   if (field === "freshness" || error.instancePath.endsWith("/retrieved_at")) return "4-freshness-and-revalidation";
-  if (field === "superseded_by") return "8-supersession";
+  if (field === "superseded_by" || field === "formulation") return "8-supersession";
+  if (field === "field" && version === "0.2.0") return "10-field-vocabulary";
   return "3-the-claim-record";
 }
 
+function exampleFor(version: string, kind: RecordKind) {
+  if (kind === "collection") return version === "0.2.0" ? collectionExample : null;
+  const claim = version === "0.2.0" ? example020 : version === "0.1.1" ? example011 : null;
+  if (!claim) return null;
+  return kind === "provenance" ? claim.provenance : claim;
+}
+
+function floorMismatch(record: unknown) {
+  if (!record || typeof record !== "object") return "";
+  const collection = record as { evidence_floor?: string; claims?: { tier?: string }[] };
+  if (!collection.evidence_floor || !Array.isArray(collection.claims) || !collection.claims.length) return "";
+  const lowest = collection.claims.reduce((current, claim) => {
+    const tier = claim.tier ?? "";
+    return (weights[tier] ?? 99) < (weights[current] ?? 99) ? tier : current;
+  }, collection.claims[0].tier ?? "");
+  return lowest && lowest !== collection.evidence_floor
+    ? `evidence_floor is ${collection.evidence_floor}, but the lowest claim tier is ${lowest}.`
+    : "";
+}
+
 const validators = new Map<string, Promise<ValidateFunction>>();
-function getValidator(version: string, provenanceOnly: boolean) {
-  const key = `${version}:${provenanceOnly}`;
+function getValidator(version: string, kind: RecordKind) {
+  const key = `${version}:${kind}`;
   const existing = validators.get(key);
   if (existing) return existing;
   const pending = Promise.all([
-    import("ajv/dist/2020"), import("ajv-formats"), fetch(`${releasePath(version)}/schema.json`),
-  ]).then(async ([{ default: Ajv }, { default: addFormats }, response]) => {
+    import("ajv/dist/2020"), import("ajv-formats"),
+    fetch(`${releasePath(version)}/schema.json`),
+    kind === "collection" ? fetch(`${releasePath(version)}/collection.schema.json`) : Promise.resolve(null),
+  ]).then(async ([{ default: Ajv }, { default: addFormats }, response, collectionResponse]) => {
     if (!response.ok) throw new Error("The selected schema could not be loaded.");
     const ajv = new Ajv({ allErrors: true, allowUnionTypes: true });
     addFormats(ajv);
     const schema = await response.json();
-    if (!provenanceOnly) return ajv.compile(schema);
+    if (kind === "claim") return ajv.compile(schema);
     ajv.addSchema(schema);
-    return ajv.compile({ $ref: `${schema.$id}#/properties/provenance` });
+    if (kind === "provenance") return ajv.compile({ $ref: `${schema.$id}#/properties/provenance` });
+    if (!collectionResponse?.ok) throw new Error("The selected collection schema could not be loaded.");
+    return ajv.compile(await collectionResponse.json());
   }).catch((error: unknown) => {
     validators.delete(key);
     throw error;
@@ -49,14 +83,16 @@ function getValidator(version: string, provenanceOnly: boolean) {
 
 export default function SchemaValidator() {
   const { version } = useSchemaSelection();
-  const [provenanceOnly, setProvenanceOnly] = useState(false);
+  const [kind, setKind] = useState<RecordKind>("claim");
   const [input, setInput] = useState("");
   const [message, setMessage] = useState("");
   const [result, setResult] = useState<"valid" | "invalid" | "error" | null>(null);
   const [errors, setErrors] = useState<ErrorObject[]>([]);
   const request = useRef(0);
   const editor = useRef<HTMLTextAreaElement>(null);
-  const sample = JSON.stringify(provenanceOnly ? example.provenance : example, null, 2);
+  const activeKind = kind === "collection" && version !== "0.2.0" ? "claim" : kind;
+  const example = exampleFor(version, activeKind);
+  const sample = example ? JSON.stringify(example, null, 2) : "";
 
   // Changing the release, including via Back/Forward, invalidates pending
   // checks and earlier results without discarding the locally entered record.
@@ -98,12 +134,13 @@ export default function SchemaValidator() {
     }
     setMessage("Checking record…");
     try {
-      const check = await getValidator(version, provenanceOnly);
+      const check = await getValidator(version, activeKind);
       if (id !== request.current) return;
       const valid = check(record);
-      setResult(valid ? "valid" : "invalid");
+      const floor = valid && activeKind === "collection" ? floorMismatch(record) : "";
+      setResult(valid && !floor ? "valid" : "invalid");
       setErrors(check.errors ?? []);
-      setMessage(valid ? `Valid under JSON Schema ${version}.` : `Invalid under JSON Schema ${version}.`);
+      setMessage(floor || (valid ? `Valid under JSON Schema ${version}.` : `Invalid under JSON Schema ${version}.`));
     } catch {
       if (id === request.current) {
         setResult("error");
@@ -118,10 +155,11 @@ export default function SchemaValidator() {
       <label>Schema release <select value={version} onChange={(event) => selectSchema({ version: event.target.value })}>
         {releases.map(({ version }) => <option key={version}>{version}</option>)}
       </select></label>
-      <label>Record type <select value={provenanceOnly ? "provenance" : "claim"} onChange={(event) => {
-        reset(); setProvenanceOnly(event.target.value === "provenance");
+      <label>Record type <select value={activeKind} onChange={(event) => {
+        reset(); setKind(event.target.value as RecordKind);
       }}>
         <option value="claim">Claim</option><option value="provenance">Provenance</option>
+        {version === "0.2.0" && <option value="collection">Collection</option>}
       </select></label>
       <label className={styles.file}>
         <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -133,7 +171,7 @@ export default function SchemaValidator() {
           event.target.value = "";
         }} />
       </label>
-      {version === example.provenance.schema_version && (!input.trim() || input === sample) && (
+      {sample && (!input.trim() || input === sample) && (
         <button type="button" className={styles.secondary} onClick={() => {
           reset();
           setInput(input === sample ? "" : sample);
@@ -166,7 +204,7 @@ export default function SchemaValidator() {
       <li key={index}>
         <div><code>{error.instancePath || "/"}</code> {error.message}</div>
         <code>{error.schemaPath}</code>
-        <a href={`${releasePath(version)}#${section(error, version, provenanceOnly)}`}>Spec section</a>
+        <a href={`${releasePath(version)}#${section(error, version, activeKind)}`}>Spec section</a>
       </li>)}</ul>}
     <div className={styles.links}>
       <a href={citationFile(record.key, "bib")} download>Cite schema selection (BibTeX)</a>
