@@ -96,9 +96,11 @@ export default function HomePage() {
           <li>
             Erratum <Link prefetch={false} href="/errata#e-001">E-001</Link> records the 0.1.0 freshness ambiguity and the
             correction. <Link prefetch={false} href="/errata#e-002">E-002</Link> corrects the tesamorelin half-life and{" "}
-            <Link prefetch={false} href="/errata#e-003">E-003</Link> corrects three FDA approval values.
+            <Link prefetch={false} href="/errata#e-003">E-003</Link> corrects three FDA approval values.{" "}
+            <Link prefetch={false} href="/errata#e-004">E-004</Link> records that 0.1.1 added a field in a patch release, and{" "}
+            <Link prefetch={false} href="/errata#e-005">E-005</Link> states the meaning of the FDA approval flag.
           </li>
-          <li><Link prefetch={false} href="/news/2026-trial-benchmark">Project news · More studies, a small shift in registry share</Link></li>
+          <li><Link prefetch={false} href="/news/2026-full-year-benchmark">Project news · Full-year postings rose, and the registry share barely moved</Link></li>
           <li>
             Dataset snapshot <time dateTime={DATASET_SNAPSHOT}>{longDate(DATASET_SNAPSHOT)}</time>. See the{" "}
             <Link prefetch={false} href="/changelog">changelog</Link> and the <Link prefetch={false} href="/cite">citation forms</Link>.

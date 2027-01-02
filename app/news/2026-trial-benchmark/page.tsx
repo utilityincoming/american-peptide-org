@@ -43,7 +43,8 @@ export default function Announcement() {
     <p>We used <a href="https://clinicaltrials.gov/">ClinicalTrials.gov</a> records retrieved December 16, 2026.
       The <Link href={priorReportPath + "#press"}>press materials</Link> include the registry queries and graphics.
       Please credit the American Peptide Project and ClinicalTrials.gov and retain the comparison dates.</p>
-    <p>A later <Link href={reportPath}>full-year edition</Link> uses a 31 December cutoff and a 29 December registry snapshot.</p>
+    <p>A later <Link href={reportPath}>full-year edition</Link> uses a 31 December cutoff and a 29 December registry snapshot.
+      The <Link href="/news/2026-full-year-benchmark">full-year announcement</Link> reports those counts.</p>
     <div className="hero-links">
       <Link href={priorReportPath}>Read the 16 December benchmark</Link>
       <a href="/reports/2026/peptide-research-2026.zip" download>Press kit (ZIP)</a>
