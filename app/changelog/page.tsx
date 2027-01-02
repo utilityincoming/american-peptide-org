@@ -19,6 +19,7 @@ const sections = [
   ...updates.map(({ date }) => ({ id: `snapshot-${date}`, label: longDate(date) })),
   { id: "snapshot-2026-12-24", label: "24 December 2026" },
   { id: "snapshot-2026-12-23", label: "23 December 2026" },
+  { id: "registry-recheck-2027-01-01", label: "1 January 2027" },
   { id: "full-year-2026", label: "31 December 2026" },
   { id: "benchmark-2026", label: "2026 trial benchmark" },
   { id: "refresh-2026-12-13", label: "13 December 2026" },
@@ -164,6 +165,18 @@ export default function ChangelogPage() {
             <li>
               <Link href="/standards/evidence-tier/0.1.1">/standards/evidence-tier/0.1.1</Link> is now the canonical URL
               for the 0.1.1 text. The v0.1 page shows the same text and names that URL as canonical.
+            </li>
+          </ul>
+          <h2 id="registry-recheck-2027-01-01">2027-01-01 — registry recheck and full-year news</h2>
+          <ul>
+            <li>
+              Rechecked ClinicalTrials.gov on 1 January 2027. The registry timestamp was still
+              29 December 2026. The registry listed no interventional first postings on 30 or 31 December,
+              so the <Link href="/reports/peptide-research-2026">full-year report</Link> stays unchanged.
+            </li>
+            <li>
+              Published <Link href="/news/2026-full-year-benchmark">full-year project news</Link> for the
+              31 December edition. The homepage now links that note and lists errata E-004 and E-005.
             </li>
           </ul>
           <h2 id="full-year-2026">2026-12-31 — full-year trial benchmark</h2>

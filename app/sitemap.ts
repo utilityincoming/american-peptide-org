@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
   return [
     ...publications,
+    { url: `${SITE}/news/2026-full-year-benchmark`, lastModified: "2027-01-01" },
     { url: `${SITE}/news/2026-trial-benchmark`, lastModified: "2026-12-17" },
     { url: `${SITE}/about` },
     { url: `${SITE}/privacy` },

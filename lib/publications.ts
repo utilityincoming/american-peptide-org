@@ -43,7 +43,8 @@ const featured = [EVIDENCE_ROOT, "/methods", "/data", "/cite", "/changelog", "/e
 const publications = [
   ...featured.map(publication),
   ...paths.filter(path => !featured.includes(path)).map(publication),
-  entry("/news/2026-trial-benchmark", "More studies, a small shift in registry share", "Project", "news announcement 2026 press"),
+  entry("/news/2026-full-year-benchmark", "Full-year postings rose, and the registry share barely moved", "Project", "news announcement 2026 full year press december 31"),
+  entry("/news/2026-trial-benchmark", "More studies, a small shift in registry share", "Project", "news announcement 2026 press december 16"),
   entry("/about", "About the American Peptide Project", "Project", "license licensing reuse publisher contact affiliation"),
   entry("/privacy", "Privacy", "Project", "analytics cookies data collection"),
   entry("/data/compound-history", "Compound identity release history", "Data", "snapshots checksum"),
